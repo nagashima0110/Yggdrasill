@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FMEAとFTA | テストスキル教育サイト</title>
+<meta name="description" content="起こりうる故障を前もって調べる2つの方法です。FMEAは部品や機能から影響へ、FTAは起きては困ることから原因へたどります。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><h2>はじめに</h2><ul><li><a href="index.html">このサイトについて</a></li></ul><h2>テストの基礎</h2><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li></ul><h2>テスト技法</h2><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li></ul><h2>テストの実務</h2><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul><h2>計画と管理</h2><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li></ul><h2>品質の分析</h2><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html" aria-current="page">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul><h2>テスト自動化</h2><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">品質の分析</p><h1>FMEAとFTA</h1><p class="lead">起こりうる故障を前もって調べる2つの方法です。FMEAは部品や機能から影響へ、FTAは起きては困ることから原因へたどります。</p>
+<h2 id="s1">2つの違い</h2>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col">FMEA</th><th scope="col">FTA</th></tr></thead><tbody><tr><td>出発点</td><td>部品や機能ごとの、壊れ方</td><td>起きては困ること1つ</td></tr><tr><td>たどる向き</td><td>原因から影響へ</td><td>結果から原因へ</td></tr><tr><td>形</td><td>表</td><td>木の形の図</td></tr><tr><td>向いている場面</td><td>広く洗い出す</td><td>重大な1つを深く調べる</td></tr></tbody></table></div>
+<p>すでに起きた問題を調べる<a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a>と違い、どちらも主に、起きる前に使います。</p>
+<h2 id="s2">FMEAの例題</h2>
+<p>影響の大きさ、起きやすさ、見つけにくさを、1〜10点で付けます。点が高いほど悪い状態です。3つを掛けた値を RPN（リスク優先数）と呼びます。</p>
+<div class="table"><table><thead><tr><th scope="col">機能</th><th scope="col">壊れ方</th><th scope="col">影響</th><th scope="col">影響の大きさ</th><th scope="col">起きやすさ</th><th scope="col">見つけにくさ</th><th scope="col">RPN</th></tr></thead><tbody><tr><td>予約の登録</td><td>同時の操作で、両方が登録される</td><td>会議室が使えない人が出る</td><td>8</td><td>3</td><td>6</td><td>144</td></tr><tr><td>確認メール</td><td>送られない</td><td>予約できたか分からない</td><td>6</td><td>5</td><td>2</td><td>60</td></tr><tr><td>権限の判定</td><td>誰でも管理者の操作ができる</td><td>他の人の予約が消される</td><td>9</td><td>2</td><td>3</td><td>54</td></tr></tbody></table></div>
+<p>RPN が高いものから対策とテストを考えます。ただし、権限の判定は最下位でも、影響の大きさが9です。<strong>影響の大きさが高いものは、RPN が低くても個別に検討します。</strong></p>
+<aside class="callout note"><p class="callout-title">補足</p><p>掛け算の RPN には、この例のような弱点があります。そのため、自動車業界の新しい手引きのように、3つの点の組み合わせから優先度を決める方法もあります。</p></aside>
+<h2 id="s3">FTAの例題</h2>
+<figure><svg viewBox="0 0 720 320" role="img" aria-label="二重に予約される原因は、登録の処理か、ファイル取り込み。登録の処理は、同時の登録と確認の不足がそろうと起きる" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Meiryo, sans-serif" font-size="14"><path d="M360 54V90M360 90H200V130M360 90H540V130" fill="none" stroke="#566373" stroke-width="1.5"/><path d="M200 174V210M200 210H100V252M200 210H310V252" fill="none" stroke="#566373" stroke-width="1.5"/><rect x="260" y="14" width="200" height="42" rx="6" fill="#e6f1f7" stroke="#b4541a" stroke-width="2.5"/><text x="360.0" y="40.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">二重に予約される</text><rect x="328" y="76" width="64" height="28" rx="14" fill="#0b5c8a"/><text x="360" y="95" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">OR</text><rect x="90" y="130" width="220" height="44" rx="6" fill="#fff" stroke="#0b5c8a" stroke-width="1.5"/><text x="200.0" y="157.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">登録の処理で重なる</text><rect x="420" y="130" width="260" height="56" rx="6" fill="#fff" stroke="#0b5c8a" stroke-width="1.5"/><text x="550.0" y="153.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">管理者のファイル取り込みで、</text><text x="550.0" y="173.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">重なりを確かめていない</text><rect x="168" y="196" width="64" height="28" rx="14" fill="#0b5c8a"/><text x="200" y="215" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">AND</text><rect x="10" y="252" width="180" height="56" rx="6" fill="#fff" stroke="#0b5c8a" stroke-width="1.5"/><text x="100.0" y="275.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">2人がほぼ同時に</text><text x="100.0" y="295.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">登録する</text><rect x="210" y="252" width="210" height="56" rx="6" fill="#fff" stroke="#0b5c8a" stroke-width="1.5"/><text x="315.0" y="275.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">保存するときに、</text><text x="315.0" y="295.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">重なりを確かめていない</text></svg><figcaption>「二重に予約される」の故障の木</figcaption></figure>
+<ul><li><strong>OR</strong>：下のどれか1つが起きれば、上が起きる</li><li><strong>AND</strong>：下のすべてが起きたとき、上が起きる</li></ul>
+<p>二重の予約は、次のどちらかで起きます。</p>
+<ol><li>2人がほぼ同時に登録し、<strong>かつ</strong>、保存するときに重なりを確かめていない</li><li>管理者のファイル取り込みで、重なりを確かめていない</li></ol>
+<p>「かつ」でつながる1は、保存するときの確認を入れるだけで防げます。2は別の道なので、別の対策が必要です。</p>
+<h2 id="s4">手順</h2>
+<h3 id="s5">FMEA</h3>
+<ol><li>対象の機能を書き出す。</li><li>壊れ方と影響を挙げる。</li><li>点の基準をそろえ、点を付ける。</li><li>対策を決め、対策の後にもう一度点を付ける。</li></ol>
+<h3 id="s6">FTA</h3>
+<ol><li>起きては困ることを、1つ具体的に書く。</li><li>直接の原因を挙げ、OR か AND でつなぐ。</li><li>対策やテストを考えられる細かさまで、分けていく。</li><li>1つだけで上まで届く原因を、優先して防ぐ。</li></ol>
+<h2 id="s7">間違えやすい点</h2>
+<h3 id="s8">点の違いを細かく議論する</h3>
+<p>6点か7点かに時間をかけても、結論はあまり変わりません。基準の表を作り、大まかに分けます。</p>
+<h3 id="s9">FTAの出発点が広すぎる</h3>
+<p>「システムが壊れる」では、枝が広がりすぎます。「二重に予約される」のように書きます。</p>
+<h3 id="s10">ORとANDを取り違える</h3>
+<p>「どちらか1つだけでも起きるか」と問い、はいなら OR です。</p>
+<h2 id="s11">練習</h2>
+<p>「確認メールが届かない」を出発点に、直接の原因を3つ挙げ、OR か AND でつないでください。</p>
+<details><summary>答えの例を見る</summary><p>次の3つを <strong>OR</strong> でつなぎます。どれか1つでも起きれば、届かないためです。</p>
+<ul><li>登録されたメールアドレスが間違っている</li><li>メールを送る処理が失敗し、<strong>かつ</strong>、送り直す仕組みがない</li><li>迷惑メールに分けられた</li></ul>
+<p>2つ目の中は AND です。送り直す仕組みがあれば、1回の失敗では「届かない」になりません。</p></details>
+<h2 id="s12">次に学ぶこと</h2>
+<ul><li>結果をテストの優先順位に使う：<a href="risk-based-testing.html">リスクベースドテスト</a></li><li>起きた問題の原因を調べる：<a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="root-cause-analysis.html"><span>前へ</span>根本原因分析となぜなぜ分析</a><a class="next" href="reliability-growth.html"><span>次へ</span>信頼度成長曲線</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">2つの違い</a></li><li class="l2"><a href="#s2">FMEAの例題</a></li><li class="l2"><a href="#s3">FTAの例題</a></li><li class="l2"><a href="#s4">手順</a></li><li class="l3"><a href="#s5">FMEA</a></li><li class="l3"><a href="#s6">FTA</a></li><li class="l2"><a href="#s7">間違えやすい点</a></li><li class="l3"><a href="#s8">点の違いを細かく議論する</a></li><li class="l3"><a href="#s9">FTAの出発点が広すぎる</a></li><li class="l3"><a href="#s10">ORとANDを取り違える</a></li><li class="l2"><a href="#s11">練習</a></li><li class="l2"><a href="#s12">次に学ぶこと</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

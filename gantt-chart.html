@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ガントチャート | テストスキル教育サイト</title>
+<meta name="description" content="作業を縦に、日付を横に並べ、いつ何を行うかを棒で示す表です。遅れに早く気づくために使います。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><h2>はじめに</h2><ul><li><a href="index.html">このサイトについて</a></li></ul><h2>テストの基礎</h2><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li></ul><h2>テスト技法</h2><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li></ul><h2>テストの実務</h2><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul><h2>計画と管理</h2><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html" aria-current="page">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li></ul><h2>品質の分析</h2><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul><h2>テスト自動化</h2><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">計画と管理</p><h1>ガントチャート</h1><p class="lead">作業を縦に、日付を横に並べ、いつ何を行うかを棒で示す表です。遅れに早く気づくために使います。</p>
+<h2 id="s1">何が分かるか</h2>
+<ul><li>どの作業を、いつ始めて、いつ終えるか</li><li>同時に進む作業はどれか</li><li>今日の時点で、予定より遅れているか</li></ul>
+<h2 id="s2">例題：10日間のテスト</h2>
+<figure><svg viewBox="0 0 720 230" role="img" aria-label="10日間の予定。7日目の終わりで、テスト実行は予定の50%に対して25%まで進んでいる" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Meiryo, sans-serif" font-size="14"><path d="M170 40V200" stroke="#d8dee5"/><text x="196.5" y="32" text-anchor="middle" fill="#566373" font-weight="400">1</text><path d="M223 40V200" stroke="#d8dee5"/><text x="249.5" y="32" text-anchor="middle" fill="#566373" font-weight="400">2</text><path d="M276 40V200" stroke="#d8dee5"/><text x="302.5" y="32" text-anchor="middle" fill="#566373" font-weight="400">3</text><path d="M329 40V200" stroke="#d8dee5"/><text x="355.5" y="32" text-anchor="middle" fill="#566373" font-weight="400">4</text><path d="M382 40V200" stroke="#d8dee5"/><text x="408.5" y="32" text-anchor="middle" fill="#566373" font-weight="400">5</text><path d="M435 40V200" stroke="#d8dee5"/><text x="461.5" y="32" text-anchor="middle" fill="#566373" font-weight="400">6</text><path d="M488 40V200" stroke="#d8dee5"/><text x="514.5" y="32" text-anchor="middle" fill="#566373" font-weight="400">7</text><path d="M541 40V200" stroke="#d8dee5"/><text x="567.5" y="32" text-anchor="middle" fill="#566373" font-weight="400">8</text><path d="M594 40V200" stroke="#d8dee5"/><text x="620.5" y="32" text-anchor="middle" fill="#566373" font-weight="400">9</text><path d="M647 40V200" stroke="#d8dee5"/><text x="673.5" y="32" text-anchor="middle" fill="#566373" font-weight="400">10</text><path d="M700 40V200" stroke="#d8dee5"/><text x="160" y="32" text-anchor="end" fill="#566373" font-weight="400">日目</text><text x="160" y="68" text-anchor="end" fill="#1d2733" font-weight="400">テストケースの作成</text><rect x="172" y="50" width="208" height="24" rx="4" fill="#cfe3ef"/><rect x="172" y="50" width="208" height="24" rx="4" fill="#0b5c8a"/><text x="160" y="106" text-anchor="end" fill="#1d2733" font-weight="400">環境の準備</text><rect x="278" y="88" width="155" height="24" rx="4" fill="#cfe3ef"/><rect x="278" y="88" width="155" height="24" rx="4" fill="#0b5c8a"/><text x="160" y="144" text-anchor="end" fill="#1d2733" font-weight="400">テスト実行</text><rect x="437" y="126" width="208" height="24" rx="4" fill="#cfe3ef"/><rect x="437" y="126" width="52.0" height="24" rx="4" fill="#0b5c8a"/><text x="160" y="182" text-anchor="end" fill="#1d2733" font-weight="400">確認テスト</text><rect x="543" y="164" width="155" height="24" rx="4" fill="#cfe3ef"/><path d="M541 38V206" stroke="#b4541a" stroke-width="2" stroke-dasharray="5 4"/><text x="541" y="222" text-anchor="middle" fill="#1d2733" font-weight="700">7日目の終わり</text><rect x="10" y="212" width="14" height="10" rx="2" fill="#0b5c8a"/><text x="30" y="222" text-anchor="start" fill="#566373" font-weight="400">終わった分</text><rect x="115" y="212" width="14" height="10" rx="2" fill="#cfe3ef"/><text x="135" y="222" text-anchor="start" fill="#566373" font-weight="400">残りの予定</text></svg><figcaption>7日目が終わった時点のガントチャート。濃い部分が終わった分</figcaption></figure>
+<div class="table"><table><thead><tr><th scope="col">作業</th><th scope="col">予定</th><th scope="col">始めるための条件</th><th scope="col">7日目の終わりの進み具合</th></tr></thead><tbody><tr><td>テストケースの作成</td><td>1〜4日目</td><td>－</td><td>100%</td></tr><tr><td>環境の準備</td><td>3〜5日目</td><td>－</td><td>100%</td></tr><tr><td>テスト実行</td><td>6〜9日目</td><td>上の2つが終わっている</td><td>25%</td></tr><tr><td>確認テスト</td><td>8〜10日目</td><td>テスト実行を2日行っている</td><td>0%</td></tr></tbody></table></div>
+<p>テスト実行は4日間の作業で、7日目の終わりには2日分、つまり50%まで進んでいる予定でした。実際は25%なので、<strong>1日分遅れている</strong>と読み取れます。</p>
+<h2 id="s3">更新と報告のしかた</h2>
+<ol><li>決まった時刻に、作業ごとの進み具合を入れる。</li><li>「50%」のような感覚ではなく、数えられるもので決める。例：80件のうち20件を実行したので25%。</li><li>遅れがあれば、すぐに報告する。次の4つを伝える。<ul><li>どの作業が、どれだけ遅れているか</li><li>遅れた理由</li><li>後の作業や終了日への影響</li><li>取り戻す案、または相談したいこと</li></ul></li></ol>
+<aside class="callout tip"><p class="callout-title">コツ</p><p>報告の例：「テスト実行が1日分遅れています。ログインできない不具合で、1日止まったためです。このままだと終了が1日延びます。優先度の低い10件を後に回してよいか、相談させてください。」</p></aside>
+<h2 id="s4">間違えやすい点</h2>
+<h3 id="s5">「ほぼ終わり」を90%とする</h3>
+<p>残りの10%に、難しい作業が残っていることがよくあります。終わった件数で示します。</p>
+<h3 id="s6">遅れを自分だけで取り戻そうとする</h3>
+<p>報告が遅れるほど、選べる手段が減ります。取り戻せそうでも、まず伝えます。</p>
+<h3 id="s7">作業のつながりを見ない</h3>
+<p>後の作業が待っているものの遅れは、全体の遅れにつながります。後の作業に余裕があるものは、少し遅れても終了日は変わりません。</p>
+<h2 id="s8">練習</h2>
+<p>例題の計画で、次の場合に終了日はどうなりますか。確認テストは、テスト実行を始めて3日目に始めるものとします。</p>
+<ol><li>テストケースの作成が1日遅れ、5日目に終わった</li><li>環境の準備が2日遅れ、7日目に終わった</li></ol>
+<details><summary>答えを見る</summary><ol><li>変わらない。テスト実行は6日目に始まるので、5日目に終われば間に合う</li><li>2日延びる。テスト実行は8〜11日目、確認テストは10〜12日目になる</li></ol></details>
+<h2 id="s9">次に学ぶこと</h2>
+<ul><li>件数を正しく数えるための記録：<a href="test-execution.html">テスト実行</a></li><li>遅れた理由を次に生かす：<a href="kpt.html">KPTによる振り返り</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="critical-path.html">クリティカルパス法</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="test-estimation.html"><span>前へ</span>テストの見積り</a><a class="next" href="critical-path.html"><span>次へ</span>クリティカルパス法</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">何が分かるか</a></li><li class="l2"><a href="#s2">例題：10日間のテスト</a></li><li class="l2"><a href="#s3">更新と報告のしかた</a></li><li class="l2"><a href="#s4">間違えやすい点</a></li><li class="l3"><a href="#s5">「ほぼ終わり」を90%とする</a></li><li class="l3"><a href="#s6">遅れを自分だけで取り戻そうとする</a></li><li class="l3"><a href="#s7">作業のつながりを見ない</a></li><li class="l2"><a href="#s8">練習</a></li><li class="l2"><a href="#s9">次に学ぶこと</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

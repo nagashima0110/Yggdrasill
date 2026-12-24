@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>クリティカルパス法 | テストスキル教育サイト</title>
+<meta name="description" content="作業のつながりから、全体の終了日を決めている作業の並びを見つける方法です。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><h2>はじめに</h2><ul><li><a href="index.html">このサイトについて</a></li></ul><h2>テストの基礎</h2><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li></ul><h2>テスト技法</h2><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li></ul><h2>テストの実務</h2><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul><h2>計画と管理</h2><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html" aria-current="page">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li></ul><h2>品質の分析</h2><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul><h2>テスト自動化</h2><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">計画と管理</p><h1>クリティカルパス法</h1><p class="lead">作業のつながりから、全体の終了日を決めている作業の並びを見つける方法です。</p>
+<h2 id="s1">どんなときに使うか</h2>
+<p>作業が枝分かれして同時に進むとき、「どの作業が遅れると、全体が遅れるのか」を知るために使います。終了日を早めたいとき、どこに人を足すべきかも分かります。</p>
+<h2 id="s2">例題：テストの計画</h2>
+<div class="table"><table><thead><tr><th scope="col">作業</th><th scope="col">日数</th><th scope="col">先に終わっている必要がある作業</th></tr></thead><tbody><tr><td>A テスト計画</td><td>2</td><td>－</td></tr><tr><td>B テストケースの作成</td><td>4</td><td>A</td></tr><tr><td>C 環境の構築</td><td>2</td><td>A</td></tr><tr><td>D テストデータの準備</td><td>1</td><td>C</td></tr><tr><td>E テスト実行</td><td>5</td><td>B、D</td></tr><tr><td>F 報告書の作成</td><td>1</td><td>E</td></tr></tbody></table></div>
+<figure><svg viewBox="0 0 720 230" role="img" aria-label="AからB、E、Fへ進む道が12日、AからC、D、E、Fへ進む道が11日。長い前者がクリティカルパス" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Meiryo, sans-serif" font-size="14"><defs><marker id="critical-path-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#566373"/></marker><marker id="critical-path-b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#b4541a"/></marker></defs><rect x="10" y="90" width="100" height="56" rx="6" fill="#e6f1f7" stroke="#b4541a" stroke-width="2.5"/><text x="60.0" y="113.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">A　2日</text><text x="60.0" y="133.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">テスト計画</text><rect x="170" y="20" width="100" height="56" rx="6" fill="#e6f1f7" stroke="#b4541a" stroke-width="2.5"/><text x="220.0" y="43.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">B　4日</text><text x="220.0" y="63.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">ケース作成</text><rect x="170" y="160" width="100" height="56" rx="6" fill="#fff" stroke="#566373" stroke-width="1.5"/><text x="220.0" y="183.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">C　2日</text><text x="220.0" y="203.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">環境の構築</text><rect x="320" y="160" width="104" height="56" rx="6" fill="#fff" stroke="#566373" stroke-width="1.5"/><text x="372.0" y="183.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">D　1日</text><text x="372.0" y="203.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">データの準備</text><rect x="460" y="90" width="100" height="56" rx="6" fill="#e6f1f7" stroke="#b4541a" stroke-width="2.5"/><text x="510.0" y="113.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">E　5日</text><text x="510.0" y="133.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">テスト実行</text><rect x="610" y="90" width="100" height="56" rx="6" fill="#e6f1f7" stroke="#b4541a" stroke-width="2.5"/><text x="660.0" y="113.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">F　1日</text><text x="660.0" y="133.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">報告書</text><path d="M110 108L166 62" fill="none" stroke="#b4541a" stroke-width="3" marker-end="url(#critical-path-b)"/><path d="M270 48H400L464 86" fill="none" stroke="#b4541a" stroke-width="3" marker-end="url(#critical-path-b)"/><path d="M560 118H606" fill="none" stroke="#b4541a" stroke-width="3" marker-end="url(#critical-path-b)"/><path d="M110 130L166 176" fill="none" stroke="#566373" stroke-width="1.5" marker-end="url(#critical-path-a)"/><path d="M270 188H316" fill="none" stroke="#566373" stroke-width="1.5" marker-end="url(#critical-path-a)"/><path d="M424 176L464 150" fill="none" stroke="#566373" stroke-width="1.5" marker-end="url(#critical-path-a)"/></svg><figcaption>作業のつながり。オレンジの太い線がクリティカルパス</figcaption></figure>
+<p>始めから終わりまでの道は2本あります。</p>
+<ul><li>A→B→E→F：2＋4＋5＋1＝<strong>12日</strong></li><li>A→C→D→E→F：2＋2＋1＋5＋1＝11日</li></ul>
+<p>長いほうの A→B→E→F が<strong>クリティカルパス</strong>です。全体は12日より短くなりません。</p>
+<h2 id="s3">余裕の日数</h2>
+<div class="table"><table><thead><tr><th scope="col">作業</th><th scope="col">最も早い開始</th><th scope="col">最も早い終了</th><th scope="col">最も遅い開始</th><th scope="col">余裕</th></tr></thead><tbody><tr><td>A</td><td>1日目</td><td>2日目</td><td>1日目</td><td>0日</td></tr><tr><td>B</td><td>3日目</td><td>6日目</td><td>3日目</td><td>0日</td></tr><tr><td>C</td><td>3日目</td><td>4日目</td><td>4日目</td><td>1日</td></tr><tr><td>D</td><td>5日目</td><td>5日目</td><td>6日目</td><td>1日</td></tr><tr><td>E</td><td>7日目</td><td>11日目</td><td>7日目</td><td>0日</td></tr><tr><td>F</td><td>12日目</td><td>12日目</td><td>12日目</td><td>0日</td></tr></tbody></table></div>
+<p>余裕が0日の作業が、クリティカルパスの上にあります。CとDの1日は、<strong>2つで合わせて1日</strong>です。Cで使うと、Dには残りません。</p>
+<h2 id="s4">手順</h2>
+<ol><li>作業と日数を書き出す。</li><li>先に終わる必要がある作業を決める。</li><li>始めから順に、最も早い開始と終了を計算する。</li><li>終わりから逆に、最も遅い開始と終了を計算する。</li><li>差が0の作業を結ぶ。</li></ol>
+<p>作業が多いときは、日程を管理するツールで計算できます。</p>
+<h2 id="s5">終了日を早めるには</h2>
+<ul><li>クリティカルパスの上の作業を短くする。例題ではBに人を足す。</li><li>順番に行う作業の一部を、重ねて進める。例えば、できたテストケースから実行を始める。</li></ul>
+<p>例題でBを1日短くすると、2本の道はどちらも11日になります。さらに早めるには、両方の道を短くする必要があります。</p>
+<h2 id="s6">間違えやすい点</h2>
+<h3 id="s7">最初に見つけた道だけを見続ける</h3>
+<p>日数が変わると、クリティカルパスも変わります。進み具合を反映するたびに計算し直します。</p>
+<h3 id="s8">人の取り合いを忘れる</h3>
+<p>BとCを同じ人が行うなら、同時には進みません。担当者も考えて順番を決めます。</p>
+<h3 id="s9">余裕がある作業を放っておく</h3>
+<p>余裕を使い切ると、その道が新しいクリティカルパスになります。</p>
+<h2 id="s10">練習</h2>
+<p>例題で、Cの環境の構築が2日から4日に延びました。全体は何日になり、クリティカルパスはどう変わりますか。</p>
+<details><summary>答えを見る</summary><ul><li>A→B→E→F：12日のまま</li><li>A→C→D→E→F：2＋4＋1＋5＋1＝13日</li></ul>
+<p>全体は13日になり、クリティカルパスは A→C→D→E→F に変わります。Cは2日延びましたが、余裕が1日あったので、全体の遅れは1日です。</p></details>
+<h2 id="s11">次に学ぶこと</h2>
+<ul><li>日程を表にする：<a href="gantt-chart.html">ガントチャート</a></li><li>日数を見積もる：<a href="test-estimation.html">テストの見積り</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="gantt-chart.html"><span>前へ</span>ガントチャート</a><a class="next" href="test-progress-curve.html"><span>次へ</span>テスト消化曲線</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">どんなときに使うか</a></li><li class="l2"><a href="#s2">例題：テストの計画</a></li><li class="l2"><a href="#s3">余裕の日数</a></li><li class="l2"><a href="#s4">手順</a></li><li class="l2"><a href="#s5">終了日を早めるには</a></li><li class="l2"><a href="#s6">間違えやすい点</a></li><li class="l3"><a href="#s7">最初に見つけた道だけを見続ける</a></li><li class="l3"><a href="#s8">人の取り合いを忘れる</a></li><li class="l3"><a href="#s9">余裕がある作業を放っておく</a></li><li class="l2"><a href="#s10">練習</a></li><li class="l2"><a href="#s11">次に学ぶこと</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

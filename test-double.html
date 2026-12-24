@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>テストダブル | テストスキル教育サイト</title>
+<meta name="description" content="テストの対象が使う部品を、テスト用の代わりの部品に置き換える方法です。スタブやモックなどがあります。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><h2>はじめに</h2><ul><li><a href="index.html">このサイトについて</a></li></ul><h2>テストの基礎</h2><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li></ul><h2>テスト技法</h2><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li></ul><h2>テストの実務</h2><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul><h2>計画と管理</h2><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li></ul><h2>品質の分析</h2><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul><h2>テスト自動化</h2><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html" aria-current="page">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">テスト自動化</p><h1>テストダブル</h1><p class="lead">テストの対象が使う部品を、テスト用の代わりの部品に置き換える方法です。スタブやモックなどがあります。</p>
+<h2 id="s1">どんなときに使うか</h2>
+<ul><li>つながる先がまだできていない</li><li>社外のサービスなど、テストで本物を使えない</li><li>「通信が切れた」など、本物では起こしにくい場面を試したい</li><li>テストを速く、いつも同じ結果にしたい</li></ul>
+<h2 id="s2">主な種類</h2>
+<div class="table"><table><thead><tr><th scope="col">種類</th><th scope="col">役割</th><th scope="col">例</th></tr></thead><tbody><tr><td>スタブ</td><td>決めた答えを返す</td><td>「空きがある」と必ず答える、会議室の検索</td></tr><tr><td>モック</td><td>正しく呼ばれたかを確かめる</td><td>確認メールが1回だけ送られたかを確かめる</td></tr><tr><td>フェイク</td><td>簡単に作った、実際に動く代わり</td><td>メモリの中だけで動くデータベース</td></tr></tbody></table></div>
+<p>名前の使い分けは、人やツールで違います。ツールがすべてを「モック」と呼ぶこともあります。</p>
+<h2 id="s3">例題：予約の処理を試す</h2>
+<p>予約の処理は、会議室の空きを調べ、空いていれば登録し、メールを送ります。</p>
+<pre><code>def reserve(room, rooms, mail):
+    if not rooms.is_free(room):
+        return &quot;満室です&quot;
+    mail.send(&quot;予約しました&quot;)
+    return &quot;予約しました&quot;</code></pre>
+<p>本物のデータベースとメールを使わずに、Python の標準機能で試します。</p>
+<pre><code>from unittest.mock import Mock
+
+def test_free_room():
+    rooms = Mock()
+    rooms.is_free.return_value = True      # スタブ：空いていると答える
+    mail = Mock()
+
+    assert reserve(&quot;A&quot;, rooms, mail) == &quot;予約しました&quot;
+    mail.send.assert_called_once_with(&quot;予約しました&quot;)  # モック：1回だけ呼ばれた
+
+def test_full_room():
+    rooms = Mock()
+    rooms.is_free.return_value = False     # スタブ：空いていないと答える
+    mail = Mock()
+
+    assert reserve(&quot;A&quot;, rooms, mail) == &quot;満室です&quot;
+    mail.send.assert_not_called()          # モック：呼ばれていない</code></pre>
+<p>2つ目のテストは、「満室なのにメールが届く」という不具合を見つけられます。</p>
+<h2 id="s4">手順</h2>
+<ol><li>テストの対象を決める。</li><li>対象が使う部品のうち、遅いもの、不安定なもの、本物を使えないものを選ぶ。</li><li>答えを決めたいならスタブ、呼び方を確かめたいならモックにする。</li><li>本物とつなぐ結合テストを、別に用意する。</li></ol>
+<h2 id="s5">間違えやすい点</h2>
+<h3 id="s6">代わりの部品だけで安心する</h3>
+<p>本物の答えの形が変わっても、スタブは古い答えを返し続けます。テストは合格し、本番で失敗します。本物とつなぐテストを必ず残します。</p>
+<h3 id="s7">何でも置き換える</h3>
+<p>すぐに終わる計算まで置き換えると、何を確かめているのか分からなくなります。</p>
+<h3 id="s8">呼び方を細かく確かめすぎる</h3>
+<p>呼ぶ順番や回数をすべて確かめると、正しい改善をしただけでテストが失敗します。利用者にとって意味のあることだけを確かめます。</p>
+<h2 id="s9">練習</h2>
+<p>次の場合、スタブとモックのどちらを使いますか。</p>
+<ol><li>為替レートのサービスが「1ドル150円」と答えたときの、金額の計算を確かめたい</li><li>予約を取り消したとき、返金の処理が1回だけ呼ばれることを確かめたい</li></ol>
+<details><summary>答えを見る</summary><ol><li>スタブ。決めたレートを返させ、計算の結果を確かめる</li><li>モック。返金の処理が呼ばれた回数を確かめる</li></ol></details>
+<h2 id="s10">次に学ぶこと</h2>
+<ul><li>層ごとの配分を考える：<a href="test-pyramid.html">テストピラミッド</a></li><li>テストのプログラムを読みやすく保つ：<a href="refactoring-tests.html">テストコードのリファクタリング</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="test-pyramid.html"><span>前へ</span>テストピラミッド</a><a class="next" href="data-keyword-driven.html"><span>次へ</span>データ駆動テストとキーワード駆動テスト</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">どんなときに使うか</a></li><li class="l2"><a href="#s2">主な種類</a></li><li class="l2"><a href="#s3">例題：予約の処理を試す</a></li><li class="l2"><a href="#s4">手順</a></li><li class="l2"><a href="#s5">間違えやすい点</a></li><li class="l3"><a href="#s6">代わりの部品だけで安心する</a></li><li class="l3"><a href="#s7">何でも置き換える</a></li><li class="l3"><a href="#s8">呼び方を細かく確かめすぎる</a></li><li class="l2"><a href="#s9">練習</a></li><li class="l2"><a href="#s10">次に学ぶこと</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

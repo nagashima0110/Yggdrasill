@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>リスクベースドテスト | テストスキル教育サイト</title>
+<meta name="description" content="問題の起きやすさと、起きたときの影響をもとに、テストの力のかけ方と順番を決める進め方です。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><h2>はじめに</h2><ul><li><a href="index.html">このサイトについて</a></li></ul><h2>テストの基礎</h2><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li></ul><h2>テスト技法</h2><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li></ul><h2>テストの実務</h2><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul><h2>計画と管理</h2><ul><li><a href="risk-based-testing.html" aria-current="page">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li></ul><h2>品質の分析</h2><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul><h2>テスト自動化</h2><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">計画と管理</p><h1>リスクベースドテスト</h1><p class="lead">問題の起きやすさと、起きたときの影響をもとに、テストの力のかけ方と順番を決める進め方です。</p>
+<h2 id="s1">どんなときに使うか</h2>
+<p>すべてを同じ深さで試す時間はありません。どこを厚く、どこを薄くするかを決め、その理由を関係者に説明したいときに使います。</p>
+<h2 id="s2">リスクの大きさ</h2>
+<blockquote><p>リスクの大きさ＝起きやすさ×影響の大きさ</p></blockquote>
+<div class="table"><table><thead><tr><th scope="col">点</th><th scope="col">起きやすさ</th><th scope="col">影響の大きさ</th></tr></thead><tbody><tr><td>3</td><td>新しい技術、複雑、変更が多い</td><td>業務が止まる、お金や個人情報に関わる</td></tr><tr><td>2</td><td>一部を変更した</td><td>業務が遅れる。別の方法で続けられる</td></tr><tr><td>1</td><td>変更がなく、実績がある</td><td>見た目の問題など、業務は続けられる</td></tr></tbody></table></div>
+<h2 id="s3">例題：会議室予約システムの改修</h2>
+<div class="table"><table><thead><tr><th scope="col">機能</th><th scope="col">起こりうる問題</th><th scope="col">起きやすさ</th><th scope="col">影響</th><th scope="col">大きさ</th><th scope="col">試し方</th></tr></thead><tbody><tr><td>予約の登録（同時の操作に対応）</td><td>二重に予約される</td><td>3</td><td>3</td><td>9</td><td>最初に行う。境界値、同時操作、探索的テスト</td></tr><tr><td>権限の設定（一部を変更）</td><td>他の部署の予約が見える</td><td>2</td><td>3</td><td>6</td><td>権限と操作の組み合わせをすべて試す</td></tr><tr><td>毎週の予約（新しい機能）</td><td>祝日の予約がずれる</td><td>3</td><td>2</td><td>6</td><td>主な繰り返し方と、月や年をまたぐ場合を試す</td></tr><tr><td>一覧の印刷（変更なし）</td><td>表の端が切れる</td><td>1</td><td>1</td><td>1</td><td>代表的な1件だけ試す</td></tr></tbody></table></div>
+<p>9点を先に行います。途中で時間がなくなっても、大きなリスクは確かめ終わっています。</p>
+<h2 id="s4">手順</h2>
+<ol><li>開発、業務、運用の担当者を集め、起こりうる問題を挙げる。</li><li>基準の表をそろえてから、点を付ける。</li><li>大きさごとに、試し方と終える条件を決める。</li><li>薄くする範囲と、残るリスクを関係者に伝え、合意を得る。</li><li>不具合の出方や仕様の変更に合わせて、点を見直す。</li></ol>
+<aside class="callout tip"><p class="callout-title">コツ</p><p>点が人によって分かれたら、平均を取る前に理由を聞きます。知っていることの違いが見つかります。</p></aside>
+<h2 id="s5">間違えやすい点</h2>
+<h3 id="s6">テスト担当だけで決める</h3>
+<p>影響の大きさは業務の担当者が、起きやすさは開発の担当者がよく知っています。</p>
+<h3 id="s7">点数だけで決める</h3>
+<p>「起きやすさ1、影響3」と「起きやすさ3、影響1」は、どちらも3点です。しかし、めったに起きなくても業務が止まる問題は、別に扱うべきことがあります。</p>
+<h3 id="s8">最初に決めたまま使う</h3>
+<p>低いと思った機能で不具合が続けば、起きやすさを上げて、テストを足します。</p>
+<h2 id="s9">練習</h2>
+<p>次の2つに点を付け、どちらを先に試すかを決めてください。</p>
+<ol><li>経費の振込額の計算。今回、計算の方法を変えた</li><li>申請画面のヘルプの文章。今回、書き直した</li></ol>
+<details><summary>答えの例を見る</summary><ol><li>起きやすさは、計算の方法を変えたので2〜3。影響は、お金に関わるので3。大きさは6〜9</li><li>起きやすさは、書き直したので2。影響は、業務を続けられるので1。大きさは2</li></ol>
+<p>先に試すのは1です。点に加えて、理由を言えることが大切です。</p></details>
+<h2 id="s10">次に学ぶこと</h2>
+<ul><li>問題の起き方を詳しく調べる：<a href="fmea-fta.html">FMEAとFTA</a></li><li>日程や体制のリスク：<a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="ai-prompting.html"><span>前へ</span>生成AIへの指示の書き方</a><a class="next" href="test-estimation.html"><span>次へ</span>テストの見積り</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">どんなときに使うか</a></li><li class="l2"><a href="#s2">リスクの大きさ</a></li><li class="l2"><a href="#s3">例題：会議室予約システムの改修</a></li><li class="l2"><a href="#s4">手順</a></li><li class="l2"><a href="#s5">間違えやすい点</a></li><li class="l3"><a href="#s6">テスト担当だけで決める</a></li><li class="l3"><a href="#s7">点数だけで決める</a></li><li class="l3"><a href="#s8">最初に決めたまま使う</a></li><li class="l2"><a href="#s9">練習</a></li><li class="l2"><a href="#s10">次に学ぶこと</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

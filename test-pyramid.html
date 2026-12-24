@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>テストピラミッド | テストスキル教育サイト</title>
+<meta name="description" content="自動テストを、小さく速いものほど多く、画面を通す大きなものほど少なくするという、配分の考え方です。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><h2>はじめに</h2><ul><li><a href="index.html">このサイトについて</a></li></ul><h2>テストの基礎</h2><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li></ul><h2>テスト技法</h2><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li></ul><h2>テストの実務</h2><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul><h2>計画と管理</h2><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li></ul><h2>品質の分析</h2><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul><h2>テスト自動化</h2><ul><li><a href="test-pyramid.html" aria-current="page">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">テスト自動化</p><h1>テストピラミッド</h1><p class="lead">自動テストを、小さく速いものほど多く、画面を通す大きなものほど少なくするという、配分の考え方です。</p>
+<h2 id="s1">どんなときに使うか</h2>
+<p>自動テストをどの段階で作るかを決めるときに使います。画面を操作するテストばかりが増え、「遅い」「よく失敗する」と困っているときの見直しにも役立ちます。</p>
+<h2 id="s2">3つの層</h2>
+<figure><svg viewBox="0 0 720 284" role="img" aria-label="上から順に、画面を通すテスト、結合テスト、単体テスト。下ほど数が多い" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Meiryo, sans-serif" font-size="14"><path d="M230.0 20L230.0 20L298.0 100L162.0 100z" fill="#0b5c8a"/><text x="230" y="80.0" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">E2E</text><path d="M272.0 60.0H470" stroke="#d8dee5" stroke-width="1.5"/><text x="478" y="65.0" text-anchor="start" fill="#1d2733" font-weight="400" font-size="14">画面を通すテスト：少なく</text><path d="M156.9 106L303.1 106L371.1 186L88.9 186z" fill="#0b5c8a"/><text x="230" y="151.0" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">結合テスト</text><path d="M345.1 146.0H470" stroke="#d8dee5" stroke-width="1.5"/><text x="478" y="151.0" text-anchor="start" fill="#1d2733" font-weight="400" font-size="14">部品同士のつながり：中くらい</text><path d="M83.80000000000001 192L376.2 192L444.2 272L15.800000000000011 272z" fill="#0b5c8a"/><text x="230" y="237.0" text-anchor="middle" fill="#fff" font-weight="700" font-size="14">単体テスト</text><path d="M418.2 232.0H470" stroke="#d8dee5" stroke-width="1.5"/><text x="478" y="237.0" text-anchor="start" fill="#1d2733" font-weight="400" font-size="14">1つの部品：多く</text></svg><figcaption>下の層ほど数を多くする</figcaption></figure>
+<div class="table"><table><thead><tr><th scope="col">層</th><th scope="col">確かめること</th><th scope="col">速さ</th><th scope="col">失敗したときの原因</th></tr></thead><tbody><tr><td>画面を通すテスト（E2E）</td><td>利用者の操作の流れ</td><td>遅い</td><td>探す範囲が広い</td></tr><tr><td>結合テスト（APIなど）</td><td>部品同士のつながり</td><td>中くらい</td><td>ある程度絞れる</td></tr><tr><td>単体テスト</td><td>1つの部品の計算や判定</td><td>速い</td><td>すぐ分かる</td></tr></tbody></table></div>
+<h2 id="s3">例題：画面のテストを減らす</h2>
+<blockquote><p>画面を通す自動テストが100件ある。1件に3分かかる。このうち70件は、人数や日付の入力チェックを確かめている。</p></blockquote>
+<p>いまは 100件×3分＝300分、つまり5時間かかります。</p>
+<p>入力チェックの70件を、画面を通さない API のテストに移します。1件5秒なら、70件で約6分です。</p>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col">件数</th><th scope="col">時間</th></tr></thead><tbody><tr><td>画面のテスト</td><td>30件</td><td>90分</td></tr><tr><td>APIのテスト</td><td>70件</td><td>約6分</td></tr><tr><td>合計</td><td>100件</td><td><strong>約96分</strong></td></tr></tbody></table></div>
+<p>件数も確かめる内容も同じまま、3分の1以下の時間になりました。夜に1回だけだったテストを、昼にも行えます。</p>
+<p>ただし、エラーの文が画面に正しく出ることは、画面のテストで少なくとも1件残します。</p>
+<h2 id="s4">どの層で確かめるかを決める</h2>
+<ol><li>確かめたいことを書く。</li><li>単体テストで確かめられるなら、単体テストで行う。</li><li>部品のつながりが必要なら、結合テストで行う。</li><li>利用者の大切な流れだけを、画面のテストで行う。</li><li>同じことを複数の層で確かめていれば、上の層を減らす。</li></ol>
+<h2 id="s5">間違えやすい点</h2>
+<h3 id="s6">割合を守ることが目的になる</h3>
+<p>「70%、20%、10%」のような割合は目安です。計算の少ないシステムでは、結合テストが多くなることもあります。速さと、問題を見つける力で判断します。</p>
+<h3 id="s7">画面のテストをなくす</h3>
+<p>単体テストがすべて合格しても、部品をつなぐと動かないことがあります。大切な流れは残します。</p>
+<h3 id="s8">テスト担当だけで決める</h3>
+<p>単体テストは、多くの場合、開発担当が書きます。何をどの層で確かめるかを、一緒に決めます。</p>
+<h2 id="s9">練習</h2>
+<p>次の3つを、どの層で確かめますか。</p>
+<ol><li>割引の計算が正しい</li><li>予約を登録すると、データベースに保存される</li><li>ログインして予約し、一覧に表示される</li></ol>
+<details><summary>答えを見る</summary><ol><li>単体テスト。計算だけなので、画面もデータベースも要らない</li><li>結合テスト。処理とデータベースのつながりを確かめる</li><li>画面を通すテスト。利用者の大切な流れを確かめる</li></ol></details>
+<h2 id="s10">次に学ぶこと</h2>
+<ul><li>部品を切り離して試す：<a href="test-double.html">テストダブル</a></li><li>テストの段階の考え方：<a href="v-model.html">V字モデルとテストレベル</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="gqm.html"><span>前へ</span>GQM</a><a class="next" href="test-double.html"><span>次へ</span>テストダブル</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">どんなときに使うか</a></li><li class="l2"><a href="#s2">3つの層</a></li><li class="l2"><a href="#s3">例題：画面のテストを減らす</a></li><li class="l2"><a href="#s4">どの層で確かめるかを決める</a></li><li class="l2"><a href="#s5">間違えやすい点</a></li><li class="l3"><a href="#s6">割合を守ることが目的になる</a></li><li class="l3"><a href="#s7">画面のテストをなくす</a></li><li class="l3"><a href="#s8">テスト担当だけで決める</a></li><li class="l2"><a href="#s9">練習</a></li><li class="l2"><a href="#s10">次に学ぶこと</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

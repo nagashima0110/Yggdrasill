@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>パイプラインと品質ゲート | テストスキル教育サイト</title>
+<meta name="description" content="変更のたびにテストを自動で動かす流れを、ファイルに書いて管理し、基準を満たさない変更を止める仕組みです。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><h2>はじめに</h2><ul><li><a href="index.html">このサイトについて</a></li></ul><h2>テストの基礎</h2><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li></ul><h2>テスト技法</h2><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li></ul><h2>テストの実務</h2><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul><h2>計画と管理</h2><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li></ul><h2>品質の分析</h2><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul><h2>テスト自動化</h2><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html" aria-current="page">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">テスト自動化</p><h1>パイプラインと品質ゲート</h1><p class="lead">変更のたびにテストを自動で動かす流れを、ファイルに書いて管理し、基準を満たさない変更を止める仕組みです。</p>
+<h2 id="s1">用語</h2>
+<div class="table"><table><thead><tr><th scope="col">用語</th><th scope="col">意味</th></tr></thead><tbody><tr><td>CI</td><td>変更をこまめに合わせ、そのたびに自動で組み立ててテストすること</td></tr><tr><td>CD</td><td>いつでも公開できる状態を保つこと。または、自動で公開すること</td></tr><tr><td>パイプライン</td><td>組み立て、テスト、公開などを順につないだ流れ</td></tr><tr><td>Pipeline as Code</td><td>パイプラインの内容を、画面の設定ではなくファイルに書くこと</td></tr><tr><td>品質ゲート</td><td>次へ進むための基準。満たさなければ止める</td></tr></tbody></table></div>
+<h2 id="s2">ファイルに書くと何が良いか</h2>
+<ul><li>誰が、いつ、なぜ変えたかが残る</li><li>プログラムと同じように、レビューできる</li><li>間違えたら、前の版に戻せる</li><li>別の案件でも使える</li></ul>
+<h2 id="s3">例題：変更のたびにテストを動かす</h2>
+<p>GitHub Actions というサービスでの例です。書き方はサービスによって違いますが、考え方は同じです。</p>
+<pre><code>name: test
+on: [push]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: &quot;3.13&quot;
+      - run: pip install -r requirements.txt
+      - run: pytest tests/unit
+      - run: pytest tests/api</code></pre>
+<p>上から順に動き、途中で失敗すると、そこで止まります。速い単体テストを先に置くので、間違いに早く気づけます。</p>
+<h2 id="s4">品質ゲートの例</h2>
+<div class="table"><table><thead><tr><th scope="col">場所</th><th scope="col">基準</th><th scope="col">満たさないとき</th></tr></thead><tbody><tr><td>変更を取り込む前</td><td>単体テストとAPIのテストがすべて合格。1人以上がレビュー済み</td><td>取り込めない</td></tr><tr><td>検証環境に置く前</td><td>重大なセキュリティの警告が0件</td><td>置かない</td></tr><tr><td>公開の前</td><td>大切な流れの画面テストがすべて合格。未解決の重大な不具合が0件</td><td>公開しない。例外は責任者が決め、記録する</td></tr></tbody></table></div>
+<p>基準は、<strong>満たさなければ本当に止めるもの</strong>だけにします。</p>
+<h2 id="s5">手順</h2>
+<ol><li>いま手で行っている確認を書き出す。</li><li>速くて安定しているものから、パイプラインに入れる。</li><li>失敗したとき、誰に知らせ、誰が直すかを決める。</li><li>しばらくは止めずに結果だけを見て、基準が妥当かを確かめる。</li><li>基準を満たさない変更を止める設定にする。</li></ol>
+<h2 id="s6">間違えやすい点</h2>
+<h3 id="s7">失敗を放っておく</h3>
+<p>いつも失敗していると、新しい問題に気づけません。失敗したら、直すか、変更を戻すことを優先します。原因が不安定なテストなら、<a href="flaky-tests.html">不安定なテストの隔離</a>を行います。</p>
+<h3 id="s8">すべてを毎回動かす</h3>
+<p>結果が出るまで1時間かかると、誰も待ちません。変更のたびに動かすものと、夜に動かすものを分けます。</p>
+<h3 id="s9">パスワードをファイルに書く</h3>
+<p>ファイルは多くの人が見ます。パスワードや鍵は、サービスの秘密情報を保管する機能に入れます。</p>
+<h3 id="s10">基準を一度に厳しくする</h3>
+<p>古いプログラムに急に「カバレッジ80%」を求めると、意味のないテストが増えます。「いまより下げない」から始めます。</p>
+<h2 id="s11">練習</h2>
+<p>次の品質ゲートの問題点を挙げ、直してください。</p>
+<blockquote><p>公開の前に、品質が十分であることを確認する。満たさないときは注意する。</p></blockquote>
+<details><summary>答えの例を見る</summary><ul><li>「十分」の基準が決まっていないので、人によって判断が変わる</li><li>満たさなくても公開できてしまう</li></ul>
+<p>直した例：「公開の前に、大切な流れの画面テスト30件がすべて合格していること。1件でも不合格なら公開しない。例外は公開の責任者だけが認め、理由を記録する。」</p></details>
+<h2 id="s12">次に学ぶこと</h2>
+<ul><li>変更の取り込み方を決める：<a href="branch-strategy.html">ブランチ戦略</a></li><li>どのテストを先に動かすか：<a href="test-pyramid.html">テストピラミッド</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="automation-architecture.html"><span>前へ</span>自動テストの構造（gTAA）</a><a class="next" href="branch-strategy.html"><span>次へ</span>ブランチ戦略</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">用語</a></li><li class="l2"><a href="#s2">ファイルに書くと何が良いか</a></li><li class="l2"><a href="#s3">例題：変更のたびにテストを動かす</a></li><li class="l2"><a href="#s4">品質ゲートの例</a></li><li class="l2"><a href="#s5">手順</a></li><li class="l2"><a href="#s6">間違えやすい点</a></li><li class="l3"><a href="#s7">失敗を放っておく</a></li><li class="l3"><a href="#s8">すべてを毎回動かす</a></li><li class="l3"><a href="#s9">パスワードをファイルに書く</a></li><li class="l3"><a href="#s10">基準を一度に厳しくする</a></li><li class="l2"><a href="#s11">練習</a></li><li class="l2"><a href="#s12">次に学ぶこと</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

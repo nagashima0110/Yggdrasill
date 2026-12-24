@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>テストの見積り | テストスキル教育サイト</title>
+<meta name="description" content="テストに必要な作業時間を予測することです。過去の実績から求める方法と、作業を細かく分けて足し上げる方法を説明します。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><h2>はじめに</h2><ul><li><a href="index.html">このサイトについて</a></li></ul><h2>テストの基礎</h2><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li></ul><h2>テスト技法</h2><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li></ul><h2>テストの実務</h2><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul><h2>計画と管理</h2><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html" aria-current="page">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li></ul><h2>品質の分析</h2><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul><h2>テスト自動化</h2><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">計画と管理</p><h1>テストの見積り</h1><p class="lead">テストに必要な作業時間を予測することです。過去の実績から求める方法と、作業を細かく分けて足し上げる方法を説明します。</p>
+<h2 id="s1">2つの方法</h2>
+<div class="table"><table><thead><tr><th scope="col">方法</th><th scope="col">やり方</th><th scope="col">向いている場面</th></tr></thead><tbody><tr><td>類推見積り</td><td>似た案件の実績をもとに、違いを補正する</td><td>詳しいことが決まる前。早く知りたいとき</td></tr><tr><td>ボトムアップ見積り</td><td>作業を細かく分け、1つずつ見積もって足す</td><td>作業の内容が決まってから。正確に知りたいとき</td></tr></tbody></table></div>
+<p>両方で計算し、差が大きければ理由を調べると、見落としに気づけます。</p>
+<h2 id="s2">例題1：類推見積り</h2>
+<blockquote><p>前回の似た案件では、テストケース200件の実行に40時間かかった。今回は300件。ただし、初めて担当する人が多い。</p></blockquote>
+<ol><li>件数で合わせる：40時間×300÷200＝60時間</li><li>違いを補正する：慣れない分を2割増しとする。60時間×1.2＝<strong>72時間</strong></li></ol>
+<p>2割とした理由も書きます。理由がないと、後で見直せません。</p>
+<h2 id="s3">例題2：ボトムアップ見積り</h2>
+<p>まず、作業を成果物ごとに分けます（<strong>要素分解</strong>）。分けた一覧を WBS と呼びます。</p>
+<div class="table"><table><thead><tr><th scope="col">作業</th><th scope="col">計算</th><th scope="col">時間</th></tr></thead><tbody><tr><td>テスト計画</td><td>－</td><td>8</td></tr><tr><td>テスト分析と設計</td><td>－</td><td>16</td></tr><tr><td>テストケースの作成</td><td>120件×15分</td><td>30</td></tr><tr><td>環境とデータの準備</td><td>－</td><td>12</td></tr><tr><td>テスト実行</td><td>120件×10分</td><td>20</td></tr><tr><td>不具合の報告と確認テスト</td><td>12件と想定×1.5時間</td><td>18</td></tr><tr><td>報告書の作成</td><td>－</td><td>6</td></tr><tr><td>合計</td><td></td><td><strong>110</strong></td></tr></tbody></table></div>
+<p>予想できない作業のために1割の余裕を足すと、121時間です。</p>
+<p>1日のうちテストに使える時間を6時間とすると、121÷6＝20.2 なので、1人で<strong>21日</strong>かかります。</p>
+<h2 id="s4">手順</h2>
+<ol><li>見積りの前提を書く。例：対象の範囲、仕様が決まる日、使える環境。</li><li>作業を分ける。1つの作業が1〜2日で終わる大きさが目安。</li><li>実績をもとに時間を付ける。実績がなければ、少し試して測る。</li><li>不具合への対応と、余裕の時間を足す。</li><li>他の人に見てもらい、抜けを探す。</li><li>終わったら実績を記録し、次の見積りに使う。</li></ol>
+<h2 id="s5">間違えやすい点</h2>
+<h3 id="s6">実行の時間だけを数える</h3>
+<p>例題では、テスト実行は110時間のうち20時間だけです。準備、報告、確認テストも数えます。</p>
+<h3 id="s7">1日8時間で割る</h3>
+<p>会議、問い合わせ、メールの時間があります。実際に使える時間で割ります。</p>
+<h3 id="s8">希望の日に合わせて時間を減らす</h3>
+<p>作業量が同じなら、時間を減らしても終わりません。範囲を減らす、人を増やす、日を延ばす、の中から相談します。範囲は<a href="risk-based-testing.html">リスクベースドテスト</a>の考え方で選びます。</p>
+<h3 id="s9">1つの数字だけを伝える</h3>
+<p>「121時間」だけでなく、前提と、変わりうる点を一緒に伝えます。</p>
+<h2 id="s10">練習</h2>
+<p>次の条件で合計の時間と、1人で行う場合の日数を求めてください。余裕の時間は考えません。</p>
+<blockquote><p>計画と報告：10時間。テストケースの作成：90件×20分。実行：90件×10分。不具合：10件と想定×1時間。1日に使える時間：5時間。</p></blockquote>
+<details><summary>答えを見る</summary><ul><li>作成：90×20分＝30時間</li><li>実行：90×10分＝15時間</li><li>不具合：10時間</li><li>合計：10＋30＋15＋10＝65時間</li><li>日数：65÷5＝13日</li></ul></details>
+<h2 id="s11">次に学ぶこと</h2>
+<ul><li>作業を日程に並べる：<a href="gantt-chart.html">ガントチャート</a></li><li>終了日を決める作業を見つける：<a href="critical-path.html">クリティカルパス法</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="critical-path.html">クリティカルパス法</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="risk-based-testing.html"><span>前へ</span>リスクベースドテスト</a><a class="next" href="gantt-chart.html"><span>次へ</span>ガントチャート</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">2つの方法</a></li><li class="l2"><a href="#s2">例題1：類推見積り</a></li><li class="l2"><a href="#s3">例題2：ボトムアップ見積り</a></li><li class="l2"><a href="#s4">手順</a></li><li class="l2"><a href="#s5">間違えやすい点</a></li><li class="l3"><a href="#s6">実行の時間だけを数える</a></li><li class="l3"><a href="#s7">1日8時間で割る</a></li><li class="l3"><a href="#s8">希望の日に合わせて時間を減らす</a></li><li class="l3"><a href="#s9">1つの数字だけを伝える</a></li><li class="l2"><a href="#s10">練習</a></li><li class="l2"><a href="#s11">次に学ぶこと</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

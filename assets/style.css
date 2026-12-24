@@ -1,0 +1,51 @@
+:root { --ink:#1d2733; --sub:#566373; --line:#d8dee5; --bg:#fff; --panel:#f5f7f9; --accent:#0b5c8a; --accent-bg:#e6f1f7; --warn:#9a3b12; --warn-bg:#fdf1ea; --top:3.5rem; }
+* { box-sizing:border-box; }
+html { scroll-padding-top:calc(var(--top) + 1rem); }
+body { margin:0; color:var(--ink); background:var(--bg); font:16px/1.85 "Yu Gothic UI","Hiragino Sans","Meiryo",sans-serif; }
+a { color:var(--accent); text-underline-offset:.2em; }
+a:focus-visible, button:focus-visible, input:focus-visible, summary:focus-visible { outline:3px solid #f0a020; outline-offset:2px; }
+.skip { position:absolute; left:-999px; } .skip:focus { left:1rem; top:.5rem; z-index:20; background:#fff; padding:.25rem .75rem; }
+.top { position:sticky; top:0; z-index:10; height:var(--top); display:flex; align-items:center; gap:1rem; padding:0 1.5rem; background:#12334a; }
+.brand { color:#fff; font-weight:700; text-decoration:none; white-space:nowrap; }
+#menu { display:none; font:inherit; color:#fff; background:none; border:1px solid #7f9bb0; border-radius:4px; padding:.1rem .7rem; white-space:nowrap; }
+.search { position:relative; margin-left:auto; width:min(24rem,50vw); }
+#q { width:100%; font:inherit; font-size:.95rem; padding:.3rem .8rem; border:0; border-radius:4px; }
+#results { position:absolute; right:0; top:calc(100% + .4rem); width:min(32rem,92vw); max-height:70vh; overflow:auto; background:#fff; border:1px solid var(--line); border-radius:6px; box-shadow:0 8px 24px #12334a33; }
+#results .count { margin:0; padding:.5rem 1rem; color:var(--sub); font-size:.85rem; }
+#results a { display:block; padding:.6rem 1rem; border-top:1px solid var(--line); text-decoration:none; }
+#results a:hover, #results a:focus { background:var(--accent-bg); }
+#results span { display:block; color:var(--sub); font-size:.85rem; line-height:1.6; } mark { background:#ffe9a8; color:inherit; }
+.frame { display:grid; grid-template-columns:15rem minmax(0,46rem) 13rem; gap:3rem; max-width:84rem; margin:0 auto; padding:0 1.5rem; }
+.side, .toc { position:sticky; top:var(--top); align-self:start; max-height:calc(100vh - var(--top)); overflow:auto; padding:1.75rem 0; font-size:.92rem; }
+.side h2, .toc h2 { margin:1.25rem 0 .35rem; font-size:.82rem; color:var(--sub); } .side h2:first-child, .toc h2 { margin-top:0; }
+.side ul, .toc ul { list-style:none; margin:0; padding:0; }
+.side a { display:block; padding:.25rem .75rem; border-radius:4px; color:var(--ink); text-decoration:none; } .side a:hover { background:var(--panel); }
+.side a[aria-current] { background:var(--accent-bg); color:var(--accent); font-weight:700; }
+.toc a { display:block; padding:.2rem 0; color:var(--sub); text-decoration:none; line-height:1.5; } .toc a:hover { color:var(--accent); } .toc .l3 { padding-left:1rem; }
+main { padding:1.75rem 0 4rem; }
+.crumb { margin:0; color:var(--sub); font-size:.88rem; }
+h1 { margin:.1rem 0 .75rem; font-size:1.9rem; line-height:1.4; }
+.lead { margin:0 0 1.5rem; font-size:1.08rem; color:var(--sub); }
+article h2 { margin:2.75rem 0 .75rem; padding-bottom:.3rem; border-bottom:1px solid var(--line); font-size:1.4rem; line-height:1.5; }
+article h3 { margin:2rem 0 .5rem; font-size:1.12rem; }
+li { margin:.2rem 0; }
+.table { overflow-x:auto; margin:1.25rem 0; } table { border-collapse:collapse; width:100%; font-size:.93rem; line-height:1.65; }
+th, td { padding:.5rem .75rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; min-width:5rem; } th { background:var(--panel); }
+code { font-family:Consolas,"BIZ UDGothic",monospace; font-size:.93em; background:var(--panel); padding:.1em .35em; border-radius:3px; }
+pre { overflow-x:auto; padding:1rem 1.25rem; background:var(--panel); border:1px solid var(--line); border-radius:6px; line-height:1.65; } pre code { padding:0; background:none; }
+figure { margin:1.75rem 0; } figure svg { display:block; width:100%; height:auto; } figcaption { margin-top:.5rem; color:var(--sub); font-size:.88rem; }
+.callout { margin:1.5rem 0; padding:.9rem 1.25rem; background:var(--accent-bg); border-radius:6px; } .callout > :last-child { margin-bottom:0; } .callout p { margin:.3rem 0; }
+.callout-title { font-weight:700; color:var(--accent); } .callout.warning { background:var(--warn-bg); } .warning .callout-title { color:var(--warn); }
+details { margin:1rem 0; border:1px solid var(--line); border-radius:6px; padding:0 1.25rem; } summary { padding:.6rem 0; cursor:pointer; font-weight:700; color:var(--accent); }
+a.missing { color:var(--warn); text-decoration-style:dashed; } a.external::after { content:"↗"; font-size:.8em; margin-left:.15em; }
+.backlinks { margin-top:3rem; padding:1rem 1.25rem; background:var(--panel); border-radius:6px; font-size:.93rem; } .backlinks h2 { margin:0; font-size:.95rem; } .backlinks ul { margin:.4rem 0 0; padding-left:1.25rem; }
+.step { display:flex; justify-content:space-between; gap:1rem; margin:2rem 0; } .step a { flex:0 1 48%; padding:.7rem 1rem; border:1px solid var(--line); border-radius:6px; text-decoration:none; font-weight:700; } .step a:hover { background:var(--accent-bg); }
+.step span { display:block; font-size:.8rem; font-weight:400; color:var(--sub); } .step .next { margin-left:auto; text-align:right; }
+.meta { border-top:1px solid var(--line); color:var(--sub); font-size:.85rem; } .meta dl { display:flex; flex-wrap:wrap; gap:.3rem 2rem; margin:.8rem 0; } .meta dl div { display:flex; gap:.6rem; } .meta dd { margin:0; color:var(--ink); }
+@media (max-width:75rem) { .toc { display:none; } .frame { grid-template-columns:15rem minmax(0,1fr); } }
+@media (max-width:50rem) { .frame { display:block; padding:0 1rem; } .top { padding:0 1rem; gap:.6rem; } #menu { display:block; } .brand { font-size:.88rem; white-space:normal; line-height:1.3; } .side { display:none; position:static; max-height:none; border-bottom:1px solid var(--line); } .side.open { display:block; } h1 { font-size:1.55rem; } }
+@media print { .top, .side, .toc, .step { display:none; } .frame { display:block; } }
+blockquote { margin:1.25rem 0; padding:.6rem 1.25rem; background:var(--panel); border-radius:6px; } blockquote p { margin:.3rem 0; }
+[hidden] { display:none !important; }
+.page { scroll-margin-top:20rem; }
+.plain-notice { display:none; }

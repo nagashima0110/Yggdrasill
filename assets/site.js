@@ -1,0 +1,76 @@
+(function () {
+  "use strict";
+  var menu = document.getElementById("menu"), nav = document.getElementById("nav");
+  menu.addEventListener("click", function () {
+    var open = nav.classList.toggle("open");
+    menu.setAttribute("aria-expanded", String(open));
+  });
+
+  // 目次が長いとき、開いているページが見える位置まで目次だけを動かす
+  window.showCurrentInNav = function () {
+    var cur = nav.querySelector("[aria-current]");
+    if (!cur) return;
+    var c = cur.getBoundingClientRect(), n = nav.getBoundingClientRect();
+    if (c.top < n.top || c.bottom > n.bottom) nav.scrollTop += c.top - n.top - n.height / 2;
+  };
+  window.showCurrentInNav();
+
+  // 日本語は単語の区切りがないので、文字の並びがそのまま含まれるかで探す。
+  // 全角と半角、大文字と小文字の違いは無視する。空白で区切ると、すべてを含むページを探す。
+  var norm = function (s) { return s.normalize("NFKC").toLowerCase(); };
+  var pages = (window.SEARCH_INDEX || []).map(function (p) {
+    return { p: p, title: norm(p.t + " " + p.k), body: norm(p.b), text: p.b.normalize("NFKC") };
+  });
+  var input = document.getElementById("q"), box = document.getElementById("results");
+
+  function add(parent, tag, text, cls) {
+    var el = document.createElement(tag);
+    if (cls) el.className = cls;
+    el.textContent = text;
+    parent.appendChild(el);
+    return el;
+  }
+
+  function search() {
+    var words = norm(input.value).split(/\s+/).filter(Boolean);
+    box.textContent = "";
+    box.hidden = words.length === 0;
+    if (!words.length) return;
+    var hits = pages.map(function (x) {
+      var score = 0;
+      for (var i = 0; i < words.length; i++) {
+        var inTitle = x.title.indexOf(words[i]) >= 0;
+        var count = x.body.split(words[i]).length - 1;
+        if (!inTitle && !count) return null;
+        score += (inTitle ? 100 : 0) + Math.min(count, 20);
+      }
+      return { x: x, score: score };
+    }).filter(Boolean).sort(function (a, b) { return b.score - a.score; });
+    add(box, "p", hits.length ? hits.length + "件" : "見つかりませんでした。言葉を短くして試してください。", "count");
+    hits.slice(0, 20).forEach(function (h) {
+      var a = document.createElement("a");
+      a.href = h.x.p.u;
+      add(a, "strong", h.x.p.t);
+      var at = Math.max(0, h.x.body.indexOf(words[0]));
+      var from = Math.max(0, at - 24);
+      var line = add(a, "span", (from ? "…" : "") + h.x.text.slice(from, at));
+      if (h.x.body.indexOf(words[0]) >= 0) {
+        add(line, "mark", h.x.text.slice(at, at + words[0].length));
+        line.appendChild(document.createTextNode(h.x.text.slice(at + words[0].length, at + 60) + "…"));
+      } else {
+        line.textContent = h.x.text.slice(0, 80) + "…";
+      }
+      box.appendChild(a);
+    });
+  }
+  input.addEventListener("input", search);
+  input.addEventListener("focus", search);
+  input.addEventListener("keydown", function (e) {
+    if (e.isComposing) return; // 日本語の変換を確定する Enter では移動しない
+    if (e.key === "Escape") { box.hidden = true; }
+    if (e.key === "Enter") { var a = box.querySelector("a"); if (a) location.href = a.href; }
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".search")) box.hidden = true;
+  });
+})();

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>パレート図 | テストスキル教育サイト</title>
+<meta name="description" content="項目を多い順に並べた棒と、割合を足し上げた線を重ねた図です。どこから手を付けるとよいかを決めるために使います。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><h2>はじめに</h2><ul><li><a href="index.html">このサイトについて</a></li></ul><h2>テストの基礎</h2><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li></ul><h2>テスト技法</h2><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li></ul><h2>テストの実務</h2><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul><h2>計画と管理</h2><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li></ul><h2>品質の分析</h2><ul><li><a href="pareto-chart.html" aria-current="page">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul><h2>テスト自動化</h2><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">品質の分析</p><h1>パレート図</h1><p class="lead">項目を多い順に並べた棒と、割合を足し上げた線を重ねた図です。どこから手を付けるとよいかを決めるために使います。</p>
+<h2 id="s1">どんなときに使うか</h2>
+<p>不具合の原因などを分類したとき、少数の分類に件数が集中していることがよくあります。すべてに同じ力をかけるのではなく、効果の大きいものから対策するために使います。</p>
+<h2 id="s2">例題：不具合50件の原因</h2>
+<figure><svg viewBox="0 0 720 350" role="img" aria-label="入力の確認漏れ40%、仕様の理解違い26%、境界の判定の誤り16%、画面の文言の誤り10%、その他8%。上位3つの累積は82%" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Meiryo, sans-serif" font-size="14"><path d="M50 300.0H700" stroke="#d8dee5"/><text x="42" y="305.0" text-anchor="end" fill="#566373" font-weight="400">0%</text><path d="M50 235.0H700" stroke="#d8dee5"/><text x="42" y="240.0" text-anchor="end" fill="#566373" font-weight="400">25%</text><path d="M50 170.0H700" stroke="#d8dee5"/><text x="42" y="175.0" text-anchor="end" fill="#566373" font-weight="400">50%</text><path d="M50 105.0H700" stroke="#d8dee5"/><text x="42" y="110.0" text-anchor="end" fill="#566373" font-weight="400">75%</text><path d="M50 40.0H700" stroke="#d8dee5"/><text x="42" y="45.0" text-anchor="end" fill="#566373" font-weight="400">100%</text><path d="M87 300.0V200.0q0 -4 4 -4H139q4 0 4 4V300.0z" fill="#0b5c8a"><title>入力の確認漏れ 20件（40%）</title></path><text x="115" y="322" text-anchor="middle" fill="#1d2733" font-weight="400">入力の確認漏れ</text><path d="M217 300.0V236.39999999999998q0 -4 4 -4H269q4 0 4 4V300.0z" fill="#0b5c8a"><title>仕様の理解違い 13件（26%）</title></path><text x="245" y="322" text-anchor="middle" fill="#1d2733" font-weight="400">仕様の理解違い</text><text x="245" y="225.39999999999998" text-anchor="middle" fill="#1d2733" font-weight="400">26%</text><path d="M347 300.0V262.4q0 -4 4 -4H399q4 0 4 4V300.0z" fill="#0b5c8a"><title>境界の判定の誤り 8件（16%）</title></path><text x="375" y="322" text-anchor="middle" fill="#1d2733" font-weight="400">境界の判定の誤り</text><text x="375" y="251.39999999999998" text-anchor="middle" fill="#1d2733" font-weight="400">16%</text><path d="M477 300.0V278.0q0 -4 4 -4H529q4 0 4 4V300.0z" fill="#0b5c8a"><title>画面の文言の誤り 5件（10%）</title></path><text x="505" y="322" text-anchor="middle" fill="#1d2733" font-weight="400">画面の文言の誤り</text><text x="505" y="267.0" text-anchor="middle" fill="#1d2733" font-weight="400">10%</text><path d="M607 300.0V283.2q0 -4 4 -4H659q4 0 4 4V300.0z" fill="#0b5c8a"><title>その他 4件（8%）</title></path><text x="635" y="322" text-anchor="middle" fill="#1d2733" font-weight="400">その他</text><text x="635" y="272.2" text-anchor="middle" fill="#1d2733" font-weight="400">8%</text><path d="M115 196.0L245 128.4L375 86.8L505 60.8L635 40.0" fill="none" stroke="#b4541a" stroke-width="2"/><circle cx="115" cy="196.0" r="5" fill="#b4541a" stroke="#fff" stroke-width="2"/><text x="115" y="184.0" text-anchor="middle" fill="#1d2733" font-weight="700">40%</text><circle cx="245" cy="128.4" r="5" fill="#b4541a" stroke="#fff" stroke-width="2"/><text x="245" y="116.4" text-anchor="middle" fill="#1d2733" font-weight="700">66%</text><circle cx="375" cy="86.8" r="5" fill="#b4541a" stroke="#fff" stroke-width="2"/><text x="375" y="74.79999999999998" text-anchor="middle" fill="#1d2733" font-weight="700">82%</text><circle cx="505" cy="60.8" r="5" fill="#b4541a" stroke="#fff" stroke-width="2"/><text x="505" y="48.79999999999998" text-anchor="middle" fill="#1d2733" font-weight="700">92%</text><circle cx="635" cy="40.0" r="5" fill="#b4541a" stroke="#fff" stroke-width="2"/><text x="635" y="28.0" text-anchor="middle" fill="#1d2733" font-weight="700">100%</text><rect x="470" y="334" width="14" height="10" rx="2" fill="#0b5c8a"/><text x="490" y="344" text-anchor="start" fill="#566373" font-weight="400">原因ごとの割合</text><path d="M600 339h18" stroke="#b4541a" stroke-width="2"/><circle cx="609" cy="339" r="4" fill="#b4541a"/><text x="624" y="344" text-anchor="start" fill="#566373" font-weight="400">累積の割合</text></svg><figcaption>原因ごとの割合と累積の割合（不具合50件、例題用の架空の数字）</figcaption></figure>
+<div class="table"><table><thead><tr><th scope="col">原因</th><th scope="col">件数</th><th scope="col">割合</th><th scope="col">累積の割合</th></tr></thead><tbody><tr><td>入力の確認漏れ</td><td>20</td><td>40%</td><td>40%</td></tr><tr><td>仕様の理解違い</td><td>13</td><td>26%</td><td>66%</td></tr><tr><td>境界の判定の誤り</td><td>8</td><td>16%</td><td>82%</td></tr><tr><td>画面の文言の誤り</td><td>5</td><td>10%</td><td>92%</td></tr><tr><td>その他</td><td>4</td><td>8%</td><td>100%</td></tr></tbody></table></div>
+<p>上の3つで全体の82%を占めます。まずこの3つの対策を考えます。</p>
+<h2 id="s3">作り方</h2>
+<ol><li>目的を決め、分類の方法と集める期間をそろえる。</li><li>分類ごとに件数を数え、多い順に並べる。「その他」は多くても最後に置く。</li><li>割合と、上から順に足した累積の割合を計算する。</li><li>割合を棒で、累積の割合を線で描く。</li><li>累積が大きく伸びる分類を、優先する候補にする。</li></ol>
+<aside class="callout note"><p class="callout-title">補足</p><p>左に件数、右に累積の割合と、2つの目盛りを付ける描き方もよく使われます。その場合は、左の目盛りの上端を合計の件数（例題では50件）にそろえます。そろえないと、棒と線を正しく比べられません。</p></aside>
+<h2 id="s4">間違えやすい点</h2>
+<h3 id="s5">件数だけで決める</h3>
+<p>件数が少なくても、影響の大きい不具合があります。「画面の文言の誤り」5件より、「予約が消える」1件が重大なこともあります。重大度別に分けた図も作り、見比べます。</p>
+<h3 id="s6">「その他」が多い</h3>
+<p>「その他」が上位に来るほど多いときは、分類が粗すぎます。中身を見て、分類し直します。</p>
+<h3 id="s7">図を作って終わる</h3>
+<p>図が示すのは、どこに集中しているかだけです。なぜ起きたかは、<a href="cause-effect-diagram.html">特性要因図</a>などで調べます。</p>
+<h2 id="s8">練習</h2>
+<p>テストが止まった時間を調べたところ、次の結果でした。累積の割合を計算し、最初に対策する候補を選んでください。</p>
+<blockquote><p>環境の不具合：24時間。データの準備待ち：9時間。仕様の回答待ち：5時間。その他：2時間。</p></blockquote>
+<details><summary>答えを見る</summary><div class="table"><table><thead><tr><th scope="col">理由</th><th scope="col">時間</th><th scope="col">割合</th><th scope="col">累積の割合</th></tr></thead><tbody><tr><td>環境の不具合</td><td>24</td><td>60%</td><td>60%</td></tr><tr><td>データの準備待ち</td><td>9</td><td>22.5%</td><td>82.5%</td></tr><tr><td>仕様の回答待ち</td><td>5</td><td>12.5%</td><td>95%</td></tr><tr><td>その他</td><td>2</td><td>5%</td><td>100%</td></tr></tbody></table></div>
+<p>合計は40時間です。環境の不具合だけで60%を占めるので、最初の候補になります。</p></details>
+<h2 id="s9">次に学ぶこと</h2>
+<ul><li>原因を掘り下げる：<a href="cause-effect-diagram.html">特性要因図</a></li><li>もとになる記録を整える：<a href="defect-management.html">不具合管理</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="gqm.html">GQM</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="power-interest-grid.html"><span>前へ</span>権力・関心度グリッド</a><a class="next" href="cause-effect-diagram.html"><span>次へ</span>特性要因図</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">どんなときに使うか</a></li><li class="l2"><a href="#s2">例題：不具合50件の原因</a></li><li class="l2"><a href="#s3">作り方</a></li><li class="l2"><a href="#s4">間違えやすい点</a></li><li class="l3"><a href="#s5">件数だけで決める</a></li><li class="l3"><a href="#s6">「その他」が多い</a></li><li class="l3"><a href="#s7">図を作って終わる</a></li><li class="l2"><a href="#s8">練習</a></li><li class="l2"><a href="#s9">次に学ぶこと</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生成AIへの指示の書き方 | テストスキル教育サイト</title>
+<meta name="description" content="生成AIにテストの作業を手伝わせるとき、目的に合う答えを得るための指示（プロンプト）の書き方です。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><h2>はじめに</h2><ul><li><a href="index.html">このサイトについて</a></li></ul><h2>テストの基礎</h2><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li></ul><h2>テスト技法</h2><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li></ul><h2>テストの実務</h2><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html" aria-current="page">生成AIへの指示の書き方</a></li></ul><h2>計画と管理</h2><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li></ul><h2>品質の分析</h2><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul><h2>テスト自動化</h2><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">テストの実務</p><h1>生成AIへの指示の書き方</h1><p class="lead">生成AIにテストの作業を手伝わせるとき、目的に合う答えを得るための指示（プロンプト）の書き方です。</p>
+<aside class="callout warning"><p class="callout-title">注意</p><p>使ってよいサービスと、入力してよい情報は、会社の規則に従ってください。許可のないサービスに、顧客の情報、個人情報、社外秘の仕様やプログラムを入力してはいけません。</p></aside>
+<h2 id="s1">どんなときに使うか</h2>
+<ul><li>テストの観点を洗い出し、自分の案の抜けを探す</li><li>仕様書のあいまいな点を挙げさせる</li><li>テストデータやテストケースのたたき台を作る</li></ul>
+<p>生成AIは、もっともらしい間違いを書くことがあります。<strong>答えを確かめられる作業</strong>に使います。</p>
+<h2 id="s2">指示に入れる6つの要素</h2>
+<div class="table"><table><thead><tr><th scope="col">要素</th><th scope="col">内容</th></tr></thead><tbody><tr><td>役割</td><td>どの立場で答えてほしいか</td></tr><tr><td>背景</td><td>対象のシステムや、テストの目的</td></tr><tr><td>指示</td><td>してほしいこと</td></tr><tr><td>入力</td><td>仕様の文やデータ</td></tr><tr><td>制約</td><td>守ること、しないこと</td></tr><tr><td>出力の形</td><td>表の列、件数、並び順など</td></tr></tbody></table></div>
+<h2 id="s3">例題：境界値のテストを考えさせる</h2>
+<p>悪い例：</p>
+<blockquote><p>会議室予約のテストケースを作って。</p></blockquote>
+<p>何を、どこまで作るかが分からず、一般的な答えになります。</p>
+<p>良い例：</p>
+<pre><code>あなたはソフトウェアテストの担当者です。（役割）
+社内の会議室予約システムで、人数の入力チェックを確かめます。（背景）
+次の仕様から、境界値分析でテストケースを作ってください。（指示）
+
+仕様：人数は2人以上12人以下の整数。範囲外はエラーを表示する。（入力）
+
+仕様に書かれていないことは推測で決めず、「確認が必要な点」に
+分けて書いてください。（制約）
+番号、入力値、期待結果、選んだ理由の4列の表にしてください。（出力の形）</code></pre>
+<h2 id="s4">進め方</h2>
+<ol><li>自分で先に考え、答えのおおよその形を持つ。</li><li>6つの要素を入れて指示する。</li><li>答えを仕様と1つずつ照らし合わせる。</li><li>足りない点を伝えて直させる。うまくいかないときは、作業を小さく分ける。</li><li>うまくいった指示を、チームで共有する。</li></ol>
+<p>良い例を1〜2件見せると、形がそろいやすくなります。</p>
+<h2 id="s5">答えを確かめる</h2>
+<ul><li>仕様にないことを、決まったことのように書いていないか</li><li>期待結果は正しいか</li><li>大切な条件が抜けていないか</li><li>同じ内容のテストケースが重なっていないか</li></ul>
+<p>業務で使う成果物の責任は、AIではなく担当者にあります。</p>
+<h2 id="s6">間違えやすい点</h2>
+<h3 id="s7">件数の多さで安心する</h3>
+<p>50件出てきても、同じグループの値ばかりということがあります。<a href="equivalence-partitioning.html">同値分割</a>などの技法で整理して確かめます。</p>
+<h3 id="s8">AIに合否の判断まで任せる</h3>
+<p>「この答えは正しいですか」と同じAIに聞いても、確かめたことにはなりません。仕様や、仕様を知っている人に当たります。</p>
+<h3 id="s9">毎回同じ答えが出ると思う</h3>
+<p>同じ指示でも、答えは変わることがあります。使った指示と、採用した結果を残します。</p>
+<h2 id="s10">練習</h2>
+<p>次の指示に足りない要素を挙げ、書き直してください。</p>
+<blockquote><p>この仕様のおかしいところを教えて。「予約は、開始の前なら取り消せる。」</p></blockquote>
+<details><summary>答えの例を見る</summary><p>役割、背景、制約、出力の形が足りません。</p>
+<pre><code>あなたはソフトウェアテストの担当者です。
+社内の会議室予約システムの仕様書を、実装の前に確かめています。
+次の文で、人によって解釈が分かれる点と、書かれていない点を挙げてください。
+
+仕様：予約は、開始の前なら取り消せる。
+
+解決策は書かず、仕様の担当者への質問の形にしてください。
+番号、質問、確認が必要な理由の3列の表で、大切な順に5件までにしてください。</code></pre>
+<p>答えには「開始時刻ちょうどは取り消せるか」「誰が取り消せるか」などが含まれるはずです。含まれなければ、自分で足します。</p></details>
+<h2 id="s11">次に学ぶこと</h2>
+<ul><li>答えを確かめるための知識：<a href="boundary-value-analysis.html">境界値分析</a>、<a href="equivalence-partitioning.html">同値分割</a></li><li>仕様のあいまいな点を見つける：<a href="inspection.html">インスペクション</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="inspection.html"><span>前へ</span>インスペクション</a><a class="next" href="risk-based-testing.html"><span>次へ</span>リスクベースドテスト</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">どんなときに使うか</a></li><li class="l2"><a href="#s2">指示に入れる6つの要素</a></li><li class="l2"><a href="#s3">例題：境界値のテストを考えさせる</a></li><li class="l2"><a href="#s4">進め方</a></li><li class="l2"><a href="#s5">答えを確かめる</a></li><li class="l2"><a href="#s6">間違えやすい点</a></li><li class="l3"><a href="#s7">件数の多さで安心する</a></li><li class="l3"><a href="#s8">AIに合否の判断まで任せる</a></li><li class="l3"><a href="#s9">毎回同じ答えが出ると思う</a></li><li class="l2"><a href="#s10">練習</a></li><li class="l2"><a href="#s11">次に学ぶこと</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

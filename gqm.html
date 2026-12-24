@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GQM | テストスキル教育サイト</title>
+<meta name="description" content="目的（Goal）、問い（Question）、測るもの（Metric）の順に考え、意味のある数字だけを測るための方法です。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><h2>はじめに</h2><ul><li><a href="index.html">このサイトについて</a></li></ul><h2>テストの基礎</h2><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li></ul><h2>テスト技法</h2><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li></ul><h2>テストの実務</h2><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul><h2>計画と管理</h2><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li></ul><h2>品質の分析</h2><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html" aria-current="page">GQM</a></li></ul><h2>テスト自動化</h2><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">品質の分析</p><h1>GQM</h1><p class="lead">目的（Goal）、問い（Question）、測るもの（Metric）の順に考え、意味のある数字だけを測るための方法です。</p>
+<h2 id="s1">どんなときに使うか</h2>
+<p>「とりあえず測れるものを測る」と、数字は集まっても、何をすればよいか分かりません。測る前に、その数字で何を判断するかを決めるために使います。</p>
+<h2 id="s2">例題：自動テストを役立つものにする</h2>
+<p><strong>目的（Goal）</strong>：回帰テストの自動化について、公開前の確認を早く、信頼できるものにする。チームリーダーの立場で評価する。</p>
+<div class="table"><table><thead><tr><th scope="col">問い（Question）</th><th scope="col">測るもの（Metric）</th></tr></thead><tbody><tr><td>確認は早くなったか</td><td>変更してから結果が出るまでの時間</td></tr><tr><td>結果を信頼できるか</td><td>製品に問題がないのに失敗した割合</td></tr><tr><td>問題を見つけられているか</td><td>自動テストで見つけた不具合の数、見逃した不具合の数</td></tr><tr><td>続けられる手間か</td><td>1か月の保守の時間</td></tr></tbody></table></div>
+<p>「自動テストの件数」は入っていません。件数が増えても、4つの問いの答えにはならないからです。</p>
+<h2 id="s3">目的の書き方</h2>
+<p>次の4つを入れると、具体的になります。</p>
+<div class="table"><table><thead><tr><th scope="col">入れること</th><th scope="col">例</th></tr></thead><tbody><tr><td>何を</td><td>回帰テストの自動化</td></tr><tr><td>何のために</td><td>早くし、信頼できるものにする</td></tr><tr><td>どの点で</td><td>時間、結果の正しさ、手間</td></tr><tr><td>誰の立場で</td><td>チームリーダー</td></tr></tbody></table></div>
+<h2 id="s4">手順</h2>
+<ol><li>目的を書く。関係者と合わせる。</li><li>目的を達成したかを判断するための問いを、3〜5個書く。</li><li>問いに答えるための数字を選ぶ。</li><li>数え方、集める人、間隔を決める。できるだけ自動で集める。</li><li><strong>数字がどうなったら、何をするか</strong>を決める。</li><li>集めた数字で問いに答え、役に立たない数字はやめる。</li></ol>
+<p>5の例：「問題がないのに失敗した割合が2%を超えたら、新しいテストを足すのをやめて、原因を直す。」</p>
+<h2 id="s5">間違えやすい点</h2>
+<h3 id="s6">数字から始める</h3>
+<p>ツールで簡単に出る数字から始めると、目的とのつながりが後付けになります。</p>
+<h3 id="s7">数字を人の評価に使う</h3>
+<p>「不具合の報告数」で人を評価すると、細かい報告が増え、大切な調査が減ります。人は、測られる数字に合わせて動きます。</p>
+<h3 id="s8">1つの数字だけを見る</h3>
+<p>時間だけを見ると、テストを減らせば良くなります。「見逃した数」のように、反対の面を表す数字と組にします。</p>
+<h2 id="s9">練習</h2>
+<p>次の目的について、問いと測るものを2組考えてください。</p>
+<blockquote><p>目的：不具合報告を改善し、開発担当がすぐに調査を始められるようにする。</p></blockquote>
+<details><summary>答えの例を見る</summary><div class="table"><table><thead><tr><th scope="col">問い</th><th scope="col">測るもの</th></tr></thead><tbody><tr><td>報告だけで現象を再現できているか</td><td>開発担当が聞き返した報告の割合</td></tr><tr><td>調査は早く始まっているか</td><td>報告してから調査を始めるまでの時間</td></tr></tbody></table></div>
+<p>「不具合報告の件数」は、改善したかどうかの答えになりません。</p></details>
+<h2 id="s10">次に学ぶこと</h2>
+<ul><li>自動化の効果をお金や時間で考える：<a href="automation-roi.html">自動化のROI分析</a></li><li>分類して傾向を見る：<a href="pareto-chart.html">パレート図</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="reliability-growth.html"><span>前へ</span>信頼度成長曲線</a><a class="next" href="test-pyramid.html"><span>次へ</span>テストピラミッド</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">どんなときに使うか</a></li><li class="l2"><a href="#s2">例題：自動テストを役立つものにする</a></li><li class="l2"><a href="#s3">目的の書き方</a></li><li class="l2"><a href="#s4">手順</a></li><li class="l2"><a href="#s5">間違えやすい点</a></li><li class="l3"><a href="#s6">数字から始める</a></li><li class="l3"><a href="#s7">数字を人の評価に使う</a></li><li class="l3"><a href="#s8">1つの数字だけを見る</a></li><li class="l2"><a href="#s9">練習</a></li><li class="l2"><a href="#s10">次に学ぶこと</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

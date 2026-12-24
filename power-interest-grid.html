@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>権力・関心度グリッド | テストスキル教育サイト</title>
+<meta name="description" content="関係者を、決める力の強さと関心の高さで4つに分け、伝え方や相談のしかたを決める図です。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><h2>はじめに</h2><ul><li><a href="index.html">このサイトについて</a></li></ul><h2>テストの基礎</h2><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li></ul><h2>テスト技法</h2><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li></ul><h2>テストの実務</h2><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul><h2>計画と管理</h2><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html" aria-current="page">権力・関心度グリッド</a></li></ul><h2>品質の分析</h2><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul><h2>テスト自動化</h2><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">計画と管理</p><h1>権力・関心度グリッド</h1><p class="lead">関係者を、決める力の強さと関心の高さで4つに分け、伝え方や相談のしかたを決める図です。</p>
+<h2 id="s1">どんなときに使うか</h2>
+<p>テストの範囲や終える条件は、テスト担当だけでは決められません。誰に相談し、誰に何を伝えるかを、始める前に整理するために使います。</p>
+<p>「権力」は、その案件について決めたり、止めたりできる力のことです。役職の高さとは限りません。</p>
+<h2 id="s2">例題：会議室予約システムの改修</h2>
+<figure><svg viewBox="0 0 720 322" role="img" aria-label="横が関心、縦が権力の4つの枠。権力が強く関心が高い総務部長には密に相談する" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Meiryo, sans-serif" font-size="14"><rect x="70" y="20" width="310" height="130" rx="6" fill="#fff" stroke="#0b5c8a" stroke-width="1.5"/><text x="225" y="65" text-anchor="middle" fill="#1d2733" font-weight="700" font-size="16">満足を保つ</text><text x="225" y="102" text-anchor="middle" fill="#566373" font-weight="400" font-size="14">情報システム部門の責任者</text><rect x="390" y="20" width="310" height="130" rx="6" fill="#e6f1f7" stroke="#0b5c8a" stroke-width="1.5"/><text x="545" y="65" text-anchor="middle" fill="#1d2733" font-weight="700" font-size="16">密に相談する</text><text x="545" y="102" text-anchor="middle" fill="#566373" font-weight="400" font-size="14">総務部長</text><rect x="70" y="160" width="310" height="130" rx="6" fill="#fff" stroke="#0b5c8a" stroke-width="1.5"/><text x="225" y="205" text-anchor="middle" fill="#1d2733" font-weight="700" font-size="16">見守る</text><text x="225" y="242" text-anchor="middle" fill="#566373" font-weight="400" font-size="14">たまに使う社員</text><rect x="390" y="160" width="310" height="130" rx="6" fill="#fff" stroke="#0b5c8a" stroke-width="1.5"/><text x="545" y="205" text-anchor="middle" fill="#1d2733" font-weight="700" font-size="16">情報を届ける</text><text x="545" y="242" text-anchor="middle" fill="#566373" font-weight="400" font-size="14">よく予約する部署の担当者</text><text x="56" y="90" text-anchor="end" fill="#1d2733" font-weight="400" font-size="14">強い</text><text x="56" y="230" text-anchor="end" fill="#1d2733" font-weight="400" font-size="14">弱い</text><text x="56" y="160" text-anchor="end" fill="#566373" font-weight="700" font-size="14">権力</text><text x="225" y="312" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">低い</text><text x="545" y="312" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">高い</text><text x="385" y="312" text-anchor="middle" fill="#566373" font-weight="700" font-size="14">関心</text></svg><figcaption>関係者を4つの枠に分けた例</figcaption></figure>
+<div class="table"><table><thead><tr><th scope="col">枠</th><th scope="col">接し方</th><th scope="col">例</th><th scope="col">具体的に行うこと</th></tr></thead><tbody><tr><td>権力が強く、関心が高い</td><td>密に相談する</td><td>総務部長（発注した人）</td><td>週に1回会い、範囲とリスクを一緒に決める</td></tr><tr><td>権力が強く、関心が低い</td><td>満足を保つ</td><td>情報システム部門の責任者</td><td>環境の利用など、判断が必要なことだけを早めに短く伝える</td></tr><tr><td>権力が弱く、関心が高い</td><td>情報を届ける</td><td>よく予約する各部署の担当者</td><td>変更点と日程を知らせ、困りごとを聞く</td></tr><tr><td>権力が弱く、関心が低い</td><td>見守る</td><td>たまに使う社員</td><td>公開の前に、まとめて案内する</td></tr></tbody></table></div>
+<h2 id="s3">作り方</h2>
+<ol><li>関係者を書き出す。決める人、使う人、作る人、運用する人、影響を受ける人を考える。</li><li>権力と関心の高さで、4つに分ける。迷ったら、その人を知っている人に聞く。</li><li>それぞれが気にしていることを書く。例：費用、日程、使いやすさ。</li><li>伝える内容、方法、間隔、担当者を決める。</li><li>節目ごとに見直す。</li></ol>
+<h2 id="s4">折衝に生かす</h2>
+<blockquote><p>総務部長から「予定の日に必ず公開したい」と言われたが、テストが3日遅れている。</p></blockquote>
+<p>相手が気にしているのは日程です。「間に合いません」だけでなく、選べる案を出します。</p>
+<ul><li>案1：3日延ばし、すべて確かめる</li><li>案2：予定の日に公開し、確かめ終わっていない「毎週の予約」を後から足す</li></ul>
+<p>それぞれに残るリスクを伝え、決めてもらいます。</p>
+<h2 id="s5">間違えやすい点</h2>
+<h3 id="s6">関心が低い人を忘れる</h3>
+<p>権力の強い人は、問題が起きたときに急に関心が高くなります。それまで何も伝えていないと、信頼を失います。</p>
+<h3 id="s7">図をそのまま広く見せる</h3>
+<p>「権力が弱い」と書かれた図を本人が見ると、気を悪くします。扱う範囲を決めておきます。</p>
+<h3 id="s8">使う人の意見を軽く見る</h3>
+<p>決める力は弱くても、業務に合わないことに最初に気づくのは使う人です。</p>
+<h2 id="s9">練習</h2>
+<p>経費申請システムの改修で、次の人をどの枠に入れますか。理由も考えてください。</p>
+<ol><li>改修の費用を承認する経理部長。毎週、進み具合を聞いてくる</li><li>毎日、申請を確かめている経理の担当者</li></ol>
+<details><summary>答えの例を見る</summary><ol><li>権力が強く、関心が高い。費用を決める力があり、進み具合も気にしている。密に相談する</li><li>権力が弱く、関心が高い。決める立場ではないが、毎日の仕事が変わる。情報を届け、意見を聞く</li></ol></details>
+<h2 id="s10">次に学ぶこと</h2>
+<ul><li>伝えるリスクを整理する：<a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li>進み具合を見せる：<a href="test-progress-curve.html">テスト消化曲線</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="probability-impact-matrix.html"><span>前へ</span>確率・影響度マトリックス</a><a class="next" href="pareto-chart.html"><span>次へ</span>パレート図</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">どんなときに使うか</a></li><li class="l2"><a href="#s2">例題：会議室予約システムの改修</a></li><li class="l2"><a href="#s3">作り方</a></li><li class="l2"><a href="#s4">折衝に生かす</a></li><li class="l2"><a href="#s5">間違えやすい点</a></li><li class="l3"><a href="#s6">関心が低い人を忘れる</a></li><li class="l3"><a href="#s7">図をそのまま広く見せる</a></li><li class="l3"><a href="#s8">使う人の意見を軽く見る</a></li><li class="l2"><a href="#s9">練習</a></li><li class="l2"><a href="#s10">次に学ぶこと</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

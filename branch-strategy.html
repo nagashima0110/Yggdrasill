@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ブランチ戦略 | テストスキル教育サイト</title>
+<meta name="description" content="プログラムの変更を、どこで分けて作業し、いつ合わせるかを決めたチームのルールです。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><h2>はじめに</h2><ul><li><a href="index.html">このサイトについて</a></li></ul><h2>テストの基礎</h2><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li></ul><h2>テスト技法</h2><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li></ul><h2>テストの実務</h2><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul><h2>計画と管理</h2><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li></ul><h2>品質の分析</h2><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul><h2>テスト自動化</h2><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html" aria-current="page">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">テスト自動化</p><h1>ブランチ戦略</h1><p class="lead">プログラムの変更を、どこで分けて作業し、いつ合わせるかを決めたチームのルールです。</p>
+<h2 id="s1">ブランチとは</h2>
+<p>Git などの版を管理する仕組みで、元のプログラムから枝分かれさせた作業の場所です。他の人に影響を与えずに変更し、できあがったら元に合わせます（<strong>マージ</strong>）。自動テストのプログラムも、同じように管理します。</p>
+<aside class="callout note"><p class="callout-title">補足</p><p><a href="branch-coverage.html">ブランチカバレッジ</a>の「ブランチ」は、プログラムの分かれ道のことです。このページのブランチとは別のものです。</p></aside>
+<h2 id="s2">主な戦略</h2>
+<div class="table"><table><thead><tr><th scope="col">戦略</th><th scope="col">特徴</th><th scope="col">向いている場面</th></tr></thead><tbody><tr><td>トランクベース開発</td><td>1つの本流に、短い間隔で小さく合わせる</td><td>自動テストが整い、頻繁に公開する</td></tr><tr><td>GitHub Flow</td><td>本流から作業用の枝を作り、レビューの後に合わせる</td><td>1つの版だけを公開し続けるWebシステム</td></tr><tr><td>Git Flow</td><td>開発用、公開準備用、緊急修正用などの枝を使い分ける</td><td>決まった時期に公開する、複数の版を保守する</td></tr></tbody></table></div>
+<h2 id="s3">例題：GitHub Flow でテストを直す</h2>
+<ol><li>本流の <code>main</code> から、<code>fix/reservation-limit</code> という枝を作る。</li><li>枝の上でテストを直し、変更の理由を付けて記録する（<strong>コミット</strong>）。</li><li>合わせてよいかをレビューしてもらう（<strong>プルリクエスト</strong>）。自動テストもここで動く。</li><li>合格し、レビューが済んだら <code>main</code> に合わせる。</li><li>使い終わった枝を消す。</li></ol>
+<h2 id="s4">テスト担当が知っておくこと</h2>
+<div class="table"><table><thead><tr><th scope="col">確かめること</th><th scope="col">理由</th></tr></thead><tbody><tr><td>どのブランチの、どの版を試しているか</td><td>違う版を試すと、結果が無駄になる</td></tr><tr><td>直した内容が、試す版に入っているか</td><td>入っていなければ、確認テストは必ず不合格になる</td></tr><tr><td>緊急の修正が、開発中の版にも入ったか</td><td>忘れると、次の公開で同じ不具合が戻る</td></tr><tr><td>テストのプログラムが、対象の版と合っているか</td><td>新しい画面用のテストは、古い版では失敗する</td></tr></tbody></table></div>
+<p><a href="defect-report.html">不具合報告</a>には、試した版を必ず書きます。</p>
+<h2 id="s5">選び方</h2>
+<ol><li>公開の頻度と、同時に保守する版の数を確かめる。</li><li>自動テストで、どこまで確かめられるかを見る。</li><li>できるだけ単純なものを選ぶ。</li><li>枝の名前、合わせる条件、消す時期を決めて書く。</li></ol>
+<h2 id="s6">間違えやすい点</h2>
+<h3 id="s7">枝を長く残す</h3>
+<p>長く分かれているほど、合わせるときの食い違い（<strong>コンフリクト</strong>）が増えます。数日で合わせられる大きさに分けます。</p>
+<h3 id="s8">合わせた後に試さない</h3>
+<p>別々に正しかった変更も、合わせると問題が起きることがあります。合わせた後の版でもテストを動かします。</p>
+<h3 id="s9">本流に直接変更を入れる</h3>
+<p>レビューもテストも通らない変更が入ります。直接変更できない設定にします。</p>
+<h2 id="s10">練習</h2>
+<p>公開中の版で重大な不具合が見つかり、緊急で直して公開しました。2週間後、次の版を公開すると、同じ不具合がまた起きました。何が起きたと考えられますか。どう防ぎますか。</p>
+<details><summary>答えの例を見る</summary><p>緊急の修正が、公開中の版の枝にだけ入り、開発中の枝に入っていなかったと考えられます。</p>
+<ul><li>緊急で直したら、開発中の枝にも同じ修正を入れることを、手順に書く</li><li>その不具合を見つける自動テストを足す。修正が抜けていれば、次の版のテストで失敗して気づける</li></ul></details>
+<h2 id="s11">次に学ぶこと</h2>
+<ul><li>合わせる前に自動で確かめる：<a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li>変更の影響を確かめる：<a href="regression-testing.html">回帰テスト</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="ci-pipeline.html"><span>前へ</span>パイプラインと品質ゲート</a><a class="next" href="flaky-tests.html"><span>次へ</span>不安定なテストの隔離</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ブランチとは</a></li><li class="l2"><a href="#s2">主な戦略</a></li><li class="l2"><a href="#s3">例題：GitHub Flow でテストを直す</a></li><li class="l2"><a href="#s4">テスト担当が知っておくこと</a></li><li class="l2"><a href="#s5">選び方</a></li><li class="l2"><a href="#s6">間違えやすい点</a></li><li class="l3"><a href="#s7">枝を長く残す</a></li><li class="l3"><a href="#s8">合わせた後に試さない</a></li><li class="l3"><a href="#s9">本流に直接変更を入れる</a></li><li class="l2"><a href="#s10">練習</a></li><li class="l2"><a href="#s11">次に学ぶこと</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

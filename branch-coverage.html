@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ブランチカバレッジ | テストスキル教育サイト</title>
+<meta name="description" content="プログラムの分かれ道のうち、テストで通った割合です。通っていない道を見つけ、テストの抜けに気づくために使います。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><h2>はじめに</h2><ul><li><a href="index.html">このサイトについて</a></li></ul><h2>テストの基礎</h2><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li></ul><h2>テスト技法</h2><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html" aria-current="page">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li></ul><h2>テストの実務</h2><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul><h2>計画と管理</h2><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li></ul><h2>品質の分析</h2><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul><h2>テスト自動化</h2><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">テスト技法</p><h1>ブランチカバレッジ</h1><p class="lead">プログラムの分かれ道のうち、テストで通った割合です。通っていない道を見つけ、テストの抜けに気づくために使います。</p>
+<h2 id="s1">どんなときに使うか</h2>
+<p>プログラムの中身をもとにテストを考えるとき（ホワイトボックステスト）に使います。主に単体テストで測ります。仕様から作ったテストで、試せていない処理を探すのにも役立ちます。</p>
+<h2 id="s2">2つの測り方</h2>
+<div class="table"><table><thead><tr><th scope="col">測り方</th><th scope="col">数えるもの</th></tr></thead><tbody><tr><td>ステートメントカバレッジ（命令網羅）</td><td>実行した命令の割合</td></tr><tr><td>ブランチカバレッジ（分岐網羅）</td><td>通った分かれ道の割合</td></tr></tbody></table></div>
+<p>ブランチカバレッジが100%なら、ステートメントカバレッジも100%です。逆は成り立ちません。</p>
+<h2 id="s3">例題：会議室の料金</h2>
+<pre><code>def fee(hours, member):
+    price = hours * 1000
+    if member:
+        price = price * 0.8
+    if hours &gt; 3:
+        price = price - 500
+    return price</code></pre>
+<figure><svg viewBox="0 0 720 386" role="img" aria-label="料金の計算の流れ。会員かどうかと、3時間より長いかどうかで分かれる" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Meiryo, sans-serif" font-size="14"><defs><marker id="branch-coverage-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#566373"/></marker><marker id="branch-coverage-b" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="#b4541a"/></marker></defs><rect x="180" y="10" width="240" height="40" rx="6" fill="#fff" stroke="#0b5c8a" stroke-width="1.5"/><text x="300.0" y="35.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">料金＝時間×1,000円</text><path d="M300 50V76" fill="none" stroke="#566373" stroke-width="1.5" marker-end="url(#branch-coverage-a)"/><path d="M300 78L410 110L300 142L190 110z" fill="#e6f1f7" stroke="#0b5c8a" stroke-width="1.5"/><text x="300" y="115" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">会員である？</text><path d="M410 110H490" fill="none" stroke="#566373" stroke-width="1.5" marker-end="url(#branch-coverage-a)"/><text x="448" y="102" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">はい</text><rect x="492" y="90" width="160" height="40" rx="6" fill="#fff" stroke="#0b5c8a" stroke-width="1.5"/><text x="572.0" y="115.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">料金×0.8</text><path d="M300 142V206" fill="none" stroke="#566373" stroke-width="1.5" marker-end="url(#branch-coverage-a)"/><text x="288" y="178" text-anchor="end" fill="#1d2733" font-weight="400" font-size="14">いいえ</text><path d="M572 130V184H302" fill="none" stroke="#566373" stroke-width="1.5" marker-end="url(#branch-coverage-a)"/><path d="M300 208L410 240L300 272L190 240z" fill="#e6f1f7" stroke="#0b5c8a" stroke-width="1.5"/><text x="300" y="245" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">3時間より長い？</text><path d="M410 240H490" fill="none" stroke="#566373" stroke-width="1.5" marker-end="url(#branch-coverage-a)"/><text x="448" y="232" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">はい</text><rect x="492" y="220" width="160" height="40" rx="6" fill="#fff" stroke="#0b5c8a" stroke-width="1.5"/><text x="572.0" y="245.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">料金−500円</text><path d="M300 272V334" fill="none" stroke="#566373" stroke-width="1.5" marker-end="url(#branch-coverage-a)"/><text x="288" y="306" text-anchor="end" fill="#1d2733" font-weight="400" font-size="14">いいえ</text><path d="M572 260V312H302" fill="none" stroke="#566373" stroke-width="1.5" marker-end="url(#branch-coverage-a)"/><rect x="180" y="336" width="240" height="40" rx="6" fill="#fff" stroke="#0b5c8a" stroke-width="1.5"/><text x="300.0" y="361.0" text-anchor="middle" fill="#1d2733" font-weight="400" font-size="14">料金を返す</text></svg><figcaption>料金の計算の流れ。分かれ道は2つのifに2本ずつ、合わせて4本</figcaption></figure>
+<p>「4時間、会員」のテストを1つ行うと、すべての命令を通ります。ステートメントカバレッジは100%です。</p>
+<p>しかし、通った分かれ道は「会員である」と「3時間より長い」の2本だけです。ブランチカバレッジは 2÷4＝50% です。</p>
+<div class="table"><table><thead><tr><th scope="col">テスト</th><th scope="col">hours</th><th scope="col">member</th><th scope="col">期待結果</th><th scope="col">通る分かれ道</th></tr></thead><tbody><tr><td>1</td><td>4</td><td>会員</td><td>2,700円</td><td>会員である、3時間より長い</td></tr><tr><td>2</td><td>2</td><td>会員でない</td><td>2,000円</td><td>会員でない、3時間以下</td></tr></tbody></table></div>
+<p>2つのテストで4本すべてを通り、100%になります。</p>
+<aside class="callout note"><p class="callout-title">補足</p><p>分かれ道の数え方は、測定ツールや規格によって少し違います。数字を比べるときは、同じツール、同じ設定で測ります。</p></aside>
+<h2 id="s4">手順</h2>
+<ol><li>仕様からテストを作り、実行してカバレッジを測る。</li><li>通っていない分かれ道を調べる。</li><li>仕様のどの条件に当たるかを考え、テストを足す。</li><li>通す方法がない分かれ道は、不要な処理ではないかを開発担当に確かめる。</li></ol>
+<h2 id="s5">間違えやすい点</h2>
+<h3 id="s6">100%なら不具合がないと考える</h3>
+<p>例題の <code>hours &gt; 3</code> が、仕様では「3時間以上」だったとします。上の2つのテストでは100%でも、この誤りは見つかりません。3時間ちょうどを試す<a href="boundary-value-analysis.html">境界値分析</a>が必要です。</p>
+<p>作り忘れた処理も、カバレッジには表れません。</p>
+<h3 id="s7">数字を上げることが目的になる</h3>
+<p>期待結果を確かめないテストでも、通りさえすれば数字は上がります。目標の数字だけを決めず、通っていない箇所の理由を見ます。</p>
+<h3 id="s8">組み合わせまで試したと思う</h3>
+<p>例題の2つのテストでは「4時間、会員でない」を試していません。分かれ道の組み合わせが大切なら、<a href="decision-table-testing.html">デシジョンテーブルテスト</a>で整理します。</p>
+<h2 id="s9">練習</h2>
+<p>次の処理に、人数が1人と6人のテストを行いました。ブランチカバレッジは何%ですか。100%にするには、何を足しますか。</p>
+<pre><code>def check(people):
+    if people &lt; 2:
+        return &quot;少なすぎます&quot;
+    if people &gt; 12:
+        return &quot;多すぎます&quot;
+    return &quot;予約できます&quot;</code></pre>
+<details><summary>答えを見る</summary><p>分かれ道は、2つの if に2本ずつで4本です。</p>
+<ul><li>1人：「2人より少ない」を通る</li><li>6人：「2人以上」と「12人以下」を通る</li></ul>
+<p>通ったのは3本なので、75%です。13人のテストを足すと「12人より多い」を通り、100%になります。ただし、境目を確かめるには2人と12人も必要です。</p></details>
+<h2 id="s10">次に学ぶこと</h2>
+<ul><li>境目の誤りを見つける：<a href="boundary-value-analysis.html">境界値分析</a></li><li>仕様の側から抜けを探す：<a href="traceability-matrix.html">トレーサビリティマトリクス</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="checklist.html"><span>前へ</span>チェックリストを使ったテストとレビュー</a><a class="next" href="load-testing.html"><span>次へ</span>負荷テスト</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">どんなときに使うか</a></li><li class="l2"><a href="#s2">2つの測り方</a></li><li class="l2"><a href="#s3">例題：会議室の料金</a></li><li class="l2"><a href="#s4">手順</a></li><li class="l2"><a href="#s5">間違えやすい点</a></li><li class="l3"><a href="#s6">100%なら不具合がないと考える</a></li><li class="l3"><a href="#s7">数字を上げることが目的になる</a></li><li class="l3"><a href="#s8">組み合わせまで試したと思う</a></li><li class="l2"><a href="#s9">練習</a></li><li class="l2"><a href="#s10">次に学ぶこと</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

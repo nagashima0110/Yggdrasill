@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自動テストの構造（gTAA） | テストスキル教育サイト</title>
+<meta name="description" content="自動テストの仕組みを、役割の違う層に分けて考えるための型です。変更に強く、長く使える仕組みを作るために使います。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><h2>はじめに</h2><ul><li><a href="index.html">このサイトについて</a></li></ul><h2>テストの基礎</h2><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li></ul><h2>テスト技法</h2><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li></ul><h2>テストの実務</h2><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul><h2>計画と管理</h2><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li></ul><h2>品質の分析</h2><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul><h2>テスト自動化</h2><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html" aria-current="page">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">テスト自動化</p><h1>自動テストの構造（gTAA）</h1><p class="lead">自動テストの仕組みを、役割の違う層に分けて考えるための型です。変更に強く、長く使える仕組みを作るために使います。</p>
+<h2 id="s1">どんなときに使うか</h2>
+<p>自動テストの仕組みを新しく作るときや、「画面が少し変わるたびに、何十件も直している」という状態を見直すときに使います。</p>
+<p>gTAA は generic Test Automation Architecture の略で、ISTQB のテスト自動化の資格でも扱われています。特定のツールの名前ではありません。</p>
+<h2 id="s2">4つの層</h2>
+<div class="table"><table><thead><tr><th scope="col">層</th><th scope="col">役割</th><th scope="col">会議室予約の例</th></tr></thead><tbody><tr><td>テスト生成</td><td>テストを作る。手作業でも、ツールでもよい</td><td><a href="pairwise-testing.html">ペアワイズ法</a>のツールで組み合わせを作る</td></tr><tr><td>テスト定義</td><td>テストの手順とデータを書く</td><td>「予約する」を使ったテスト、人数の表</td></tr><tr><td>テスト実行</td><td>テストを動かし、合否を決め、記録する</td><td>テスト用ツール、報告書の出力</td></tr><tr><td>テスト適合</td><td>対象のシステムとつなぐ</td><td>画面の操作、APIの呼び出し</td></tr></tbody></table></div>
+<p>すべての層を必ず作るわけではありません。例えば、テストを手で考えるなら、テスト生成の層にツールは要りません。</p>
+<h2 id="s3">例題：画面の変更に強くする</h2>
+<blockquote><p>予約ボタンの名前が「予約」から「予約する」に変わった。</p></blockquote>
+<p><strong>層を分けていない場合</strong>：ボタンの名前が60件のテストすべてに書かれていて、60か所を直す。</p>
+<p><strong>層を分けた場合</strong>：テスト（定義の層）には「予約する」という操作だけを書き、ボタンの名前は、画面とつなぐ部品（適合の層）の1か所にだけ書く。直すのは1か所。</p>
+<pre><code># テスト適合の層：画面とのつなぎ方を知っている
+class ReservationPage:
+    def __init__(self, browser):
+        self.browser = browser
+
+    def reserve(self, room, people):
+        self.browser.fill(&quot;会議室&quot;, room)
+        self.browser.fill(&quot;人数&quot;, people)
+        self.browser.click(&quot;予約する&quot;)
+
+# テスト定義の層：何を確かめるかだけを書く
+def test_reserve(browser):
+    ReservationPage(browser).reserve(&quot;A&quot;, 6)
+    assert browser.has_text(&quot;予約しました&quot;)</code></pre>
+<p>このように、画面ごとに部品を作る方法を<strong>ページオブジェクト</strong>と呼びます。<code>browser</code> は、画面を操作するツールの代わりに書いた、説明用の名前です。</p>
+<h2 id="s4">設計の手順</h2>
+<ol><li>何を自動化するか、対象とどうつなぐか（画面、APIなど）を決める。</li><li>変わりやすいものを挙げる。例：画面の部品の名前、環境のURL、データ。</li><li>変わりやすいものを、それぞれ1か所にまとめる。</li><li>どの層を自分で作り、どの層をツールに任せるかを決める。</li><li>数件のテストで試し、変更したときに直す箇所の数を確かめてから広げる。</li></ol>
+<h2 id="s5">間違えやすい点</h2>
+<h3 id="s6">始めから大きな仕組みを作る</h3>
+<p>使わない機能に時間がかかります。数件のテストが動く最小の形から始めます。</p>
+<h3 id="s7">層を飛び越える</h3>
+<p>急いでいるからと、テストに画面の部品の名前を直接書くと、分けた意味がなくなります。レビューで確かめます。</p>
+<h3 id="s8">ツールの選定と同じだと考える</h3>
+<p>ツールは後で変わることがあります。適合の層を分けておけば、ツールを変えても、テストの多くを残せます。</p>
+<h2 id="s9">練習</h2>
+<p>次の3つは、4つの層のどれに書きますか。</p>
+<ol><li>検証用の環境で、「取り消し」ボタンを押す処理</li><li>「開始の後は取り消せない」ことを確かめるテスト</li><li>失敗したときに、画面の写しを保存する処理</li></ol>
+<details><summary>答えを見る</summary><ol><li>テスト適合。画面とのつなぎ方に当たる</li><li>テスト定義。何を確かめるかに当たる</li><li>テスト実行。動かして記録する役割に当たる</li></ol></details>
+<h2 id="s10">次に学ぶこと</h2>
+<ul><li>定義の書き方を工夫する：<a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li>今あるテストを直していく：<a href="refactoring-tests.html">テストコードのリファクタリング</a></li></ul>
+<h2 id="s11">社外の参考資料</h2>
+<ul><li><a class="external" href="https://istqb.org/certifications/test-automation-engineer" target="_blank" rel="noopener noreferrer">ISTQB テスト自動化エンジニア（英語）</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="data-keyword-driven.html"><span>前へ</span>データ駆動テストとキーワード駆動テスト</a><a class="next" href="ci-pipeline.html"><span>次へ</span>パイプラインと品質ゲート</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">どんなときに使うか</a></li><li class="l2"><a href="#s2">4つの層</a></li><li class="l2"><a href="#s3">例題：画面の変更に強くする</a></li><li class="l2"><a href="#s4">設計の手順</a></li><li class="l2"><a href="#s5">間違えやすい点</a></li><li class="l3"><a href="#s6">始めから大きな仕組みを作る</a></li><li class="l3"><a href="#s7">層を飛び越える</a></li><li class="l3"><a href="#s8">ツールの選定と同じだと考える</a></li><li class="l2"><a href="#s9">練習</a></li><li class="l2"><a href="#s10">次に学ぶこと</a></li><li class="l2"><a href="#s11">社外の参考資料</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
