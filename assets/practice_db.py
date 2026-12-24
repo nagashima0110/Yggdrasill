@@ -1,4 +1,4 @@
-"""テストスキル教育サイトの練習用データベース（中身はすべて架空です）。
+"""Yggdrasill -テストスキル教育サイト-の練習用データベース（中身はすべて架空です）。
 
   python practice_db.py               practice.db を作り直す
   python practice_db.py --shell       SQL を入力して試す（; で実行、.exit で終わる）

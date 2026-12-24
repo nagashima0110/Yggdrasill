@@ -34,7 +34,7 @@
     if (document.getElementById('login')) return;
     var box = document.createElement('main');
     box.id = 'login';
-    box.innerHTML = '<h1>テストスキル教育サイト</h1><p>IDとパスワードを入力してください。</p>' +
+    box.innerHTML = '<h1>Yggdrasill <span class="sub">-テストスキル教育サイト-</span></h1><p>IDとパスワードを入力してください。</p>' +
       '<form><label for="login-id">ID</label><input id="login-id" name="username" inputmode="numeric" autocomplete="username" maxlength="6" required>' +
       '<label for="login-password">パスワード</label><input id="login-password" name="password" type="password" autocomplete="current-password" required>' +
       '<button>ログイン</button><p class="error" role="alert"></p></form>' +

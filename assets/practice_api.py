@@ -1,4 +1,4 @@
-"""会議室予約の練習用API（テストスキル教育サイト）
+"""会議室予約の練習用API（Yggdrasill -テストスキル教育サイト-）
 
 使い方:
     python practice_api.py          正しい版
