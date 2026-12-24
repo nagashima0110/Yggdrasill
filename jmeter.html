@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JMeter | テストスキル教育サイト</title>
+<meta name="description" content="多くの利用者が同時に使う状態を作り、システムの速さや限界を調べるための無料のツールです。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><details><summary>はじめに</summary><ul><li><a href="index.html">このサイトについて</a></li></ul></details><details><summary>テストの基礎</summary><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li></ul></details><details><summary>テストの種類</summary><ul><li><a href="software-testing.html">ソフトウェアテストとは</a></li><li><a href="mobile-testing.html">モバイルテスト</a></li><li><a href="agile-testing.html">アジャイルテスト</a></li><li><a href="database-testing.html">データベーステスト</a></li><li><a href="etl-testing.html">ETLテスト</a></li><li><a href="sap-testing.html">SAPテスト</a></li></ul></details><details><summary>テスト技法</summary><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li></ul></details><details><summary>テストの実務</summary><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul></details><details><summary>計画と管理</summary><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li></ul></details><details><summary>品質の分析</summary><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul></details><details><summary>テスト自動化</summary><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul></details><details><summary>自動化ツール</summary><ul><li><a href="selenium.html">Selenium</a></li><li><a href="playwright.html">Playwright</a></li><li><a href="cucumber.html">Cucumber</a></li><li><a href="junit.html">JUnit</a></li><li><a href="qtp-uft.html">QTP（UFT、OpenText Functional Testing）</a></li><li><a href="rpa.html">RPA</a></li></ul></details><details open><summary>性能・APIのツール</summary><ul><li><a href="jmeter.html" aria-current="page">JMeter</a></li><li><a href="loadrunner.html">LoadRunner</a></li><li><a href="postman.html">Postman</a></li><li><a href="soapui.html">SoapUI</a></li></ul></details><details><summary>管理ツール</summary><ul><li><a href="test-management.html">テストマネジメント</a></li><li><a href="jira.html">Jira</a></li><li><a href="testlink.html">TestLink</a></li><li><a href="quality-center-alm.html">Quality Center（ALM）</a></li><li><a href="bugzilla.html">Bugzilla</a></li><li><a href="mantis.html">MantisBT</a></li></ul></details><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">性能・APIのツール</p><h1>JMeter</h1><p class="lead">多くの利用者が同時に使う状態を作り、システムの速さや限界を調べるための無料のツールです。</p>
+<h2 id="s1">何ができるか</h2>
+<p>Webの画面やAPIなどに、決めた人数分の要求を送り、応答時間とエラーを記録します。画面で設定を作り、本番の測定は画面なしで動かします。Java で動くので、先に Java が必要です。</p>
+<p>ブラウザそのものを動かすのではなく、通信だけを再現します。そのため、画面を描く時間は測れません。</p>
+<h2 id="s2">主な部品</h2>
+<div class="table"><table><thead><tr><th scope="col">部品</th><th scope="col">役割</th></tr></thead><tbody><tr><td>スレッドグループ</td><td>同時に使う人数、増やし方、繰り返す回数を決める</td></tr><tr><td>サンプラー</td><td>送る要求。例：HTTPリクエスト</td></tr><tr><td>タイマー</td><td>次の操作までの、考える時間を入れる</td></tr><tr><td>アサーション</td><td>答えが正しいかを確かめる</td></tr><tr><td>CSV データ設定</td><td>利用者ごとに違う値を、表から読み込む</td></tr><tr><td>リスナー</td><td>結果を表示、保存する</td></tr></tbody></table></div>
+<h2 id="s3">例題：同時に50人が予約する</h2>
+<blockquote><p>1時間に500人が利用し、1人が平均6分使う。同時に使っているのは約50人（計算は<a href="load-testing.html">負荷テスト</a>を参照）。登録の90%が2秒以内に終わることを確かめる。</p></blockquote>
+<div class="table"><table><thead><tr><th scope="col">設定</th><th scope="col">値</th><th scope="col">理由</th></tr></thead><tbody><tr><td>スレッド数</td><td>50</td><td>同時に使う人数</td></tr><tr><td>Ramp-Up 期間</td><td>300秒</td><td>5分かけて、6秒に1人ずつ増やす</td></tr><tr><td>続ける時間</td><td>1,800秒</td><td>全員がそろった後、25分は同じ状態を保つ</td></tr><tr><td>タイマー</td><td>操作ごとに10〜30秒</td><td>人が読んで考える時間</td></tr><tr><td>アサーション</td><td>「予約しました」を含む</td><td>エラーの画面を成功と数えないため</td></tr><tr><td>CSV</td><td>利用者と会議室の表</td><td>全員が同じ予約を取り合わないため</td></tr></tbody></table></div>
+<h3 id="s4">画面なしで動かす</h3>
+<pre><code>jmeter -n -t reserve.jmx -l result.jtl -e -o report</code></pre>
+<div class="table"><table><thead><tr><th scope="col">指定</th><th scope="col">意味</th></tr></thead><tbody><tr><td><code>-n</code></td><td>画面なしで動かす</td></tr><tr><td><code>-t</code></td><td>作った設定のファイル</td></tr><tr><td><code>-l</code></td><td>結果を書くファイル</td></tr><tr><td><code>-e -o</code></td><td>終わった後に、報告書を作るフォルダ</td></tr></tbody></table></div>
+<h3 id="s5">結果の読み方</h3>
+<div class="table"><table><thead><tr><th scope="col">項目</th><th scope="col">見ること</th></tr></thead><tbody><tr><td>90% Line（90パーセンタイル）</td><td>90%の要求が、この時間以内に終わった。目標の2秒と比べる</td></tr><tr><td>Error %</td><td>失敗の割合。速くても、エラーが多ければ不合格</td></tr><tr><td>Throughput</td><td>一定の時間に処理した数。計画した量をかけられたか</td></tr></tbody></table></div>
+<h2 id="s6">始め方</h2>
+<ol><li>JMeter の画面で、1人、1回の設定を作る。</li><li>結果をツリーで表示し、答えの中身が正しいことを確かめる。</li><li>ログインのたびに変わる値（トークンなど）を、答えから取り出して次の要求に入れる。</li><li>5人ほどに増やして確かめる。</li><li>結果を表示する部品を外し、画面なしで本番の量を動かす。</li></ol>
+<aside class="callout warning"><p class="callout-title">注意</p><p>許可のないシステムに負荷をかけてはいけません。日時、量、止めるときの連絡先を決め、管理者の許可を得てから行います。</p></aside>
+<h2 id="s7">間違えやすい点</h2>
+<h3 id="s8">画面を開いたまま本番の量を動かす</h3>
+<p>画面の表示に力を使い、かける側が先に限界になります。画面は設定を作るときだけ使います。</p>
+<h3 id="s9">考える時間を入れない</h3>
+<p>50人が休みなく操作すると、実際の何倍もの負荷になります。</p>
+<h3 id="s10">答えの中身を確かめない</h3>
+<p>「混み合っています」という画面も、通信としては成功です。アサーションで中身を確かめます。</p>
+<h2 id="s11">練習</h2>
+<p>スレッド数を100、Ramp-Up 期間を50秒にしました。利用者はどのように増えますか。</p>
+<details><summary>答えを見る</summary><p>100人÷50秒＝1秒に2人ずつ増え、50秒後に100人になります。実際の利用がもっとゆっくり増えるなら、期間を長くします。</p></details>
+<h2 id="s12">次に学ぶこと</h2>
+<ul><li>目標と量の決め方：<a href="load-testing.html">負荷テスト</a></li><li>有料の選択肢：<a href="loadrunner.html">LoadRunner</a></li></ul>
+<h2 id="s13">社外の参考資料</h2>
+<ul><li><a class="external" href="https://jmeter.apache.org/" target="_blank" rel="noopener noreferrer">Apache JMeter 公式（英語）</a></li><li><a class="external" href="https://www.guru99.com/ja/jmeter-tutorials.html" target="_blank" rel="noopener noreferrer">Guru99 日本語版：JMeter</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="loadrunner.html">LoadRunner</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="rpa.html"><span>前へ</span>RPA</a><a class="next" href="loadrunner.html"><span>次へ</span>LoadRunner</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">何ができるか</a></li><li class="l2"><a href="#s2">主な部品</a></li><li class="l2"><a href="#s3">例題：同時に50人が予約する</a></li><li class="l3"><a href="#s4">画面なしで動かす</a></li><li class="l3"><a href="#s5">結果の読み方</a></li><li class="l2"><a href="#s6">始め方</a></li><li class="l2"><a href="#s7">間違えやすい点</a></li><li class="l3"><a href="#s8">画面を開いたまま本番の量を動かす</a></li><li class="l3"><a href="#s9">考える時間を入れない</a></li><li class="l3"><a href="#s10">答えの中身を確かめない</a></li><li class="l2"><a href="#s11">練習</a></li><li class="l2"><a href="#s12">次に学ぶこと</a></li><li class="l2"><a href="#s13">社外の参考資料</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

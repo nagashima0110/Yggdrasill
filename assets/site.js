@@ -10,6 +10,8 @@
   window.showCurrentInNav = function () {
     var cur = nav.querySelector("[aria-current]");
     if (!cur) return;
+    var group = cur.closest("details");
+    if (group) group.open = true;
     var c = cur.getBoundingClientRect(), n = nav.getBoundingClientRect();
     if (c.top < n.top || c.bottom > n.bottom) nav.scrollTop += c.top - n.top - n.height / 2;
   };

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JUnit | テストスキル教育サイト</title>
+<meta name="description" content="Java のプログラムの単体テストを書いて動かすための、標準的な無料のツールです。">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><details><summary>はじめに</summary><ul><li><a href="index.html">このサイトについて</a></li></ul></details><details><summary>テストの基礎</summary><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li></ul></details><details><summary>テストの種類</summary><ul><li><a href="software-testing.html">ソフトウェアテストとは</a></li><li><a href="mobile-testing.html">モバイルテスト</a></li><li><a href="agile-testing.html">アジャイルテスト</a></li><li><a href="database-testing.html">データベーステスト</a></li><li><a href="etl-testing.html">ETLテスト</a></li><li><a href="sap-testing.html">SAPテスト</a></li></ul></details><details><summary>テスト技法</summary><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li></ul></details><details><summary>テストの実務</summary><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul></details><details><summary>計画と管理</summary><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li></ul></details><details><summary>品質の分析</summary><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul></details><details><summary>テスト自動化</summary><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul></details><details open><summary>自動化ツール</summary><ul><li><a href="selenium.html">Selenium</a></li><li><a href="playwright.html">Playwright</a></li><li><a href="cucumber.html">Cucumber</a></li><li><a href="junit.html" aria-current="page">JUnit</a></li><li><a href="qtp-uft.html">QTP（UFT、OpenText Functional Testing）</a></li><li><a href="rpa.html">RPA</a></li></ul></details><details><summary>性能・APIのツール</summary><ul><li><a href="jmeter.html">JMeter</a></li><li><a href="loadrunner.html">LoadRunner</a></li><li><a href="postman.html">Postman</a></li><li><a href="soapui.html">SoapUI</a></li></ul></details><details><summary>管理ツール</summary><ul><li><a href="test-management.html">テストマネジメント</a></li><li><a href="jira.html">Jira</a></li><li><a href="testlink.html">TestLink</a></li><li><a href="quality-center-alm.html">Quality Center（ALM）</a></li><li><a href="bugzilla.html">Bugzilla</a></li><li><a href="mantis.html">MantisBT</a></li></ul></details><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">自動化ツール</p><h1>JUnit</h1><p class="lead">Java のプログラムの単体テストを書いて動かすための、標準的な無料のツールです。</p>
+<h2 id="s1">何ができるか</h2>
+<ul><li>テストを書く決まった形を用意する</li><li>まとめて動かし、合格と不合格を数える</li><li>開発ツールやパイプラインと連携する</li></ul>
+<p>主に開発担当が使いますが、テスト担当も、何が確かめられているかを読めると役立ちます。<a href="selenium.html">Selenium</a>などと組み合わせて、画面のテストの合否を決めるためにも使われます。</p>
+<h2 id="s2">例題：人数の判定</h2>
+<pre><code>class PeopleRule {
+    static boolean canReserve(int people) {
+        return people &gt;= 2 &amp;&amp; people &lt;= 12;
+    }
+}</code></pre>
+<p>このプログラムのテストです。</p>
+<pre><code>import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+
+class PeopleRuleTest {
+
+    @Test
+    @DisplayName(&quot;上限の12人は予約できる&quot;)
+    void upperLimit() {
+        assertTrue(PeopleRule.canReserve(12));
+    }
+
+    @ParameterizedTest(name = &quot;{0}人のとき {1}&quot;)
+    @CsvSource({ &quot;1, false&quot;, &quot;2, true&quot;, &quot;12, true&quot;, &quot;13, false&quot; })
+    void boundaries(int people, boolean expected) {
+        assertEquals(expected, PeopleRule.canReserve(people));
+    }
+}</code></pre>
+<div class="table"><table><thead><tr><th scope="col">書き方</th><th scope="col">意味</th></tr></thead><tbody><tr><td><code>@Test</code></td><td>これがテストであることを示す</td></tr><tr><td><code>@DisplayName</code></td><td>結果に表示する名前</td></tr><tr><td><code>@ParameterizedTest</code></td><td>値を変えて何度も動かす（<a href="data-keyword-driven.html">データ駆動</a>）</td></tr><tr><td><code>@BeforeEach</code>、<code>@AfterEach</code></td><td>それぞれのテストの前と後に行う準備と片付け</td></tr><tr><td><code>assertEquals(期待, 実際)</code></td><td>2つが等しいことを確かめる。期待する値を先に書く</td></tr><tr><td><code>assertThrows</code></td><td>決めたエラーが起きることを確かめる</td></tr></tbody></table></div>
+<h2 id="s3">版の違い</h2>
+<div class="table"><table><thead><tr><th scope="col">版</th><th scope="col">特徴</th></tr></thead><tbody><tr><td>JUnit 4</td><td>古い案件に残っている。<code>org.junit.Test</code> を使う</td></tr><tr><td>JUnit 5</td><td><code>org.junit.jupiter</code> を使う。Java 8 以上</td></tr><tr><td>JUnit 6</td><td>2025年9月に公開。書き方は5とほぼ同じ。<strong>Java 17 以上</strong>が必要</td></tr></tbody></table></div>
+<p>4と5では、<code>@Before</code> が <code>@BeforeEach</code> になるなど、名前が変わりました。インターネットの例を使うときは、<code>import</code> の行でどの版かを確かめます。</p>
+<h2 id="s4">良い単体テストの条件</h2>
+<ul><li>速い。1件が一瞬で終わる</li><li>他のテストや順番に頼らない</li><li>何度動かしても、同じ結果になる</li><li>失敗したとき、名前を見れば何が悪いか分かる</li></ul>
+<p>データベースや通信を使う部分は、<a href="test-double.html">テストダブル</a>に置き換えます。</p>
+<h2 id="s5">間違えやすい点</h2>
+<h3 id="s6">確かめる行がない</h3>
+<p><code>assert</code> で始まる行がないテストは、エラーが起きない限り合格します。カバレッジの数字だけが上がります。</p>
+<h3 id="s7">プログラムと同じ計算で期待値を作る</h3>
+<p><code>assertEquals(price * 0.8, fee(price))</code> と書くと、計算の考え方が間違っていても合格します。<code>assertEquals(800, fee(1000))</code> のように、仕様から求めた値を書きます。</p>
+<h3 id="s8">今日の日付を使う</h3>
+<p>日付が変わると失敗します。日時は、外から渡せる作りにしてもらいます。</p>
+<h2 id="s9">練習</h2>
+<p>例題のテストに、値を2つ足すとしたら何を選びますか。理由も答えてください。</p>
+<details><summary>答えの例を見る</summary><ul><li>0：人数として意味がない値。1とは別の理由で断られるべきか、仕様を確かめるきっかけになる</li><li>−1：入力の誤りや計算の間違いで起こりうる</li></ul>
+<p>7のような中間の値を1つ足すのも良い答えです。<code>people == 2 || people == 12</code> のような間違いを見つけられます。</p></details>
+<h2 id="s10">次に学ぶこと</h2>
+<ul><li>通っていない処理を見つける：<a href="branch-coverage.html">ブランチカバレッジ</a></li><li>変更のたびに動かす：<a href="ci-pipeline.html">パイプラインと品質ゲート</a></li></ul>
+<h2 id="s11">社外の参考資料</h2>
+<ul><li><a class="external" href="https://docs.junit.org/" target="_blank" rel="noopener noreferrer">JUnit 公式の文書（英語）</a></li><li><a class="external" href="https://www.guru99.com/ja/junit-tutorial.html" target="_blank" rel="noopener noreferrer">Guru99 日本語版：JUnit</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="cucumber.html"><span>前へ</span>Cucumber</a><a class="next" href="qtp-uft.html"><span>次へ</span>QTP（UFT、OpenText Functional Testing）</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">何ができるか</a></li><li class="l2"><a href="#s2">例題：人数の判定</a></li><li class="l2"><a href="#s3">版の違い</a></li><li class="l2"><a href="#s4">良い単体テストの条件</a></li><li class="l2"><a href="#s5">間違えやすい点</a></li><li class="l3"><a href="#s6">確かめる行がない</a></li><li class="l3"><a href="#s7">プログラムと同じ計算で期待値を作る</a></li><li class="l3"><a href="#s8">今日の日付を使う</a></li><li class="l2"><a href="#s9">練習</a></li><li class="l2"><a href="#s10">次に学ぶこと</a></li><li class="l2"><a href="#s11">社外の参考資料</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
