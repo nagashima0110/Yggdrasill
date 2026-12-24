@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ECサイトのテスト | テストスキル教育サイト</title>
+<meta name="description" content="商品の検索からカート、割引、在庫、注文、返品までの観点を、金額の計算と同時の購入を中心に学びます。">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/auth.js" data-url="https://script.google.com/macros/s/AKfycbwfz6BMgAPDjoDWZB94QUDlkV92TpruAOVV1ZxOGQhxCXcPYDkpxnS1dlw2j1cuikxiDg/exec"></script>
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><details><summary>はじめに</summary><ul><li><a href="index.html">このサイトについて</a></li></ul></details><details><summary>テストの基礎</summary><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li><li><a href="test-process.html">テストプロセス</a></li><li><a href="integration-testing.html">結合テスト</a></li></ul></details><details><summary>テストの種類</summary><ul><li><a href="software-testing.html">ソフトウェアテストとは</a></li><li><a href="mobile-testing.html">モバイルテスト</a></li><li><a href="agile-testing.html">アジャイルテスト</a></li><li><a href="database-testing.html">データベーステスト</a></li><li><a href="etl-testing.html">ETLテスト</a></li><li><a href="sap-testing.html">SAPテスト</a></li><li><a href="security-testing.html">セキュリティテストの基本</a></li><li><a href="web-app-testing.html">Webアプリのテスト観点</a></li></ul></details><details><summary>テスト技法</summary><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li><li><a href="performance-types.html">性能テストの種類</a></li><li><a href="basis-path-testing.html">基本パステスト</a></li></ul></details><details><summary>テストの実務</summary><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="smoke-sanity.html">スモークテストとサニティテスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul></details><details><summary>計画と管理</summary><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li><li><a href="test-plan-document.html">テスト計画書の作り方</a></li></ul></details><details><summary>品質の分析</summary><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul></details><details><summary>テスト自動化</summary><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul></details><details><summary>自動化ツール</summary><ul><li><a href="selenium.html">Selenium</a></li><li><a href="playwright.html">Playwright</a></li><li><a href="cucumber.html">Cucumber</a></li><li><a href="junit.html">JUnit</a></li><li><a href="qtp-uft.html">QTP（UFT、OpenText Functional Testing）</a></li><li><a href="rpa.html">RPA</a></li></ul></details><details><summary>Web自動化の実践</summary><ul><li><a href="practice-app.html">練習用サイトで不具合を探す</a></li><li><a href="web-auto-setup.html">Web自動化の環境を作る</a></li><li><a href="web-locators.html">画面の部品の探し方（ロケーター）</a></li><li><a href="web-waits.html">自動テストでの待ち方</a></li><li><a href="web-forms.html">フォームの自動操作</a></li><li><a href="web-dialogs.html">ダイアログ、別タブ、iframe の操作</a></li><li><a href="web-tables.html">表と一覧の自動確認</a></li><li><a href="web-mouse-js.html">マウス、キーボード、スクロールの操作</a></li><li><a href="web-page-object.html">ページオブジェクト</a></li><li><a href="web-pytest.html">pytest でテストをまとめる</a></li><li><a href="web-network.html">通信とログイン状態の制御</a></li><li><a href="web-debug.html">自動テストの失敗の調べ方</a></li><li><a href="web-cross-browser.html">複数のブラウザと並列実行</a></li><li><a href="web-ci.html">GitHub Actions でテストを動かす</a></li><li><a href="web-capstone.html">Web自動化の総合演習</a></li></ul></details><details><summary>APIテストの実践</summary><ul><li><a href="api-basics.html">APIとHTTPの基礎</a></li><li><a href="api-practice-app.html">練習用APIで不具合を探す</a></li><li><a href="api-test-design.html">APIテストの設計</a></li><li><a href="api-postman-practice.html">Postman で一連のAPIをテストする</a></li><li><a href="api-python.html">Python でAPIテストを自動化する</a></li><li><a href="api-contract.html">APIの仕様書と互換性のテスト</a></li><li><a href="api-soap-practice.html">SOAPのAPIをテストする</a></li></ul></details><details><summary>性能テストの実践</summary><ul><li><a href="perf-planning.html">性能テストを計画する</a></li><li><a href="jmeter-first.html">JMeter で最初の測定をする</a></li><li><a href="jmeter-scenario.html">JMeter でシナリオを作る</a></li><li><a href="jmeter-run.html">JMeter で本番の測定をする</a></li><li><a href="perf-analysis.html">性能テストの結果を分析する</a></li><li><a href="loadrunner-practice.html">LoadRunner のスクリプトと実行</a></li><li><a href="perf-capstone.html">性能テストの総合演習</a></li></ul></details><details><summary>性能・APIのツール</summary><ul><li><a href="jmeter.html">JMeter</a></li><li><a href="loadrunner.html">LoadRunner</a></li><li><a href="postman.html">Postman</a></li><li><a href="soapui.html">SoapUI</a></li></ul></details><details><summary>モバイルテストの実践</summary><ul><li><a href="mobile-plan.html">モバイルテストの端末と範囲を決める</a></li><li><a href="mobile-checks.html">スマートフォンならではの確認</a></li><li><a href="mobile-adb.html">adb で Android アプリを調べる</a></li><li><a href="mobile-appium.html">Appium でアプリを自動操作する</a></li></ul></details><details><summary>アジャイルテストの実践</summary><ul><li><a href="agile-sprint.html">スプリントの中でテストを進める</a></li><li><a href="agile-examples.html">例を使って仕様を決める</a></li><li><a href="agile-flow.html">カンバンで流れを管理する</a></li><li><a href="agile-regression.html">アジャイルでの回帰テストと役割</a></li></ul></details><details><summary>データのテストの実践</summary><ul><li><a href="db-sql.html">テスト担当者のためのSQL</a></li><li><a href="db-practice.html">練習用データベースで誤りを探す</a></li><li><a href="db-constraints.html">データベースの制約と同時更新</a></li><li><a href="db-procedures.html">ストアドプロシージャとインデックスのテスト</a></li><li><a href="db-migration.html">データ移行のテスト</a></li><li><a href="etl-design.html">ETLのテストを設計する</a></li><li><a href="etl-reconcile.html">ETLの結果を照合する</a></li><li><a href="etl-history.html">履歴と増分のテスト</a></li></ul></details><details><summary>単体テストとBDDの実践</summary><ul><li><a href="junit-setup.html">Java と JUnit の環境を作る</a></li><li><a href="junit-writing.html">JUnit で単体テストを書く</a></li><li><a href="junit-mockito.html">Mockito で部品を置き換える</a></li><li><a href="junit-tdd.html">テスト駆動開発とカバレッジ</a></li><li><a href="testng-practice.html">TestNG でテストを組み立てる</a></li><li><a href="cucumber-practice.html">Cucumber で例を自動テストにする</a></li><li><a href="cucumber-design.html">BDDを続けるための設計</a></li></ul></details><details><summary>業務システムの自動化とテスト</summary><ul><li><a href="uft-script.html">UFT のテストを作る</a></li><li><a href="uft-framework.html">UFT のテストを保守できる形にする</a></li><li><a href="rpa-testing.html">RPAのロボットをテストする</a></li><li><a href="rpa-operation.html">RPAの運用と変更に備える</a></li><li><a href="sap-basics.html">SAPの画面と業務の流れをつかむ</a></li><li><a href="sap-scenario.html">SAPの業務シナリオをテストする</a></li><li><a href="sap-change.html">SAPの変更とアップグレードのテスト</a></li></ul></details><details open><summary>業界別のテスト</summary><ul><li><a href="biz-ec.html" aria-current="page">ECサイトのテスト</a></li><li><a href="biz-payment.html">決済のテスト</a></li><li><a href="biz-banking.html">銀行システムのテスト</a></li><li><a href="biz-insurance.html">保険システムのテスト</a></li><li><a href="biz-pos.html">小売とPOSレジのテスト</a></li><li><a href="biz-telecom.html">通信サービスと月額課金のテスト</a></li><li><a href="biz-medical.html">医療システムのテスト</a></li><li><a href="biz-batch.html">バッチ処理と帳票のテスト</a></li></ul></details><details><summary>管理ツール</summary><ul><li><a href="test-management.html">テストマネジメント</a></li><li><a href="jira.html">Jira</a></li><li><a href="testlink.html">TestLink</a></li><li><a href="quality-center-alm.html">Quality Center（ALM）</a></li><li><a href="bugzilla.html">Bugzilla</a></li><li><a href="mantis.html">MantisBT</a></li></ul></details><details><summary>管理ツールの実践</summary><ul><li><a href="jira-setup.html">Jira でプロジェクトを準備する</a></li><li><a href="jira-jql.html">Jira の検索と集計</a></li><li><a href="test-repository.html">テストケースと実行結果を管理する</a></li><li><a href="alm-practice.html">ALM で要件から不具合までをつなぐ</a></li><li><a href="bugtracker-practice.html">Bugzilla と MantisBT を運用する</a></li><li><a href="tool-selection.html">テスト管理ツールを選ぶ</a></li><li><a href="test-reporting.html">テストの状況を報告する</a></li></ul></details><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">業界別のテスト</p><h1>ECサイトのテスト</h1><p class="lead">商品の検索からカート、割引、在庫、注文、返品までの観点を、金額の計算と同時の購入を中心に学びます。</p>
+<h2 id="s1">この講座について</h2>
+<p>「業界別のテスト」では、業務の知識がテストの質を決める分野を扱います。書いてある決まりや数字は、考え方を学ぶための例です。<strong>実際の案件では、必ずその会社の仕様と、最新の法令、担当部門に確かめてください。</strong></p>
+<h2 id="s2">業務の流れ</h2>
+<pre><code>探す → カート → 注文の手続き → 支払 → 在庫の引き当て → 出荷 → 返品、返金</code></pre>
+<p>売る側の画面（商品、価格、在庫、注文の管理）も、同じだけ大切です。</p>
+<h2 id="s3">危ない場所</h2>
+<div class="table"><table><thead><tr><th scope="col">場所</th><th scope="col">起きると困ること</th></tr></thead><tbody><tr><td>金額</td><td>割引の重なりで0円、マイナスになる</td></tr><tr><td>在庫</td><td>1個しかないものが、2人に売れる</td></tr><tr><td>支払</td><td>お金は払われたのに、注文がない</td></tr><tr><td>個人の情報</td><td>他の人の注文、住所が見える</td></tr><tr><td>混雑</td><td>売り出しの開始で、止まる</td></tr></tbody></table></div>
+<h2 id="s4">金額の計算</h2>
+<h3 id="s5">決めておくこと</h3>
+<p>割引、クーポン、ポイント、送料、税の<strong>順番</strong>で、結果が変わります。</p>
+<blockquote><p>税抜き3,980円の商品を2個。10%引きのクーポンと、500円引きのクーポン。</p></blockquote>
+<div class="table"><table><thead><tr><th scope="col">順番</th><th scope="col">計算</th><th scope="col">結果</th></tr></thead><tbody><tr><td>10%引き → 500円引き</td><td>7,960×0.9＝7,164 → 6,664</td><td>6,664円</td></tr><tr><td>500円引き → 10%引き</td><td>7,460×0.9</td><td>6,714円</td></tr></tbody></table></div>
+<p>どちらが正しいかは、仕様で決まります。書かれていなければ、最初に質問します。</p>
+<h3 id="s6">試す値</h3>
+<ul><li>[ ] 送料が無料になる境目。5,000円以上なら、4,999円と5,000円。<strong>割引の前か、後か</strong></li><li>[ ] 割引が商品の金額より大きい → 0円。マイナスにならない</li><li>[ ] 10%と8%（軽減税率）の商品が混ざる。税率ごとに合計する</li><li>[ ] 端数の出る割引を、複数の商品に分ける。分けた合計が、元の割引と同じ</li><li>[ ] カートに入れた後に、価格が変わった → どちらで買うか、知らせるか</li><li>[ ] クーポンの期限の、23:59 と 0:00</li><li>[ ] 1人1回のクーポンを、2つの画面で同時に使う</li></ul>
+<p>3つ目と4つ目を、コードで確かめる例です。</p>
+<pre><code>def split_discount(prices: list[int], discount: int) -&gt; list[int]:
+    &quot;&quot;&quot;割引を、金額の割合で商品に分ける。端数は最後の商品で合わせる&quot;&quot;&quot;
+    total = sum(prices)
+    parts = [discount * p // total for p in prices[:-1]]
+    return parts + [discount - sum(parts)]
+
+parts = split_discount([1000, 1000, 1000], 100)
+print(parts)              # [33, 33, 34]
+assert sum(parts) == 100</code></pre>
+<p>分けた割引は、一部だけを返品するときの返金の額に使われます。34円の商品を返したら、いくら戻るかまで確かめます。</p>
+<h2 id="s7">在庫</h2>
+<div class="table"><table><thead><tr><th scope="col">場面</th><th scope="col">確かめること</th></tr></thead><tbody><tr><td>残り1個を、2人が同時に注文</td><td>1人だけ成功。もう1人に、分かりやすく伝える</td></tr><tr><td>カートに入れたまま、売り切れた</td><td>注文の前に気づく</td></tr><tr><td>引き当てのタイミング</td><td>カートか、注文か、支払の後か。仕様で確認</td></tr><tr><td>支払が失敗した</td><td>在庫が戻る</td></tr><tr><td>支払の画面で30分放置</td><td>確保した在庫が、いつ戻るか</td></tr><tr><td>注文の取り消し</td><td>1回だけ戻る。2回押しても、2個戻らない</td></tr></tbody></table></div>
+<p>同時の確認は、<a href="api-python.html">Python でAPIテストを自動化する</a>の方法が使えます。</p>
+<h2 id="s8">注文の状態</h2>
+<div class="table"><table><thead><tr><th scope="col">今の状態</th><th scope="col">起きること</th><th scope="col">次の状態</th></tr></thead><tbody><tr><td>支払待ち</td><td>支払の知らせ</td><td>支払済み</td></tr><tr><td>支払待ち</td><td>期限が過ぎた</td><td>取り消し</td></tr><tr><td>支払済み</td><td>利用者が取り消す</td><td>返金待ち</td></tr><tr><td>出荷済み</td><td>利用者が取り消す</td><td><strong>できない</strong>。返品へ</td></tr><tr><td>取り消し</td><td>遅れて、支払の知らせが届いた</td><td>返金が必要。気づけるか</td></tr></tbody></table></div>
+<p>最後の行は、コンビニ払いなどで実際に起きます。<a href="state-transition-testing.html">状態遷移テスト</a>の表にすると、見つけられます。</p>
+<h2 id="s9">検索と表示</h2>
+<ul><li>0件、1件、とても多い件数、ページの境目</li><li>「Tシャツ」「ｔシャツ」「ティーシャツ」など、表記の違い</li><li>並び替え（安い順）と絞り込みを、組み合わせたとき</li><li>売り切れ、販売終了、年齢の制限がある商品</li><li>画像がないとき、名前がとても長いとき</li></ul>
+<h2 id="s10">人の動き</h2>
+<ul><li>[ ] ログインせずにカートに入れ、途中でログイン → カートが合わさる</li><li>[ ] 戻るボタン、更新、二度押し → 注文は1件</li><li>[ ] スマートフォンで入れた商品が、パソコンでも見える</li><li>[ ] 住所の番地が長い、外字、国外</li><li>[ ] 注文の番号を1つ変えたURLで、他の人の注文が<strong>見えない</strong></li><li>[ ] 確認のメールの金額が、画面と同じ</li></ul>
+<p>最後から2番目は、<a href="security-testing.html">セキュリティテストの基本</a>の「他人のデータへのアクセス」です。必ず試します（自分たちの検証環境だけで行います）。</p>
+<h2 id="s11">混雑</h2>
+<p>売り出しの開始の1分間に、普段の1日分が集まることがあります。平均ではなく、<strong>最大の1分</strong>で目標を決めます（<a href="perf-planning.html">性能テストを計画する</a>）。</p>
+<h2 id="s12">返品、返金</h2>
+<ul><li>一部だけの返品。割引、ポイント、送料の戻し方</li><li>使ったポイント、もらったポイントの両方</li><li>返金が2回行われない</li><li>支払の方法ごとの戻し方と、期限</li></ul>
+<h2 id="s13">法律に関わる表示</h2>
+<p>販売者の情報、返品の条件、最終の確認画面に出すべき内容などは、法律で決まりがあります。テスト担当者が判断せず、担当部門が決めた<strong>文言と場所の一覧</strong>を期待結果にします。</p>
+<h2 id="s14">練習</h2>
+<p>「5,000円以上で送料無料。送料は500円」というサイトで、5,200円の商品に300円引きのクーポンを使います。仕様に書かれていないことと、試すことを挙げてください。</p>
+<details><summary>答えの例を見る</summary><p>書かれていないこと：</p>
+<ul><li>5,000円の判定は、割引の前（5,200円）か、後（4,900円）か。税込みか、税抜きか</li></ul>
+<p>試すこと（割引の後で判定する場合）：</p>
+<ul><li>5,200−300＝4,900円 → 送料500円。合計5,400円</li><li>5,300−300＝5,000円 → 無料。合計5,000円</li><li>無料になった後、商品を1つ減らす → 送料が付く</li><li>一部を返品して5,000円を下回った → 送料を請求するか</li></ul>
+<p>クーポンを使うと合計が高くなる（5,200円 → 5,400円）という、<strong>利用者が納得しにくい結果</strong>も、報告する価値があります。</p></details>
+<h2 id="s15">次に学ぶこと</h2>
+<ul><li>支払の部分を詳しく：<a href="biz-payment.html">決済のテスト</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="sap-change.html"><span>前へ</span>SAPの変更とアップグレードのテスト</a><a class="next" href="biz-payment.html"><span>次へ</span>決済のテスト</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">この講座について</a></li><li class="l2"><a href="#s2">業務の流れ</a></li><li class="l2"><a href="#s3">危ない場所</a></li><li class="l2"><a href="#s4">金額の計算</a></li><li class="l3"><a href="#s5">決めておくこと</a></li><li class="l3"><a href="#s6">試す値</a></li><li class="l2"><a href="#s7">在庫</a></li><li class="l2"><a href="#s8">注文の状態</a></li><li class="l2"><a href="#s9">検索と表示</a></li><li class="l2"><a href="#s10">人の動き</a></li><li class="l2"><a href="#s11">混雑</a></li><li class="l2"><a href="#s12">返品、返金</a></li><li class="l2"><a href="#s13">法律に関わる表示</a></li><li class="l2"><a href="#s14">練習</a></li><li class="l2"><a href="#s15">次に学ぶこと</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
