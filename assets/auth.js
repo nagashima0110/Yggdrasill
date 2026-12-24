@@ -16,7 +16,7 @@
   var style = document.createElement('style');
   style.textContent = 'html.locked body > :not(#login) { display:none !important; }' +
     '#login { max-width:26rem; margin:12vh auto; padding:0 1.25rem; } #login h1 { font-size:1.5rem; }' +
-    '#login label { display:block; margin-top:1.5rem; font-weight:700; }' +
+    '#login label { display:block; margin-top:.75rem; font-weight:700; }' +
     '#login input { width:100%; margin:.4rem 0 1rem; padding:.55rem .8rem; font:inherit; border:1px solid #7f8c99; border-radius:4px; }' +
     '#login button { width:100%; padding:.6rem; font:inherit; font-weight:700; color:#fff; background:#0b5c8a; border:0; border-radius:4px; cursor:pointer; }' +
     '#login button:disabled { opacity:.6; } #login .error { min-height:1.9em; margin:.75rem 0; color:#9a3b12; font-weight:700; } #login .note { color:#566373; font-size:.9rem; }' +
@@ -25,7 +25,7 @@
   if (!token) root.classList.add('locked');
 
   var MESSAGES = {
-    not_found: '社員番号が見つかりません。番号を確かめてください。',
+    not_found: 'IDまたはパスワードが違います。',
     busy: 'ログインが混み合っています。10分ほど待ってから、もう一度試してください。'
   };
 
@@ -34,17 +34,18 @@
     if (document.getElementById('login')) return;
     var box = document.createElement('main');
     box.id = 'login';
-    box.innerHTML = '<h1>テストスキル教育サイト</h1><p>社員番号を入力してください。</p>' +
-      '<form><label for="employee">社員番号</label><input id="employee" inputmode="numeric" autocomplete="off" maxlength="6" required>' +
+    box.innerHTML = '<h1>テストスキル教育サイト</h1><p>IDとパスワードを入力してください。</p>' +
+      '<form><label for="login-id">ID</label><input id="login-id" name="username" inputmode="numeric" autocomplete="username" maxlength="6" required>' +
+      '<label for="login-password">パスワード</label><input id="login-password" name="password" type="password" autocomplete="current-password" required>' +
       '<button>ログイン</button><p class="error" role="alert"></p></form>' +
-      '<p class="note">学習の状況を知るために、社員番号、氏名、日時、開いたページを記録します。次からは、このブラウザで30日間、入力を省けます。</p>';
+      '<p class="note">学習の状況を知るために、ID、氏名、日時、開いたページを記録します。次からは、このブラウザで30日間、入力を省けます。</p>';
     document.body.prepend(box);
-    var input = box.querySelector('input'), button = box.querySelector('button'), error = box.querySelector('.error');
+    var input = box.querySelector('#login-id'), password = box.querySelector('#login-password'), button = box.querySelector('button'), error = box.querySelector('.error');
     input.focus();
     box.querySelector('form').addEventListener('submit', function (event) {
       event.preventDefault();
       button.disabled = true; button.textContent = '確認しています…'; error.textContent = '';
-      send({ action: 'login', id: input.value, page: page }).then(function (result) {
+      send({ action: 'login', id: input.value, password: password.value, page: page }).then(function (result) {
         if (!result.ok) throw result;
         save(result.token);
         box.remove(); root.classList.remove('locked'); addLogout();
