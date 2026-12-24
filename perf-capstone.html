@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>性能テストの総合演習 | テストスキル教育サイト</title>
+<meta name="description" content="練習用APIを対象に、計画、測定、分析、報告を一通り行い、限界と提案を1枚にまとめる仕上げの演習です。">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/auth.js" data-url="https://script.google.com/macros/s/AKfycbwfz6BMgAPDjoDWZB94QUDlkV92TpruAOVV1ZxOGQhxCXcPYDkpxnS1dlw2j1cuikxiDg/exec"></script>
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><details><summary>はじめに</summary><ul><li><a href="index.html">このサイトについて</a></li></ul></details><details><summary>テストの基礎</summary><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li><li><a href="test-process.html">テストプロセス</a></li><li><a href="integration-testing.html">結合テスト</a></li></ul></details><details><summary>テストの種類</summary><ul><li><a href="software-testing.html">ソフトウェアテストとは</a></li><li><a href="mobile-testing.html">モバイルテスト</a></li><li><a href="agile-testing.html">アジャイルテスト</a></li><li><a href="database-testing.html">データベーステスト</a></li><li><a href="etl-testing.html">ETLテスト</a></li><li><a href="sap-testing.html">SAPテスト</a></li><li><a href="security-testing.html">セキュリティテストの基本</a></li><li><a href="web-app-testing.html">Webアプリのテスト観点</a></li></ul></details><details><summary>テスト技法</summary><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li><li><a href="performance-types.html">性能テストの種類</a></li><li><a href="basis-path-testing.html">基本パステスト</a></li></ul></details><details><summary>テストの実務</summary><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="smoke-sanity.html">スモークテストとサニティテスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul></details><details><summary>計画と管理</summary><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li><li><a href="test-plan-document.html">テスト計画書の作り方</a></li></ul></details><details><summary>品質の分析</summary><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul></details><details><summary>テスト自動化</summary><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul></details><details><summary>自動化ツール</summary><ul><li><a href="selenium.html">Selenium</a></li><li><a href="playwright.html">Playwright</a></li><li><a href="cucumber.html">Cucumber</a></li><li><a href="junit.html">JUnit</a></li><li><a href="qtp-uft.html">QTP（UFT、OpenText Functional Testing）</a></li><li><a href="rpa.html">RPA</a></li></ul></details><details><summary>Web自動化の実践</summary><ul><li><a href="practice-app.html">練習用サイトで不具合を探す</a></li><li><a href="web-auto-setup.html">Web自動化の環境を作る</a></li><li><a href="web-locators.html">画面の部品の探し方（ロケーター）</a></li><li><a href="web-waits.html">自動テストでの待ち方</a></li><li><a href="web-forms.html">フォームの自動操作</a></li><li><a href="web-dialogs.html">ダイアログ、別タブ、iframe の操作</a></li><li><a href="web-tables.html">表と一覧の自動確認</a></li><li><a href="web-mouse-js.html">マウス、キーボード、スクロールの操作</a></li><li><a href="web-page-object.html">ページオブジェクト</a></li><li><a href="web-pytest.html">pytest でテストをまとめる</a></li><li><a href="web-network.html">通信とログイン状態の制御</a></li><li><a href="web-debug.html">自動テストの失敗の調べ方</a></li><li><a href="web-cross-browser.html">複数のブラウザと並列実行</a></li><li><a href="web-ci.html">GitHub Actions でテストを動かす</a></li><li><a href="web-capstone.html">Web自動化の総合演習</a></li></ul></details><details><summary>APIテストの実践</summary><ul><li><a href="api-basics.html">APIとHTTPの基礎</a></li><li><a href="api-practice-app.html">練習用APIで不具合を探す</a></li><li><a href="api-test-design.html">APIテストの設計</a></li><li><a href="api-postman-practice.html">Postman で一連のAPIをテストする</a></li><li><a href="api-python.html">Python でAPIテストを自動化する</a></li><li><a href="api-contract.html">APIの仕様書と互換性のテスト</a></li><li><a href="api-soap-practice.html">SOAPのAPIをテストする</a></li></ul></details><details open><summary>性能テストの実践</summary><ul><li><a href="perf-planning.html">性能テストを計画する</a></li><li><a href="jmeter-first.html">JMeter で最初の測定をする</a></li><li><a href="jmeter-scenario.html">JMeter でシナリオを作る</a></li><li><a href="jmeter-run.html">JMeter で本番の測定をする</a></li><li><a href="perf-analysis.html">性能テストの結果を分析する</a></li><li><a href="loadrunner-practice.html">LoadRunner のスクリプトと実行</a></li><li><a href="perf-capstone.html" aria-current="page">性能テストの総合演習</a></li></ul></details><details><summary>性能・APIのツール</summary><ul><li><a href="jmeter.html">JMeter</a></li><li><a href="loadrunner.html">LoadRunner</a></li><li><a href="postman.html">Postman</a></li><li><a href="soapui.html">SoapUI</a></li></ul></details><details><summary>管理ツール</summary><ul><li><a href="test-management.html">テストマネジメント</a></li><li><a href="jira.html">Jira</a></li><li><a href="testlink.html">TestLink</a></li><li><a href="quality-center-alm.html">Quality Center（ALM）</a></li><li><a href="bugzilla.html">Bugzilla</a></li><li><a href="mantis.html">MantisBT</a></li></ul></details><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">性能テストの実践</p><h1>性能テストの総合演習</h1><p class="lead">練習用APIを対象に、計画、測定、分析、報告を一通り行い、限界と提案を1枚にまとめる仕上げの演習です。</p>
+<h2 id="s1">課題</h2>
+<blockquote><p>会議室予約のAPIを、4月から全社の600人が使います。総務の責任者から、「今のままで公開してよいか」を聞かれました。</p></blockquote>
+<p>分かっていること：</p>
+<ul><li>最も混むのは月曜の9時台で、1時間に600人が使う見込み</li><li>1人の利用は平均4分</li><li>1人あたり、<code>GET /reservations</code> を3回、<code>POST /reservations</code> を1回、<code>GET /slow</code>（空き状況の計算）を2回使う</li><li>業務の希望は「どの操作も、だいたい1秒以内」</li></ul>
+<p>対象は、自分のPCで動かした練習用API（正しい版、<code>--quiet</code>）です。目安は4〜6時間です。</p>
+<h2 id="s2">成果物</h2>
+<div class="table"><table><thead><tr><th scope="col">番号</th><th scope="col">成果物</th><th scope="col">条件</th></tr></thead><tbody><tr><td>1</td><td>計画書（1枚）</td><td>目標に、5つの要素がある。人数と件数の計算がある</td></tr><tr><td>2</td><td>JMeter のテスト計画</td><td>1人で動かして、すべて成功する。答えの中身を確かめている</td></tr><tr><td>3</td><td>測定の記録</td><td>基準、目標、目標の先の3段階以上。それぞれ3回</td></tr><tr><td>4</td><td>報告書（1枚）</td><td>結論が最初にある。事実、見立て、未確認が分かれている</td></tr></tbody></table></div>
+<h2 id="s3">手順1：計算する</h2>
+<p>先に自分で計算してから、答えを見てください。</p>
+<ol><li>同時に使う人数</li><li>1秒あたりの <code>/slow</code> の件数</li><li><code>/slow</code> の限界（25件/秒）に対する余裕</li></ol>
+<details><summary>答えを見る</summary><ol><li>600×（4÷60）＝<strong>40人</strong></li><li>600×2÷3,600＝約<strong>0.33件/秒</strong></li><li>25÷0.33＝約<strong>75倍</strong></li></ol>
+<p>平均で見ると、十分に余裕があります。ただし、<a href="perf-analysis.html">性能テストの結果を分析する</a>では、「40人で応答が1.6秒」でした。矛盾しているように見えますが、違いは<strong>考える時間</strong>です。あの測定では、40人が休みなく要求を送っていました。</p>
+<p>実際の40人は、4分間に合計6回しか要求を送りません。人数だけで性能を語れないことが分かります。</p></details>
+<h2 id="s4">手順2：目標を決める</h2>
+<p>「だいたい1秒以内」を、測れる形に直してください。</p>
+<details><summary>答えの例を見る</summary><blockquote><p>同時に40人が使う状態で30分間、3つの操作それぞれで、90%が1秒以内、99%が3秒以内に終わり、エラーは0.1%未満とする。</p></blockquote>
+<p>「だいたい」を90%と決め、残りの上限も付けました。責任者には、「10人に1人は1秒を超えることがあってよいか」という言葉で確認します。</p></details>
+<h2 id="s5">手順3：作って、確かめる</h2>
+<ul><li>考える時間は、1人4分の中に6回の要求が入るように決める。240÷6＝40秒なので、40秒を中心にばらつかせる。</li><li>日付は、<code>__timeShift</code> とカウンタでずらす。</li><li>1人、1回で動かし、作った予約を一覧で確かめる。</li></ul>
+<h2 id="s6">手順4：測る</h2>
+<div class="table"><table><thead><tr><th scope="col">段階</th><th scope="col">人数</th><th scope="col">時間</th><th scope="col">目的</th></tr></thead><tbody><tr><td>基準</td><td>1</td><td>5分</td><td>混んでいないときの速さ</td></tr><tr><td>目標</td><td>40</td><td>30分</td><td>目標を満たすか</td></tr><tr><td>余裕</td><td>80、160</td><td>各10分</td><td>どこまで耐えるか</td></tr><tr><td>集中</td><td>40人が一斉に <code>/slow</code> を呼ぶ</td><td>1回</td><td>始業直後の最悪の場合</td></tr></tbody></table></div>
+<p>最後の段階を忘れないでください。平均では0.33件/秒でも、9時ちょうどに全員が押すことはありえます。</p>
+<details><summary>集中の結果を予想する</summary><p>40件が一度に来ると、5件ずつ0.2秒で処理するので、40÷5×0.2＝<strong>1.6秒</strong>で最後の人が終わります。</p>
+<p>速い順に並べると、90%にあたる36番目の人は、8組目（36〜40番目）に入るので1.6秒です。1秒以内に終わるのは、5組目までの25人だけ。<strong>一斉に来ると、目標を満たせません。</strong></p>
+<p>「平均の負荷では合格、集中では不合格」が、この演習で見つけてほしい結果です。</p></details>
+<h2 id="s7">手順5：報告する</h2>
+<p>次の観点で、自分の報告書を見直してください。</p>
+<ul><li>[ ] 最初の3行だけで、公開してよいかが分かる</li><li>[ ] 「集中すると、最後の人は1.6秒待つ」と、業務の言葉で書いてある</li><li>[ ] 対策の案が2つ以上あり、効果と手間が比べられる</li><li>[ ] 自分のPCでの測定であり、本番の値ではないと書いてある</li><li>[ ] 他の人が、同じ測定をもう一度できる</li></ul>
+<details><summary>報告の例を見る</summary><blockquote><p><strong>結論</strong>：普段の利用（同時に40人）では、目標を満たしました。ただし、全員が同時に空き状況を調べると、最後の人は約1.6秒待ちます。業務への影響は小さいと考え、公開を提案します。</p>
+<p><strong>原因の見立て</strong>：空き状況の計算は、同時に5件までしか処理しません。</p>
+<p><strong>対策の案</strong>：</p>
+<ol><li>このまま公開し、実際の応答時間を記録する（手間なし）</li><li>結果を10秒間使い回す（小さな変更。ただし、表示が最大10秒古くなる）</li><li>同時に処理する数を10に増やす（最後の人が約0.8秒になる見込み。データベースへの負荷は要確認）</li></ol>
+<p><strong>確かめていないこと</strong>：この測定は、担当者のPCで行いました。本番のサーバー、通信、実際のデータの量では確かめていません。公開の前に、検証環境での測定が必要です。</p></blockquote>
+<p>案3の0.8秒は、40÷10×0.2で計算した<strong>予想</strong>です。測った値と混ぜないように書きます。</p></details>
+<h2 id="s8">自分で採点する</h2>
+<div class="table"><table><thead><tr><th scope="col">観点</th><th scope="col">0点</th><th scope="col">1点</th><th scope="col">2点</th></tr></thead><tbody><tr><td>目標</td><td>あいまい</td><td>数字はあるが、条件が抜ける</td><td>5つの要素がそろう</td></tr><tr><td>負荷の形</td><td>人数だけ</td><td>考える時間もある</td><td>件数を計算し、測定と比べた</td></tr><tr><td>正しさ</td><td>番号も見ていない</td><td>番号を見た</td><td>中身と、かける側の余裕も見た</td></tr><tr><td>分析</td><td>数字を並べた</td><td>限界を示した</td><td>式で予想し、測定で確かめた</td></tr><tr><td>報告</td><td>結論がない</td><td>結論がある</td><td>判断に必要な選択肢と、未確認の点がある</td></tr></tbody></table></div>
+<p>8点以上なら、経験者の助言を受けながら、小さな案件の性能テストを進められる目安です。</p>
+<h2 id="s9">次に学ぶこと</h2>
+<ul><li>種類ごとの目的を復習する：<a href="performance-types.html">性能テストの種類</a></li><li>見つけたリスクを扱う：<a href="risk-based-testing.html">リスクベースドテスト</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="perf-analysis.html">性能テストの結果を分析する</a></li><li><a href="loadrunner-practice.html">LoadRunner のスクリプトと実行</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="loadrunner-practice.html"><span>前へ</span>LoadRunner のスクリプトと実行</a><a class="next" href="jmeter.html"><span>次へ</span>JMeter</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">課題</a></li><li class="l2"><a href="#s2">成果物</a></li><li class="l2"><a href="#s3">手順1：計算する</a></li><li class="l2"><a href="#s4">手順2：目標を決める</a></li><li class="l2"><a href="#s5">手順3：作って、確かめる</a></li><li class="l2"><a href="#s6">手順4：測る</a></li><li class="l2"><a href="#s7">手順5：報告する</a></li><li class="l2"><a href="#s8">自分で採点する</a></li><li class="l2"><a href="#s9">次に学ぶこと</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

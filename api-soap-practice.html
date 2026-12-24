@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOAPのAPIをテストする | テストスキル教育サイト</title>
+<meta name="description" content="練習用APIのSOAPの窓口を使い、WSDL の読み方、要求の作り方、Fault の確かめ方、自動化までを学びます。">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/auth.js" data-url="https://script.google.com/macros/s/AKfycbwfz6BMgAPDjoDWZB94QUDlkV92TpruAOVV1ZxOGQhxCXcPYDkpxnS1dlw2j1cuikxiDg/exec"></script>
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><details><summary>はじめに</summary><ul><li><a href="index.html">このサイトについて</a></li></ul></details><details><summary>テストの基礎</summary><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li><li><a href="test-process.html">テストプロセス</a></li><li><a href="integration-testing.html">結合テスト</a></li></ul></details><details><summary>テストの種類</summary><ul><li><a href="software-testing.html">ソフトウェアテストとは</a></li><li><a href="mobile-testing.html">モバイルテスト</a></li><li><a href="agile-testing.html">アジャイルテスト</a></li><li><a href="database-testing.html">データベーステスト</a></li><li><a href="etl-testing.html">ETLテスト</a></li><li><a href="sap-testing.html">SAPテスト</a></li><li><a href="security-testing.html">セキュリティテストの基本</a></li><li><a href="web-app-testing.html">Webアプリのテスト観点</a></li></ul></details><details><summary>テスト技法</summary><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li><li><a href="performance-types.html">性能テストの種類</a></li><li><a href="basis-path-testing.html">基本パステスト</a></li></ul></details><details><summary>テストの実務</summary><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="smoke-sanity.html">スモークテストとサニティテスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul></details><details><summary>計画と管理</summary><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li><li><a href="test-plan-document.html">テスト計画書の作り方</a></li></ul></details><details><summary>品質の分析</summary><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul></details><details><summary>テスト自動化</summary><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul></details><details><summary>自動化ツール</summary><ul><li><a href="selenium.html">Selenium</a></li><li><a href="playwright.html">Playwright</a></li><li><a href="cucumber.html">Cucumber</a></li><li><a href="junit.html">JUnit</a></li><li><a href="qtp-uft.html">QTP（UFT、OpenText Functional Testing）</a></li><li><a href="rpa.html">RPA</a></li></ul></details><details><summary>Web自動化の実践</summary><ul><li><a href="practice-app.html">練習用サイトで不具合を探す</a></li><li><a href="web-auto-setup.html">Web自動化の環境を作る</a></li><li><a href="web-locators.html">画面の部品の探し方（ロケーター）</a></li><li><a href="web-waits.html">自動テストでの待ち方</a></li><li><a href="web-forms.html">フォームの自動操作</a></li><li><a href="web-dialogs.html">ダイアログ、別タブ、iframe の操作</a></li><li><a href="web-tables.html">表と一覧の自動確認</a></li><li><a href="web-mouse-js.html">マウス、キーボード、スクロールの操作</a></li><li><a href="web-page-object.html">ページオブジェクト</a></li><li><a href="web-pytest.html">pytest でテストをまとめる</a></li><li><a href="web-network.html">通信とログイン状態の制御</a></li><li><a href="web-debug.html">自動テストの失敗の調べ方</a></li><li><a href="web-cross-browser.html">複数のブラウザと並列実行</a></li><li><a href="web-ci.html">GitHub Actions でテストを動かす</a></li><li><a href="web-capstone.html">Web自動化の総合演習</a></li></ul></details><details open><summary>APIテストの実践</summary><ul><li><a href="api-basics.html">APIとHTTPの基礎</a></li><li><a href="api-practice-app.html">練習用APIで不具合を探す</a></li><li><a href="api-test-design.html">APIテストの設計</a></li><li><a href="api-postman-practice.html">Postman で一連のAPIをテストする</a></li><li><a href="api-python.html">Python でAPIテストを自動化する</a></li><li><a href="api-contract.html">APIの仕様書と互換性のテスト</a></li><li><a href="api-soap-practice.html" aria-current="page">SOAPのAPIをテストする</a></li></ul></details><details><summary>性能テストの実践</summary><ul><li><a href="perf-planning.html">性能テストを計画する</a></li><li><a href="jmeter-first.html">JMeter で最初の測定をする</a></li><li><a href="jmeter-scenario.html">JMeter でシナリオを作る</a></li><li><a href="jmeter-run.html">JMeter で本番の測定をする</a></li><li><a href="perf-analysis.html">性能テストの結果を分析する</a></li><li><a href="loadrunner-practice.html">LoadRunner のスクリプトと実行</a></li><li><a href="perf-capstone.html">性能テストの総合演習</a></li></ul></details><details><summary>性能・APIのツール</summary><ul><li><a href="jmeter.html">JMeter</a></li><li><a href="loadrunner.html">LoadRunner</a></li><li><a href="postman.html">Postman</a></li><li><a href="soapui.html">SoapUI</a></li></ul></details><details><summary>管理ツール</summary><ul><li><a href="test-management.html">テストマネジメント</a></li><li><a href="jira.html">Jira</a></li><li><a href="testlink.html">TestLink</a></li><li><a href="quality-center-alm.html">Quality Center（ALM）</a></li><li><a href="bugzilla.html">Bugzilla</a></li><li><a href="mantis.html">MantisBT</a></li></ul></details><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">APIテストの実践</p><h1>SOAPのAPIをテストする</h1><p class="lead">練習用APIのSOAPの窓口を使い、WSDL の読み方、要求の作り方、Fault の確かめ方、自動化までを学びます。</p>
+<h2 id="s1">準備</h2>
+<p><a href="api-practice-app.html">練習用API</a>を動かします。SOAPの窓口は <code>http://127.0.0.1:8765/soap</code>、説明書（WSDL）は、ブラウザで <code>http://127.0.0.1:8765/soap?wsdl</code> を開くと見られます。</p>
+<p>道具の概要は<a href="soapui.html">SoapUI</a>で説明しています。</p>
+<h2 id="s2">WSDL を読む</h2>
+<p>長く見えますが、下から上へたどると分かりやすくなります。</p>
+<div class="table"><table><thead><tr><th scope="col">部分</th><th scope="col">答える問い</th><th scope="col">練習用APIの値</th></tr></thead><tbody><tr><td><code>service</code></td><td>どこに送るか</td><td><code>http://127.0.0.1:8765/soap</code></td></tr><tr><td><code>binding</code></td><td>どんな形で送るか</td><td>SOAP、document/literal</td></tr><tr><td><code>portType</code></td><td>何ができるか</td><td><code>Reserve</code></td></tr><tr><td><code>message</code></td><td>何を渡すか</td><td><code>ReserveIn</code>、<code>ReserveOut</code></td></tr><tr><td><code>types</code></td><td>項目と型</td><td><code>room</code> は文字、<code>people</code> は整数</td></tr></tbody></table></div>
+<p><code>types</code> には、人数の範囲（2〜12）が書かれていません。型は整数なので、WSDL の上では13も正しい値です。<strong>範囲は別の仕様書で確かめる</strong>必要があります。</p>
+<h2 id="s3">要求を送る</h2>
+<p>SoapUI では、新しい SOAP プロジェクトを作り、WSDL のURLを入れると、要求のひな形ができます。値を入れると、次のようになります。</p>
+<pre><code>&lt;soapenv:Envelope xmlns:soapenv=&quot;http://schemas.xmlsoap.org/soap/envelope/&quot;
+                  xmlns:res=&quot;http://example.com/reservation&quot;&gt;
+  &lt;soapenv:Body&gt;
+    &lt;res:Reserve&gt;
+      &lt;res:room&gt;B&lt;/res:room&gt;
+      &lt;res:day&gt;2027-01-12&lt;/res:day&gt;
+      &lt;res:start&gt;10&lt;/res:start&gt;
+      &lt;res:end&gt;12&lt;/res:end&gt;
+      &lt;res:people&gt;6&lt;/res:people&gt;
+    &lt;/res:Reserve&gt;
+  &lt;/soapenv:Body&gt;
+&lt;/soapenv:Envelope&gt;</code></pre>
+<p><code>res</code> は、短い呼び名です。大切なのは、それが指す <code>http://example.com/reservation</code> のほうで、呼び名は <code>rsv</code> でも <code>a</code> でも同じ意味になります。</p>
+<p>成功の答え：</p>
+<pre><code>&lt;soapenv:Envelope xmlns:soapenv=&quot;http://schemas.xmlsoap.org/soap/envelope/&quot;&gt;
+  &lt;soapenv:Body&gt;
+    &lt;r:ReserveResponse xmlns:r=&quot;http://example.com/reservation&quot;&gt;
+      &lt;r:id&gt;1&lt;/r:id&gt;
+      &lt;r:people&gt;6&lt;/r:people&gt;
+    &lt;/r:ReserveResponse&gt;
+  &lt;/soapenv:Body&gt;
+&lt;/soapenv:Envelope&gt;</code></pre>
+<p>人数を13にすると、HTTPの番号は500になり、本文に Fault が入ります。</p>
+<pre><code>&lt;soapenv:Fault&gt;
+  &lt;faultcode&gt;soapenv:Client&lt;/faultcode&gt;
+  &lt;faultstring&gt;2〜12の整数で指定してください&lt;/faultstring&gt;
+&lt;/soapenv:Fault&gt;</code></pre>
+<p>REST では「500は出てはいけない」と学びましたが、<strong>SOAP 1.1 では、Fault を500で返すのが決まり</strong>です。どちらの問題かは <code>faultcode</code> で見分けます。</p>
+<div class="table"><table><thead><tr><th scope="col">faultcode</th><th scope="col">意味</th></tr></thead><tbody><tr><td>Client</td><td>送った側の誤り</td></tr><tr><td>Server</td><td>サーバー側の誤り</td></tr><tr><td>VersionMismatch</td><td>SOAPの版が違う</td></tr><tr><td>MustUnderstand</td><td>必ず理解すべき指示を、理解できなかった</td></tr></tbody></table></div>
+<p>入力の誤りなのに Server が返るなら、不具合の可能性があります。</p>
+<h2 id="s4">SoapUI でテストにする</h2>
+<ol><li>要求を右クリックし、テストケースに加える。</li><li>アサーションを足す。</li></ol>
+<div class="table"><table><thead><tr><th scope="col">場合</th><th scope="col">アサーション</th></tr></thead><tbody><tr><td>成功（6人）</td><td>Not SOAP Fault、Schema Compliance、XPath Match で人数が6</td></tr><tr><td>失敗（13人）</td><td>SOAP Fault、Contains で「2〜12」</td></tr></tbody></table></div>
+<p>XPath Match には、呼び名と指す先を書いてから、場所を書きます。</p>
+<pre><code>declare namespace r=&#x27;http://example.com/reservation&#x27;;
+//r:ReserveResponse/r:people</code></pre>
+<p>期待する値に <code>6</code> を入れます。<code>declare</code> を忘れると、見た目は正しくても見つかりません。</p>
+<ol start="3"><li>値を受け渡す。成功の答えの <code>id</code> を次の要求で使うときは、「Property Transfer」を間に入れます。</li><li>同じ時間の予約は重なりで断られるので、テストの最初に <code>POST /reset</code> を送る REST の要求を入れます。</li></ol>
+<h2 id="s5">コマンドで動かす</h2>
+<p>SoapUI に付いている <code>testrunner</code> を使います。</p>
+<pre><code>testrunner.bat -s&quot;予約の登録&quot; -r -j -f&quot;C:\temp\result&quot; reservation-soapui-project.xml</code></pre>
+<div class="table"><table><thead><tr><th scope="col">指定</th><th scope="col">意味</th></tr></thead><tbody><tr><td><code>-s</code></td><td>動かすテストスイート</td></tr><tr><td><code>-r</code></td><td>まとめを表示する</td></tr><tr><td><code>-j</code></td><td>JUnit の形式で結果を書く</td></tr><tr><td><code>-f</code></td><td>結果を置くフォルダ</td></tr></tbody></table></div>
+<h2 id="s6">Python で書く</h2>
+<p>道具がなくても、XMLを送れば試せます。</p>
+<pre><code>import xml.etree.ElementTree as ET
+
+SOAP = &quot;{http://schemas.xmlsoap.org/soap/envelope/}&quot;
+RES = &quot;{http://example.com/reservation}&quot;
+
+def envelope(people) -&gt; bytes:
+    root = ET.Element(SOAP + &quot;Envelope&quot;)
+    reserve = ET.SubElement(ET.SubElement(root, SOAP + &quot;Body&quot;), RES + &quot;Reserve&quot;)
+    values = {&quot;room&quot;: &quot;B&quot;, &quot;day&quot;: &quot;2027-01-12&quot;, &quot;start&quot;: 10, &quot;end&quot;: 12, &quot;people&quot;: people}
+    for name, value in values.items():
+        ET.SubElement(reserve, RES + name).text = str(value)
+    return ET.tostring(root, encoding=&quot;utf-8&quot;, xml_declaration=True)
+
+def call(api, people):
+    headers = {&quot;Content-Type&quot;: &quot;text/xml; charset=utf-8&quot;, &quot;SOAPAction&quot;: &quot;http://example.com/reservation/Reserve&quot;}
+    response = api.post(&quot;/soap&quot;, data=envelope(people), headers=headers)
+    return response.status_code, ET.fromstring(response.content).find(SOAP + &quot;Body&quot;)
+
+def test_soap_success(api):
+    status, body = call(api, 6)
+    assert status == 200
+    assert body.findtext(f&quot;{RES}ReserveResponse/{RES}people&quot;) == &quot;6&quot;
+
+def test_soap_fault(api):
+    status, body = call(api, 13)
+    assert status == 500
+    fault = body.find(SOAP + &quot;Fault&quot;)
+    assert fault is not None
+    assert fault.findtext(&quot;faultcode&quot;).endswith(&quot;Client&quot;)
+    assert &quot;2〜12&quot; in fault.findtext(&quot;faultstring&quot;)</code></pre>
+<p><code>api</code> は、<a href="api-python.html">Python でAPIテストを自動化する</a>の準備です。XMLを文字のつなぎ合わせで作らず、部品を使うと、<code>&amp;</code> や <code>&lt;</code> を含む値も正しく送れます。</p>
+<h2 id="s7">SOAPで特に確かめること</h2>
+<ul><li>[ ] 名前空間が違う要求は、Fault になる</li><li>[ ] 必須の項目がないとき、Fault になる</li><li>[ ] 値に <code>&amp;</code>、<code>&lt;</code>、日本語、旧字体が入っても壊れない</li><li>[ ] 日付と時刻に、時差の印（<code>+09:00</code>）が付くかどうかが決まっている</li><li>[ ] 空の項目 <code>&lt;note/&gt;</code>、項目がない、<code>xsi:nil=&quot;true&quot;</code> の3つの扱いが決まっている</li><li>[ ] 古い WSDL を使う相手が、変更の後も使える</li><li>[ ] 大きなデータや、多くの明細でも時間内に返る</li></ul>
+<p>金融や行政との連携では、電子署名や暗号化（WS-Security）を使うことがあります。証明書の期限が切れたときの動きも、忘れずに確かめます。</p>
+<h2 id="s8">間違えやすい点</h2>
+<h3 id="s9">500だから障害だと報告する</h3>
+<p>SOAPでは、入力の誤りでも500になります。Fault の中身を見て判断します。</p>
+<h3 id="s10">相手の仕様の変更に気づかない</h3>
+<p>保存した WSDL で試し続けると、相手が変えたことに気づけません。定期的に、今の WSDL との差を確かめます。</p>
+<h2 id="s11">練習</h2>
+<p>人数の項目を送らなかったとき、何が返るべきですか。練習用APIの正しい版と、不具合入りの版で試してください。</p>
+<details><summary>答えを見る</summary><p>正しい版では、Client の Fault で「必須の項目です」と返ります。</p>
+<p>不具合入りの版では、同じ Client の Fault ですが、文が「XMLの形が正しくありません」になります。XMLの形は正しいので、利用する人は間違った場所を調べてしまいます。番号と種類が合っていても、<strong>文が原因を正しく伝えているか</strong>を見る例です。</p>
+<p>なお、送ったのが整数以外の場合との違いも試すと、より深く理解できます。</p></details>
+<h2 id="s12">次に学ぶこと</h2>
+<ul><li>多くの人が使ったときを調べる：<a href="perf-planning.html">性能テストを計画する</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="api-contract.html">APIの仕様書と互換性のテスト</a></li><li><a href="soapui.html">SoapUI</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="api-contract.html"><span>前へ</span>APIの仕様書と互換性のテスト</a><a class="next" href="perf-planning.html"><span>次へ</span>性能テストを計画する</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">準備</a></li><li class="l2"><a href="#s2">WSDL を読む</a></li><li class="l2"><a href="#s3">要求を送る</a></li><li class="l2"><a href="#s4">SoapUI でテストにする</a></li><li class="l2"><a href="#s5">コマンドで動かす</a></li><li class="l2"><a href="#s6">Python で書く</a></li><li class="l2"><a href="#s7">SOAPで特に確かめること</a></li><li class="l2"><a href="#s8">間違えやすい点</a></li><li class="l3"><a href="#s9">500だから障害だと報告する</a></li><li class="l3"><a href="#s10">相手の仕様の変更に気づかない</a></li><li class="l2"><a href="#s11">練習</a></li><li class="l2"><a href="#s12">次に学ぶこと</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
