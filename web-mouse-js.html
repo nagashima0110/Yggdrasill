@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マウス、キーボード、スクロールの操作 | テストスキル教育サイト</title>
+<meta name="description" content="マウスを重ねる、ドラッグする、キーを押す、スクロールするなど、クリックと入力以外の操作と、JavaScript を使ってよい場面です。">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/auth.js" data-url="https://script.google.com/macros/s/AKfycbwfz6BMgAPDjoDWZB94QUDlkV92TpruAOVV1ZxOGQhxCXcPYDkpxnS1dlw2j1cuikxiDg/exec"></script>
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><details><summary>はじめに</summary><ul><li><a href="index.html">このサイトについて</a></li></ul></details><details><summary>テストの基礎</summary><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li><li><a href="test-process.html">テストプロセス</a></li><li><a href="integration-testing.html">結合テスト</a></li></ul></details><details><summary>テストの種類</summary><ul><li><a href="software-testing.html">ソフトウェアテストとは</a></li><li><a href="mobile-testing.html">モバイルテスト</a></li><li><a href="agile-testing.html">アジャイルテスト</a></li><li><a href="database-testing.html">データベーステスト</a></li><li><a href="etl-testing.html">ETLテスト</a></li><li><a href="sap-testing.html">SAPテスト</a></li><li><a href="security-testing.html">セキュリティテストの基本</a></li><li><a href="web-app-testing.html">Webアプリのテスト観点</a></li></ul></details><details><summary>テスト技法</summary><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li><li><a href="performance-types.html">性能テストの種類</a></li><li><a href="basis-path-testing.html">基本パステスト</a></li></ul></details><details><summary>テストの実務</summary><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="smoke-sanity.html">スモークテストとサニティテスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul></details><details><summary>計画と管理</summary><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li><li><a href="test-plan-document.html">テスト計画書の作り方</a></li></ul></details><details><summary>品質の分析</summary><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul></details><details><summary>テスト自動化</summary><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul></details><details><summary>自動化ツール</summary><ul><li><a href="selenium.html">Selenium</a></li><li><a href="playwright.html">Playwright</a></li><li><a href="cucumber.html">Cucumber</a></li><li><a href="junit.html">JUnit</a></li><li><a href="qtp-uft.html">QTP（UFT、OpenText Functional Testing）</a></li><li><a href="rpa.html">RPA</a></li></ul></details><details open><summary>Web自動化の実践</summary><ul><li><a href="practice-app.html">練習用サイトで不具合を探す</a></li><li><a href="web-auto-setup.html">Web自動化の環境を作る</a></li><li><a href="web-locators.html">画面の部品の探し方（ロケーター）</a></li><li><a href="web-waits.html">自動テストでの待ち方</a></li><li><a href="web-forms.html">フォームの自動操作</a></li><li><a href="web-dialogs.html">ダイアログ、別タブ、iframe の操作</a></li><li><a href="web-tables.html">表と一覧の自動確認</a></li><li><a href="web-mouse-js.html" aria-current="page">マウス、キーボード、スクロールの操作</a></li><li><a href="web-page-object.html">ページオブジェクト</a></li><li><a href="web-pytest.html">pytest でテストをまとめる</a></li><li><a href="web-network.html">通信とログイン状態の制御</a></li><li><a href="web-debug.html">自動テストの失敗の調べ方</a></li><li><a href="web-cross-browser.html">複数のブラウザと並列実行</a></li><li><a href="web-ci.html">GitHub Actions でテストを動かす</a></li><li><a href="web-capstone.html">Web自動化の総合演習</a></li></ul></details><details><summary>性能・APIのツール</summary><ul><li><a href="jmeter.html">JMeter</a></li><li><a href="loadrunner.html">LoadRunner</a></li><li><a href="postman.html">Postman</a></li><li><a href="soapui.html">SoapUI</a></li></ul></details><details><summary>管理ツール</summary><ul><li><a href="test-management.html">テストマネジメント</a></li><li><a href="jira.html">Jira</a></li><li><a href="testlink.html">TestLink</a></li><li><a href="quality-center-alm.html">Quality Center（ALM）</a></li><li><a href="bugzilla.html">Bugzilla</a></li><li><a href="mantis.html">MantisBT</a></li></ul></details><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">Web自動化の実践</p><h1>マウス、キーボード、スクロールの操作</h1><p class="lead">マウスを重ねる、ドラッグする、キーを押す、スクロールするなど、クリックと入力以外の操作と、JavaScript を使ってよい場面です。</p>
+<h2 id="s1">操作の一覧</h2>
+<div class="table"><table><thead><tr><th scope="col">操作</th><th scope="col">Playwright</th><th scope="col">Selenium（ActionChains）</th></tr></thead><tbody><tr><td>重ねる</td><td><code>hover()</code></td><td><code>move_to_element(e)</code></td></tr><tr><td>ダブルクリック</td><td><code>dblclick()</code></td><td><code>double_click(e)</code></td></tr><tr><td>右クリック</td><td><code>click(button=&quot;right&quot;)</code></td><td><code>context_click(e)</code></td></tr><tr><td>ドラッグ</td><td><code>drag_to(先)</code></td><td><code>drag_and_drop(元, 先)</code></td></tr><tr><td>キーを押す</td><td><code>press(&quot;Enter&quot;)</code></td><td><code>send_keys(Keys.ENTER)</code></td></tr><tr><td>同時に押す</td><td><code>press(&quot;Control+A&quot;)</code></td><td><code>key_down(Keys.CONTROL)…</code></td></tr><tr><td>見える位置へ動かす</td><td><code>scroll_into_view_if_needed()</code></td><td><code>scroll_to_element(e)</code></td></tr></tbody></table></div>
+<p>Selenium の ActionChains は、操作を並べて、最後の <code>perform()</code> でまとめて実行します。<code>perform()</code> を忘れると、何も起きません。</p>
+<h2 id="s2">マウスを重ねて出るメニュー</h2>
+<pre><code>from playwright.sync_api import expect
+
+def test_menu(logged_in):
+    page = logged_in
+    logout = page.get_by_role(&quot;link&quot;, name=&quot;ログアウト&quot;)
+    expect(logout).to_be_hidden()
+    page.get_by_role(&quot;button&quot;, name=&quot;メニュー&quot;).hover()
+    logout.click()
+    expect(page.get_by_role(&quot;button&quot;, name=&quot;ログイン&quot;)).to_be_visible()</code></pre>
+<pre><code>from selenium.webdriver import ActionChains
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
+
+def logout(driver):
+    menu = driver.find_element(By.ID, &quot;menu-button&quot;)
+    ActionChains(driver).move_to_element(menu).perform()
+    WebDriverWait(driver, 10).until(EC.element_to_be_clickable((By.ID, &quot;logout&quot;))).click()</code></pre>
+<p>スマートフォンには「重ねる」操作がありません。重ねないと出ない機能は、<strong>スマートフォンではどう使うのか</strong>を仕様で確かめます。</p>
+<h2 id="s3">キーボード</h2>
+<p>キーボードだけで操作できることは、マウスを使えない人にとって欠かせません。自動化しやすく、手では忘れがちな確認です。</p>
+<pre><code>def test_keyboard_only(page, url):
+    page.goto(url)
+    page.locator(&quot;#user&quot;).focus()
+    page.keyboard.type(&quot;tester&quot;)
+    page.keyboard.press(&quot;Tab&quot;)
+    page.keyboard.type(&quot;practice&quot;)
+    page.keyboard.press(&quot;Enter&quot;)
+    expect(page.get_by_test_id(&quot;welcome&quot;)).to_be_visible()</code></pre>
+<div class="table"><table><thead><tr><th scope="col">確かめること</th><th scope="col">キー</th></tr></thead><tbody><tr><td>入力欄を、見た目の順番どおりに移動できる</td><td>Tab、Shift+Tab</td></tr><tr><td>今いる場所が、枠などで見える</td><td>Tab で移動しながら、目で見る</td></tr><tr><td>ボタンを押せる</td><td>Enter、Space</td></tr><tr><td>小窓を閉じられ、元の場所に戻る</td><td>Esc</td></tr></tbody></table></div>
+<p><code>url</code> は、テストの対象のURLを渡す準備です。</p>
+<h2 id="s4">ドラッグアンドドロップ</h2>
+<pre><code>def move_card(page):
+    card = page.get_by_text(&quot;テスト設計&quot;, exact=True)
+    done = page.get_by_test_id(&quot;column-done&quot;)
+    card.drag_to(done)
+    expect(done.get_by_text(&quot;テスト設計&quot;, exact=True)).to_be_visible()</code></pre>
+<p>うまく動かないときは、途中の動きを細かく分けます。画面によっては、少しずつ動かないとドラッグと認識しません。</p>
+<pre><code>def drag_slowly(page, source, target):
+    source.hover()
+    page.mouse.down()
+    box = target.bounding_box()
+    page.mouse.move(box[&quot;x&quot;] + box[&quot;width&quot;] / 2, box[&quot;y&quot;] + box[&quot;height&quot;] / 2, steps=10)
+    target.hover()
+    page.mouse.up()</code></pre>
+<p>Selenium の <code>drag_and_drop</code> は、HTML5 の仕組みで作られた画面では動かないことがあります。その場合も、<code>click_and_hold</code>、<code>move_to_element</code>、<code>release</code> に分けて試します。</p>
+<h2 id="s5">スクロール</h2>
+<p>Playwright も Selenium も、クリックの前に、部品が見える位置まで自動でスクロールします。自分で書くのは、次のような場合です。</p>
+<ul><li>下まで動かすと、続きが読み込まれる一覧</li><li>上に固定された見出しに、部品が隠れてしまう画面</li></ul>
+<pre><code>def load_until(page, count: int, limit: int = 20):
+    items = page.get_by_role(&quot;listitem&quot;)
+    for _ in range(limit):
+        if items.count() &gt;= count:
+            return
+        before = items.count()
+        items.last.scroll_into_view_if_needed()
+        expect(items.nth(before)).to_be_attached()
+    raise AssertionError(f&quot;{count}件まで読み込めませんでした&quot;)</code></pre>
+<h2 id="s6">JavaScript の実行</h2>
+<p>ページの中で、JavaScript を直接動かせます。</p>
+<pre><code>def js_examples(page):
+    title = page.evaluate(&quot;document.title&quot;)
+    saved = page.evaluate(&quot;JSON.parse(localStorage.getItem(&#x27;practice&#x27;) || &#x27;[]&#x27;).length&quot;)
+    return title, saved</code></pre>
+<p>Selenium では <code>driver.execute_script(&quot;return document.title&quot;)</code> と書きます。<code>return</code> が必要です。</p>
+<h3 id="s7">使ってよい場面、避ける場面</h3>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col">場面</th></tr></thead><tbody><tr><td>よい</td><td>テストの前にデータを用意する、保存された値を調べる、動きの演出を止める</td></tr><tr><td>避ける</td><td><strong>押せないボタンを、JavaScript で無理に押す</strong></td></tr></tbody></table></div>
+<p><code>element.click()</code> を JavaScript で実行すると、他のものに隠れたボタンや、見えないボタンも押せます。テストは合格しますが、利用者は押せません。Playwright の <code>force=True</code> も同じです。「クリックできない」というエラーは、本物の不具合を見つけた合図かもしれません。</p>
+<pre><code>def prepare_data(page, reservations: list[dict]):
+    page.evaluate(&quot;list =&gt; localStorage.setItem(&#x27;practice&#x27;, JSON.stringify(list))&quot;, reservations)
+    page.reload()</code></pre>
+<p>準備を画面から行わず、直接入れると速くなります。ただし、中の形が変わると壊れるので、使う場所は1か所にまとめます。</p>
+<h2 id="s8">練習</h2>
+<p>Selenium で「押せない」というエラー（ElementClickInterceptedException）が出たので、同僚が JavaScript のクリックに変えて合格させました。何を確かめるべきですか。</p>
+<details><summary>答えの例を見る</summary><ul><li>何が上に重なっていたか。お知らせの帯、読み込み中の表示、固定された見出しなど</li><li>利用者も同じように押せないか。画面の幅を変えて、手で試す</li><li>読み込み中の表示が原因なら、消えるのを待つ</li><li>お知らせの帯が原因なら、利用者と同じように閉じてから押す</li></ul>
+<p>本当に押せないなら、不具合として報告します。</p></details>
+<h2 id="s9">次に学ぶこと</h2>
+<ul><li>コードを整理する：<a href="web-page-object.html">ページオブジェクト</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="web-tables.html">表と一覧の自動確認</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="web-tables.html"><span>前へ</span>表と一覧の自動確認</a><a class="next" href="web-page-object.html"><span>次へ</span>ページオブジェクト</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">操作の一覧</a></li><li class="l2"><a href="#s2">マウスを重ねて出るメニュー</a></li><li class="l2"><a href="#s3">キーボード</a></li><li class="l2"><a href="#s4">ドラッグアンドドロップ</a></li><li class="l2"><a href="#s5">スクロール</a></li><li class="l2"><a href="#s6">JavaScript の実行</a></li><li class="l3"><a href="#s7">使ってよい場面、避ける場面</a></li><li class="l2"><a href="#s8">練習</a></li><li class="l2"><a href="#s9">次に学ぶこと</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

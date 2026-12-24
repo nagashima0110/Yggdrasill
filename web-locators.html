@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>画面の部品の探し方（ロケーター） | テストスキル教育サイト</title>
+<meta name="description" content="ボタンや入力欄を、画面が変わっても壊れにくい方法で指定するための考え方と、CSS、XPath の書き方です。">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/auth.js" data-url="https://script.google.com/macros/s/AKfycbwfz6BMgAPDjoDWZB94QUDlkV92TpruAOVV1ZxOGQhxCXcPYDkpxnS1dlw2j1cuikxiDg/exec"></script>
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><details><summary>はじめに</summary><ul><li><a href="index.html">このサイトについて</a></li></ul></details><details><summary>テストの基礎</summary><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li><li><a href="test-process.html">テストプロセス</a></li><li><a href="integration-testing.html">結合テスト</a></li></ul></details><details><summary>テストの種類</summary><ul><li><a href="software-testing.html">ソフトウェアテストとは</a></li><li><a href="mobile-testing.html">モバイルテスト</a></li><li><a href="agile-testing.html">アジャイルテスト</a></li><li><a href="database-testing.html">データベーステスト</a></li><li><a href="etl-testing.html">ETLテスト</a></li><li><a href="sap-testing.html">SAPテスト</a></li><li><a href="security-testing.html">セキュリティテストの基本</a></li><li><a href="web-app-testing.html">Webアプリのテスト観点</a></li></ul></details><details><summary>テスト技法</summary><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li><li><a href="performance-types.html">性能テストの種類</a></li><li><a href="basis-path-testing.html">基本パステスト</a></li></ul></details><details><summary>テストの実務</summary><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="smoke-sanity.html">スモークテストとサニティテスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul></details><details><summary>計画と管理</summary><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li><li><a href="test-plan-document.html">テスト計画書の作り方</a></li></ul></details><details><summary>品質の分析</summary><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul></details><details><summary>テスト自動化</summary><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul></details><details><summary>自動化ツール</summary><ul><li><a href="selenium.html">Selenium</a></li><li><a href="playwright.html">Playwright</a></li><li><a href="cucumber.html">Cucumber</a></li><li><a href="junit.html">JUnit</a></li><li><a href="qtp-uft.html">QTP（UFT、OpenText Functional Testing）</a></li><li><a href="rpa.html">RPA</a></li></ul></details><details open><summary>Web自動化の実践</summary><ul><li><a href="practice-app.html">練習用サイトで不具合を探す</a></li><li><a href="web-auto-setup.html">Web自動化の環境を作る</a></li><li><a href="web-locators.html" aria-current="page">画面の部品の探し方（ロケーター）</a></li><li><a href="web-waits.html">自動テストでの待ち方</a></li><li><a href="web-forms.html">フォームの自動操作</a></li><li><a href="web-dialogs.html">ダイアログ、別タブ、iframe の操作</a></li><li><a href="web-tables.html">表と一覧の自動確認</a></li><li><a href="web-mouse-js.html">マウス、キーボード、スクロールの操作</a></li><li><a href="web-page-object.html">ページオブジェクト</a></li><li><a href="web-pytest.html">pytest でテストをまとめる</a></li><li><a href="web-network.html">通信とログイン状態の制御</a></li><li><a href="web-debug.html">自動テストの失敗の調べ方</a></li><li><a href="web-cross-browser.html">複数のブラウザと並列実行</a></li><li><a href="web-ci.html">GitHub Actions でテストを動かす</a></li><li><a href="web-capstone.html">Web自動化の総合演習</a></li></ul></details><details><summary>性能・APIのツール</summary><ul><li><a href="jmeter.html">JMeter</a></li><li><a href="loadrunner.html">LoadRunner</a></li><li><a href="postman.html">Postman</a></li><li><a href="soapui.html">SoapUI</a></li></ul></details><details><summary>管理ツール</summary><ul><li><a href="test-management.html">テストマネジメント</a></li><li><a href="jira.html">Jira</a></li><li><a href="testlink.html">TestLink</a></li><li><a href="quality-center-alm.html">Quality Center（ALM）</a></li><li><a href="bugzilla.html">Bugzilla</a></li><li><a href="mantis.html">MantisBT</a></li></ul></details><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">Web自動化の実践</p><h1>画面の部品の探し方（ロケーター）</h1><p class="lead">ボタンや入力欄を、画面が変わっても壊れにくい方法で指定するための考え方と、CSS、XPath の書き方です。</p>
+<h2 id="s1">画面は木の形をしている</h2>
+<p>ブラウザは、HTML を親子の関係を持つ木として扱います。これを<strong>DOM</strong>と呼びます。練習用サイトの「人数」の部分は、次の形です。</p>
+<pre><code>&lt;form id=&quot;reserve-form&quot;&gt;
+  &lt;div class=&quot;row&quot;&gt;
+    &lt;label for=&quot;people&quot;&gt;人数&lt;/label&gt;
+    &lt;input id=&quot;people&quot; name=&quot;people&quot; inputmode=&quot;numeric&quot;&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+<div class="table"><table><thead><tr><th scope="col">言葉</th><th scope="col">例</th></tr></thead><tbody><tr><td>要素（タグ）</td><td><code>form</code>、<code>div</code>、<code>label</code>、<code>input</code></td></tr><tr><td>属性</td><td><code>id=&quot;people&quot;</code>、<code>name=&quot;people&quot;</code></td></tr><tr><td>テキスト</td><td>「人数」</td></tr><tr><td>親、子、兄弟</td><td><code>div</code> は親、<code>label</code> と <code>input</code> は兄弟</td></tr></tbody></table></div>
+<p>ブラウザで部品を右クリックし、「検証」（または「開発者ツールで調査する」）を選ぶと、その部品のHTMLを見られます。</p>
+<h2 id="s2">選ぶ順番</h2>
+<p>上にあるものほど、画面の変更に強くなります。</p>
+<div class="table"><table><thead><tr><th scope="col">順番</th><th scope="col">方法</th><th scope="col">Playwright の例</th><th scope="col">理由</th></tr></thead><tbody><tr><td>1</td><td>役割と名前</td><td><code>get_by_role(&quot;button&quot;, name=&quot;予約する&quot;)</code></td><td>利用者の見方と同じ。読んで分かる</td></tr><tr><td>2</td><td>ラベル</td><td><code>get_by_label(&quot;人数&quot;)</code></td><td>入力欄に向く</td></tr><tr><td>3</td><td>テスト用の属性</td><td><code>get_by_test_id(&quot;fee&quot;)</code></td><td>文字が変わっても使える。開発担当に付けてもらう</td></tr><tr><td>4</td><td>ID</td><td><code>locator(&quot;#people&quot;)</code></td><td>変わりにくいが、自動で作られるIDは毎回変わる</td></tr><tr><td>5</td><td>CSS</td><td><code>locator(&quot;#list tbody tr&quot;)</code></td><td>柔軟</td></tr><tr><td>6</td><td>XPath</td><td><code>locator(&quot;xpath=//table//tr[1]&quot;)</code></td><td>最も柔軟。長くなると壊れやすい</td></tr></tbody></table></div>
+<p>役割と名前で見つからない部品は、目の不自由な人が使う読み上げソフトでも、うまく伝わらないことがあります。見つけたら、使いやすさの問題として報告する価値があります。</p>
+<h2 id="s3">CSS セレクター</h2>
+<div class="table"><table><thead><tr><th scope="col">書き方</th><th scope="col">意味</th><th scope="col">練習用サイトの例</th></tr></thead><tbody><tr><td><code>#people</code></td><td>IDが people</td><td>人数の欄</td></tr><tr><td><code>.delete</code></td><td>クラスに delete を含む</td><td>「取り消す」ボタン</td></tr><tr><td><code>input[name=&quot;kind&quot;]</code></td><td>属性の値が一致</td><td>種類のラジオボタン</td></tr><tr><td><code>input[value^=&quot;来&quot;]</code></td><td>値が「来」で始まる</td><td>「来客」</td></tr><tr><td><code>#list tbody tr</code></td><td>中にあるもの（何段下でもよい）</td><td>一覧の行</td></tr><tr><td><code>#reserve-form &gt; .row</code></td><td>直接の子</td><td>フォームの各行</td></tr><tr><td><code>tr:nth-child(2)</code></td><td>2番目の子</td><td>一覧の2行目</td></tr><tr><td><code>input:checked</code></td><td>選ばれている</td><td>選択中のラジオボタン</td></tr><tr><td><code>label[for=&quot;people&quot;] + input</code></td><td>すぐ次の兄弟</td><td>人数の欄</td></tr></tbody></table></div>
+<p>CSS だけでは、文字の内容で探したり、親にさかのぼったりするのは不得意です（親を条件にする <code>:has()</code> は、新しいブラウザで使えます）。</p>
+<h2 id="s4">XPath</h2>
+<div class="table"><table><thead><tr><th scope="col">書き方</th><th scope="col">意味</th></tr></thead><tbody><tr><td><code>//input[@id=&quot;people&quot;]</code></td><td>どこかにある、IDが people の input</td></tr><tr><td><code>//button[text()=&quot;予約する&quot;]</code></td><td>文字が完全に一致</td></tr><tr><td><code>//button[contains(., &quot;取り消&quot;)]</code></td><td>文字を含む</td></tr><tr><td><code>//button[normalize-space()=&quot;予約する&quot;]</code></td><td>前後の空白を無視して一致</td></tr><tr><td><code>//label[.=&quot;人数&quot;]/following-sibling::input</code></td><td>ラベルの後ろにある兄弟</td></tr><tr><td><code>//td[.=&quot;山田&quot;]/ancestor::tr</code></td><td>「山田」を含む行（親をさかのぼる）</td></tr><tr><td><code>//td[.=&quot;山田&quot;]/ancestor::tr//button</code></td><td>その行の「取り消す」ボタン</td></tr><tr><td><code>(//table[@id=&quot;list&quot;]//tr)[last()]</code></td><td>最後の行</td></tr></tbody></table></div>
+<p><code>/html/body/div[2]/form/button[1]</code> のように、最初からの道順をすべて書く方法は使いません。上に1つ部品が増えるだけで、違うものを指します。</p>
+<p><code>//tr[1]</code> と <code>(//tr)[1]</code> は意味が違います。前者は「それぞれの親の中で1番目の行」すべて、後者は「全体で最初の1つ」です。</p>
+<h2 id="s5">Playwright で絞り込む</h2>
+<p>XPath で親にさかのぼる代わりに、「行を絞ってから、その中を探す」と書けます。</p>
+<pre><code>from playwright.sync_api import Page, expect
+
+def cancel(page: Page, name: str):
+    row = page.locator(&quot;#list tbody tr&quot;).filter(has_text=name)
+    expect(row).to_have_count(1)
+    page.once(&quot;dialog&quot;, lambda dialog: dialog.accept())
+    row.get_by_role(&quot;button&quot;, name=&quot;取り消す&quot;).click()
+    expect(row).to_have_count(0)</code></pre>
+<p>Playwright では、操作しようとしたときに2つ以上当てはまると、エラーになります。間違った部品を操作しないための仕組みです。<code>.first</code> を付けて黙らせる前に、本当に1つに絞れないかを考えます。</p>
+<p>名前は一部が一致すれば当てはまります。「予約」と「予約する」を区別したいときは、<code>exact=True</code> を付けます。</p>
+<h2 id="s6">Selenium での書き方</h2>
+<pre><code>from selenium.webdriver.common.by import By
+
+def find_examples(driver):
+    people = driver.find_element(By.ID, &quot;people&quot;)
+    kind = driver.find_element(By.CSS_SELECTOR, &#x27;input[name=&quot;kind&quot;][value=&quot;来客&quot;]&#x27;)
+    row_button = driver.find_element(By.XPATH, &#x27;//td[.=&quot;山田&quot;]/ancestor::tr//button&#x27;)
+    rows = driver.find_elements(By.CSS_SELECTOR, &quot;#list tbody tr&quot;)
+    return people, kind, row_button, rows</code></pre>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col">見つからないとき</th><th scope="col">複数あるとき</th></tr></thead><tbody><tr><td><code>find_element</code></td><td>エラー（NoSuchElementException）</td><td><strong>最初の1つを返す</strong></td></tr><tr><td><code>find_elements</code></td><td>空の一覧</td><td>すべてを返す</td></tr></tbody></table></div>
+<p><code>find_element</code> は、複数あっても黙って最初の1つを返します。思った部品と違うことがあるので、注意します。</p>
+<p>また Selenium は、見つけた時点の部品を覚えます。その後で画面が描き直されると、StaleElementReferenceException というエラーになります。操作の直前に、もう一度探します。Playwright のロケーターは「探し方」を覚えているので、操作のたびに探し直します。</p>
+<h2 id="s7">ブラウザで試す</h2>
+<p>開発者ツールの「コンソール」で、書き方が正しいかをすぐに試せます。</p>
+<pre><code>document.querySelectorAll(&#x27;#list tbody tr&#x27;).length
+$x(&#x27;//button[contains(., &quot;取り消&quot;)]&#x27;).length</code></pre>
+<p><code>$x</code> は、開発者ツールの中だけで使える、XPath 用の命令です。<strong>期待した個数になるか</strong>を必ず見ます。</p>
+<h2 id="s8">間違えやすい点</h2>
+<h3 id="s9">自動で付いた名前を使う</h3>
+<p><code>class=&quot;css-1x9k3f&quot;</code> や <code>id=&quot;input-4821&quot;</code> のような名前は、作り直すたびに変わることがあります。</p>
+<h3 id="s10">順番で指定する</h3>
+<p>「3番目のボタン」は、ボタンが増えると違うものになります。名前か、近くの文字で絞ります。</p>
+<h3 id="s11">コピーした XPath をそのまま使う</h3>
+<p>開発者ツールの「XPath をコピー」は、長い道順になることが多く、壊れやすい書き方です。</p>
+<h2 id="s12">練習</h2>
+<p>練習用サイトで予約を2件作り、次の部品を指す書き方を考えてください。開発者ツールで個数も確かめてください。</p>
+<ol><li>プロジェクターのチェックボックス（CSS）</li><li>名前が「佐藤」の行の、料金のセル（XPath）</li><li>選ばれている「種類」（CSS）</li><li>「予約の一覧」の表の、見出しのセルすべて（CSS）</li></ol>
+<details><summary>答えの例を見る</summary><ol><li><code>#projector</code> または <code>input[name=&quot;projector&quot;]</code>。1個</li><li><code>//td[.=&quot;佐藤&quot;]/following-sibling::td[2]</code>。名前の後ろは、人数、料金の順なので2番目。1個</li><li><code>input[name=&quot;kind&quot;]:checked</code>。1個</li><li><code>#list thead th</code>。7個</li></ol>
+<p>2は、列の順番が変わると壊れます。料金のセルに <code>data-testid=&quot;fee-cell&quot;</code> のような属性を付けてもらうのが、より良い方法です。</p></details>
+<h2 id="s13">次に学ぶこと</h2>
+<ul><li>表示されるまで待つ：<a href="web-waits.html">自動テストでの待ち方</a></li></ul>
+<h2 id="s14">社外の参考資料</h2>
+<ul><li><a class="external" href="https://playwright.dev/python/docs/locators" target="_blank" rel="noopener noreferrer">Playwright：ロケーター（英語）</a></li><li><a class="external" href="https://www.selenium.dev/documentation/webdriver/elements/locators/" target="_blank" rel="noopener noreferrer">Selenium：ロケーター（英語）</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="web-auto-setup.html">Web自動化の環境を作る</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="web-auto-setup.html"><span>前へ</span>Web自動化の環境を作る</a><a class="next" href="web-waits.html"><span>次へ</span>自動テストでの待ち方</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">画面は木の形をしている</a></li><li class="l2"><a href="#s2">選ぶ順番</a></li><li class="l2"><a href="#s3">CSS セレクター</a></li><li class="l2"><a href="#s4">XPath</a></li><li class="l2"><a href="#s5">Playwright で絞り込む</a></li><li class="l2"><a href="#s6">Selenium での書き方</a></li><li class="l2"><a href="#s7">ブラウザで試す</a></li><li class="l2"><a href="#s8">間違えやすい点</a></li><li class="l3"><a href="#s9">自動で付いた名前を使う</a></li><li class="l3"><a href="#s10">順番で指定する</a></li><li class="l3"><a href="#s11">コピーした XPath をそのまま使う</a></li><li class="l2"><a href="#s12">練習</a></li><li class="l2"><a href="#s13">次に学ぶこと</a></li><li class="l2"><a href="#s14">社外の参考資料</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

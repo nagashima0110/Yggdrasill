@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>会議室予約（練習用）</title>
+<style>
+body { margin:0 auto; padding:1rem; max-width:60rem; font:16px/1.7 "Segoe UI","Yu Gothic UI",Meiryo,sans-serif; color:#1d2733; }
+h1 { font-size:1.5rem; } h2 { margin-top:2rem; padding-bottom:.25rem; border-bottom:1px solid #d8dee5; font-size:1.2rem; }
+.note { padding:.5rem 1rem; background:#e6f1f7; } .row { margin:.75rem 0; } label { display:inline-block; }
+.row > label:first-child { min-width:8rem; font-weight:600; }
+input,select,button { padding:.4rem .6rem; font:inherit; } button { border:1px solid #0b5c8a; border-radius:3px; background:#0b5c8a; color:#fff; cursor:pointer; }
+button.sub { background:#fff; color:#0b5c8a; } button:disabled { opacity:.5; }
+table { width:100%; border-collapse:collapse; } th,td { padding:.4rem; border-bottom:1px solid #d8dee5; text-align:left; }
+.wide { overflow-x:auto; } th,td { white-space:nowrap; } input,select { max-width:100%; box-sizing:border-box; }
+#error { color:#a3260f; font-weight:600; } #message { color:#17663a; font-weight:600; }
+.menu { display:inline-block; position:relative; } .menu ul { display:none; position:absolute; z-index:1; margin:0; padding:.5rem 1rem; border:1px solid #d8dee5; background:#fff; list-style:none; white-space:nowrap; }
+.menu:hover ul, .menu:focus-within ul { display:block; } iframe { width:100%; height:9rem; border:1px solid #d8dee5; }
+</style>
+</head>
+<body>
+<h1>会議室予約（練習用）</h1>
+<p class="note">テストの練習のための架空のサイトです。本名や社員番号は入力しないでください。入力した内容は、このブラウザの中だけに保存されます。<br>いまの状態：<strong id="mode" data-testid="mode"></strong></p>
+
+<section id="login-area">
+<h2>ログイン</h2>
+<form id="login-form">
+<div class="row"><label for="user">ユーザー名</label><input id="user" name="user" autocomplete="off"></div>
+<div class="row"><label for="pass">合言葉</label><input id="pass" name="pass" type="password" autocomplete="off"></div>
+<button id="login-button" type="submit">ログイン</button> <span>（tester ／ practice で入れます）</span>
+<p id="login-error" role="alert"></p>
+</form>
+</section>
+
+<main id="app" hidden>
+<div><span id="welcome" data-testid="welcome"></span>
+<span class="menu"><button type="button" class="sub" id="menu-button">メニュー</button><ul><li><a href="#" id="reset">データを最初に戻す</a></li><li><a href="#" id="logout">ログアウト</a></li></ul></span>
+<a id="guide" href="?guide" target="_blank" rel="opener">利用案内を開く</a></div>
+
+<h2>予約する</h2>
+<form id="reserve-form" novalidate>
+<div class="row"><label for="name">予約者名</label><input id="name" name="name" autocomplete="off"></div>
+<div class="row"><label for="room">会議室</label><select id="room" name="room"><option value="">選んでください</option><option value="A">会議室A（6人まで）</option><option value="B">会議室B（12人まで）</option></select></div>
+<div class="row"><label for="day">利用日</label><input id="day" name="day" type="date"></div>
+<div class="row"><label for="start">開始</label><select id="start" name="start"></select> <label for="end">終了</label> <select id="end" name="end"></select></div>
+<div class="row"><label for="people">人数</label><input id="people" name="people" inputmode="numeric" autocomplete="off"></div>
+<div class="row" role="radiogroup" aria-label="会議の種類"><label>種類</label><label><input type="radio" name="kind" value="社内" checked> 社内</label> <label><input type="radio" name="kind" value="来客"> 来客</label></div>
+<div class="row"><label>備品</label><label><input type="checkbox" id="projector" name="projector"> プロジェクター（500円）</label></div>
+<div class="row"><label for="file">資料</label><input id="file" name="file" type="file"> <span id="file-name"></span></div>
+<div class="row">料金：<output id="fee" data-testid="fee">－</output></div>
+<button id="submit" type="submit">予約する</button>
+<p id="error" role="alert" data-testid="error"></p><p id="message" role="status" data-testid="message"></p>
+</form>
+
+<h2>予約の一覧</h2>
+<div class="wide"><table id="list"><thead><tr><th>利用日</th><th>時間</th><th>会議室</th><th>予約者名</th><th>人数</th><th>料金</th><th>操作</th></tr></thead><tbody></tbody></table></div>
+<p id="empty">予約はありません。</p>
+
+<h2>空き状況</h2>
+<button id="check" type="button" class="sub">空き状況を調べる</button>
+<p id="loading" hidden>調べています…</p><ul id="vacancy" data-testid="vacancy"></ul>
+
+<h2>利用規約</h2>
+<iframe id="terms" name="terms" title="利用規約" srcdoc="<!DOCTYPE html><html lang='ja'><meta charset='utf-8'><body><p>会議室は、使い終わったら片付けてください。</p><label><input type='checkbox' id='agree' onchange=&quot;document.getElementById('agreed').textContent=this.checked?'同意しました':''&quot;> 規約に同意する</label><p id='agreed'></p></body></html>"></iframe>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); }, q = new URLSearchParams(location.search);
+  if (q.has('guide')) {
+    document.title = '利用案内';
+    document.body.innerHTML = '<h1>利用案内</h1><p id="hours">利用時間は9時から18時までです。</p>';
+    return;
+  }
+  // ?bugs=1 を付けると、わざと不具合を入れた版になる
+  var BUGS = q.get('bugs') === '1', KEY = BUGS ? 'practice-bugs' : 'practice';
+  $('mode').textContent = BUGS ? '不具合入りの版' : '正しい版';
+  function load() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  function save(list) { localStorage.setItem(KEY, JSON.stringify(list)); }
+  function pad(n) { return String(n).padStart(2, '0'); }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function after(days) { var d = new Date(); d.setDate(d.getDate() + days); return iso(d); }
+  function calc(start, end, projector) {
+    var hours = end - start, fee = hours * 1000, extra = projector ? 500 : 0;
+    if (BUGS) return hours > 4 ? (fee + extra) * 0.8 : fee + extra;
+    return (hours >= 4 ? fee * 0.8 : fee) + extra;
+  }
+  function read() {
+    return { name: $('name').value.trim(), room: $('room').value, day: $('day').value, start: Number($('start').value), end: Number($('end').value),
+      people: $('people').value.trim(), kind: document.querySelector('[name=kind]:checked').value, projector: $('projector').checked };
+  }
+  function check(r, list) {
+    if (!r.name) return '予約者名を入力してください';
+    if (!BUGS && r.name.length > 20) return '予約者名は20文字以内で入力してください';
+    if (!r.room) return '会議室を選んでください';
+    if (!r.day) return '利用日を入力してください';
+    if (!BUGS && r.day < after(0)) return '過去の日は予約できません';
+    if (r.day > after(60)) return '予約できるのは60日後までです';
+    if (r.end <= r.start) return '終了は開始より後にしてください';
+    var n = /^[0-9]+$/.test(r.people) ? Number(r.people) : NaN;
+    if (!(n >= 2 && n <= (BUGS ? 13 : 12))) return '2〜12人で入力してください';
+    if (!BUGS && r.room === 'A' && n > 6) return '会議室Aは6人までです';
+    var hit = list.some(function (x) {
+      return x.room === r.room && x.day === r.day && (BUGS ? r.start <= x.end && x.start <= r.end : r.start < x.end && x.start < r.end);
+    });
+    return hit ? 'その時間は予約済みです' : '';
+  }
+  function show() {
+    var body = document.querySelector('#list tbody'), list = load();
+    list.sort(function (a, b) {
+      if (a.day !== b.day) return a.day < b.day ? -1 : 1;
+      if (BUGS) return String(a.start) < String(b.start) ? -1 : 1;
+      return a.start - b.start || (a.room < b.room ? -1 : 1);
+    });
+    body.textContent = '';
+    list.forEach(function (r) {
+      var tr = body.insertRow(); tr.dataset.id = r.id;
+      [r.day, r.start + ':00〜' + r.end + ':00', r.room, r.name, r.people + '人', r.fee.toLocaleString('ja-JP') + '円'].forEach(function (v, i) {
+        var td = tr.insertCell(), bold = BUGS && i === 3 && /^<b>(.*)<\/b>$/.exec(v);
+        if (bold) { var b = document.createElement('b'); b.textContent = bold[1]; td.appendChild(b); } else td.textContent = v;
+      });
+      var button = document.createElement('button');
+      button.type = 'button'; button.className = 'sub delete'; button.textContent = '取り消す';
+      button.onclick = function () {
+        var ok = confirm('この予約を取り消しますか？');
+        if (ok || BUGS) { save(load().filter(function (x) { return x.id !== r.id; })); show(); $('message').textContent = '取り消しました'; $('error').textContent = ''; }
+      };
+      tr.insertCell().appendChild(button);
+    });
+    $('empty').hidden = list.length > 0;
+  }
+  function fee() { var r = read(); $('fee').textContent = r.end > r.start ? calc(r.start, r.end, r.projector).toLocaleString('ja-JP') + '円' : '－'; }
+  function enter() {
+    var user = sessionStorage.getItem('practice-user');
+    $('login-area').hidden = !!user; $('app').hidden = !user;
+    $('welcome').textContent = user ? 'ようこそ、' + user + 'さん' : '';
+    if (user) { show(); fee(); }
+  }
+  for (var h = 9; h <= 18; h++) {
+    if (h < 18) $('start').add(new Option(h + ':00', h));
+    if (h > 9) $('end').add(new Option(h + ':00', h));
+  }
+  $('login-form').onsubmit = function (e) {
+    e.preventDefault();
+    if ($('user').value === 'tester' && $('pass').value === 'practice') { sessionStorage.setItem('practice-user', 'tester'); $('login-error').textContent = ''; enter(); }
+    else $('login-error').textContent = 'ユーザー名または合言葉が違います';
+  };
+  $('reserve-form').oninput = fee;
+  $('file').onchange = function () { $('file-name').textContent = this.files[0] ? this.files[0].name + ' を選びました' : ''; };
+  $('reserve-form').onsubmit = function (e) {
+    e.preventDefault();
+    var r = read(), error = check(r, load());
+    $('message').textContent = ''; $('error').textContent = error;
+    if (error) return;
+    $('submit').disabled = true;
+    setTimeout(function () { // 通信に時間がかかる様子をまねる
+      var list = load();
+      r.id = Date.now(); r.people = Number(r.people); r.fee = calc(r.start, r.end, r.projector);
+      list.push(r); save(list); show();
+      $('submit').disabled = false; $('message').textContent = '予約しました';
+    }, 800 + Math.random() * 1200);
+  };
+  $('check').onclick = function () {
+    $('vacancy').textContent = ''; $('loading').hidden = false;
+    fetch('rooms.json').then(function (x) { if (!x.ok) throw 0; return x.json(); }).then(function (rooms) {
+      setTimeout(function () {
+        $('loading').hidden = true;
+        rooms.forEach(function (x) { var li = document.createElement('li'); li.textContent = '会議室' + x.room + '：' + (x.free ? '空きあり' : '満室'); $('vacancy').appendChild(li); });
+      }, 1500);
+    }).catch(function () { $('loading').hidden = true; $('vacancy').textContent = '空き状況を取得できませんでした'; });
+  };
+  $('reset').onclick = function (e) { e.preventDefault(); save([]); show(); $('message').textContent = 'データを最初に戻しました'; };
+  $('logout').onclick = function (e) { e.preventDefault(); sessionStorage.removeItem('practice-user'); enter(); };
+  $('mode').dataset.ready = 'yes'; enter();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pytest でテストをまとめる | テストスキル教育サイト</title>
+<meta name="description" content="テストの準備と片付け、値の一覧での繰り返し、選んで動かす方法、結果の報告を、pytest でまとめる方法です。">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/auth.js" data-url="https://script.google.com/macros/s/AKfycbwfz6BMgAPDjoDWZB94QUDlkV92TpruAOVV1ZxOGQhxCXcPYDkpxnS1dlw2j1cuikxiDg/exec"></script>
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><details><summary>はじめに</summary><ul><li><a href="index.html">このサイトについて</a></li></ul></details><details><summary>テストの基礎</summary><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li><li><a href="test-process.html">テストプロセス</a></li><li><a href="integration-testing.html">結合テスト</a></li></ul></details><details><summary>テストの種類</summary><ul><li><a href="software-testing.html">ソフトウェアテストとは</a></li><li><a href="mobile-testing.html">モバイルテスト</a></li><li><a href="agile-testing.html">アジャイルテスト</a></li><li><a href="database-testing.html">データベーステスト</a></li><li><a href="etl-testing.html">ETLテスト</a></li><li><a href="sap-testing.html">SAPテスト</a></li><li><a href="security-testing.html">セキュリティテストの基本</a></li><li><a href="web-app-testing.html">Webアプリのテスト観点</a></li></ul></details><details><summary>テスト技法</summary><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li><li><a href="performance-types.html">性能テストの種類</a></li><li><a href="basis-path-testing.html">基本パステスト</a></li></ul></details><details><summary>テストの実務</summary><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="smoke-sanity.html">スモークテストとサニティテスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul></details><details><summary>計画と管理</summary><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li><li><a href="test-plan-document.html">テスト計画書の作り方</a></li></ul></details><details><summary>品質の分析</summary><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul></details><details><summary>テスト自動化</summary><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul></details><details><summary>自動化ツール</summary><ul><li><a href="selenium.html">Selenium</a></li><li><a href="playwright.html">Playwright</a></li><li><a href="cucumber.html">Cucumber</a></li><li><a href="junit.html">JUnit</a></li><li><a href="qtp-uft.html">QTP（UFT、OpenText Functional Testing）</a></li><li><a href="rpa.html">RPA</a></li></ul></details><details open><summary>Web自動化の実践</summary><ul><li><a href="practice-app.html">練習用サイトで不具合を探す</a></li><li><a href="web-auto-setup.html">Web自動化の環境を作る</a></li><li><a href="web-locators.html">画面の部品の探し方（ロケーター）</a></li><li><a href="web-waits.html">自動テストでの待ち方</a></li><li><a href="web-forms.html">フォームの自動操作</a></li><li><a href="web-dialogs.html">ダイアログ、別タブ、iframe の操作</a></li><li><a href="web-tables.html">表と一覧の自動確認</a></li><li><a href="web-mouse-js.html">マウス、キーボード、スクロールの操作</a></li><li><a href="web-page-object.html">ページオブジェクト</a></li><li><a href="web-pytest.html" aria-current="page">pytest でテストをまとめる</a></li><li><a href="web-network.html">通信とログイン状態の制御</a></li><li><a href="web-debug.html">自動テストの失敗の調べ方</a></li><li><a href="web-cross-browser.html">複数のブラウザと並列実行</a></li><li><a href="web-ci.html">GitHub Actions でテストを動かす</a></li><li><a href="web-capstone.html">Web自動化の総合演習</a></li></ul></details><details><summary>性能・APIのツール</summary><ul><li><a href="jmeter.html">JMeter</a></li><li><a href="loadrunner.html">LoadRunner</a></li><li><a href="postman.html">Postman</a></li><li><a href="soapui.html">SoapUI</a></li></ul></details><details><summary>管理ツール</summary><ul><li><a href="test-management.html">テストマネジメント</a></li><li><a href="jira.html">Jira</a></li><li><a href="testlink.html">TestLink</a></li><li><a href="quality-center-alm.html">Quality Center（ALM）</a></li><li><a href="bugzilla.html">Bugzilla</a></li><li><a href="mantis.html">MantisBT</a></li></ul></details><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">Web自動化の実践</p><h1>pytest でテストをまとめる</h1><p class="lead">テストの準備と片付け、値の一覧での繰り返し、選んで動かす方法、結果の報告を、pytest でまとめる方法です。</p>
+<h2 id="s1">pytest の役割</h2>
+<p><a href="junit.html">JUnit</a> が Java で行うことを、Python では pytest が行います。Java の Selenium では、TestNG もよく使われます。</p>
+<div class="table"><table><thead><tr><th scope="col">やりたいこと</th><th scope="col">pytest</th><th scope="col">JUnit 5以降</th><th scope="col">TestNG</th></tr></thead><tbody><tr><td>テストの印</td><td>名前が <code>test_</code> で始まる</td><td><code>@Test</code></td><td><code>@Test</code></td></tr><tr><td>毎回の準備</td><td>フィクスチャ</td><td><code>@BeforeEach</code></td><td><code>@BeforeMethod</code></td></tr><tr><td>値を変えて繰り返す</td><td><code>parametrize</code></td><td><code>@ParameterizedTest</code></td><td><code>@DataProvider</code></td></tr><tr><td>分類</td><td>マーカー</td><td><code>@Tag</code></td><td><code>groups</code></td></tr><tr><td>飛ばす</td><td><code>skip</code></td><td><code>@Disabled</code></td><td><code>enabled = false</code></td></tr></tbody></table></div>
+<h2 id="s2">フィクスチャ：準備と片付け</h2>
+<p>テストに渡す「準備済みのもの」を、フィクスチャと呼びます。<code>conftest.py</code> というファイルに書くと、同じフォルダとその下のすべてのテストで使えます。</p>
+<p>この講座の例は、次の <code>conftest.py</code> を使っています。</p>
+<pre><code>import os
+from datetime import date, timedelta
+
+import pytest
+from playwright.sync_api import Page, expect
+
+from pages import LoginPage, Reservation, ReservationPage
+
+BASE = &quot;https://nagashima0110.github.io/Yggdrasill/assets/practice.html&quot;
+
+@pytest.fixture(scope=&quot;session&quot;)
+def url() -&gt; str:
+    return BASE + (&quot;?bugs=1&quot; if os.environ.get(&quot;BUGS&quot;) == &quot;1&quot; else &quot;&quot;)
+
+@pytest.fixture
+def next_week() -&gt; str:
+    return (date.today() + timedelta(days=7)).isoformat()
+
+@pytest.fixture
+def reservation_page(page: Page, url: str) -&gt; ReservationPage:
+    page.goto(url)
+    result = LoginPage(page).login(&quot;tester&quot;, &quot;practice&quot;)
+    expect(result.welcome).to_be_visible()
+    return result
+
+@pytest.fixture
+def logged_in(reservation_page: ReservationPage) -&gt; Page:
+    return reservation_page.page
+
+@pytest.fixture
+def ready_form(reservation_page: ReservationPage, next_week: str) -&gt; Page:
+    reservation_page.fill(Reservation(day=next_week))
+    return reservation_page.page
+
+@pytest.fixture
+def reserve(next_week: str):
+    def _reserve(page: Page, **changes) -&gt; None:
+        target = ReservationPage(page)
+        before = target.rows.count()
+        target.reserve(Reservation(**{&quot;day&quot;: next_week, **changes}))
+        expect(target.rows).to_have_count(before + 1)
+    return _reserve
+
+@pytest.fixture
+def one_reservation(logged_in: Page, reserve) -&gt; Page:
+    reserve(logged_in)
+    return logged_in</code></pre>
+<p>テストの引数にフィクスチャの名前を書くと、pytest が用意して渡します。フィクスチャは、別のフィクスチャも使えます。<code>page</code> は pytest-playwright が用意し、<strong>テストごとに新しいブラウザの状態</strong>で始まるので、前の予約は残りません。</p>
+<h3 id="s3">片付け</h3>
+<p><code>yield</code> の前が準備、後ろが片付けです。テストが失敗しても、片付けは行われます。Selenium では、次のように使います。</p>
+<pre><code>import pytest
+from selenium import webdriver
+
+@pytest.fixture
+def driver():
+    browser = webdriver.Edge()
+    yield browser
+    browser.quit()</code></pre>
+<h3 id="s4">範囲（scope）</h3>
+<div class="table"><table><thead><tr><th scope="col">scope</th><th scope="col">作る回数</th><th scope="col">向いているもの</th></tr></thead><tbody><tr><td><code>function</code>（標準）</td><td>テストごと</td><td>画面、データ</td></tr><tr><td><code>module</code></td><td>ファイルごと</td><td>重い準備</td></tr><tr><td><code>session</code></td><td>全体で1回</td><td>URL、設定</td></tr></tbody></table></div>
+<p>範囲を広げると速くなりますが、前のテストの影響が残ります。変更しないものだけを広げます。</p>
+<h2 id="s5">パラメーター化：値の一覧で繰り返す</h2>
+<pre><code>import pytest
+from playwright.sync_api import expect
+from pages import Reservation
+
+@pytest.mark.parametrize(
+    &quot;start, end, projector, fee&quot;,
+    [
+        pytest.param(&quot;10&quot;, &quot;13&quot;, False, &quot;3,000円&quot;, id=&quot;3時間は割引なし&quot;),
+        pytest.param(&quot;10&quot;, &quot;14&quot;, False, &quot;3,200円&quot;, id=&quot;4時間から割引&quot;),
+        pytest.param(&quot;10&quot;, &quot;14&quot;, True, &quot;3,700円&quot;, id=&quot;備品は割引の対象外&quot;),
+        pytest.param(&quot;9&quot;, &quot;18&quot;, True, &quot;7,700円&quot;, id=&quot;最長の9時間&quot;),
+    ],
+)
+def test_fee(reservation_page, next_week, start, end, projector, fee):
+    reservation_page.fill(Reservation(day=next_week, start=start, end=end, projector=projector))
+    expect(reservation_page.fee).to_have_text(fee)</code></pre>
+<p>4件の別々のテストとして数えられ、1つが失敗しても残りは動きます。<code>id</code> を付けると、報告書で何が失敗したかが分かります。</p>
+<h3 id="s6">CSV から読む</h3>
+<p>プログラムを書かない人が値を足せるようにするなら、CSVに分けます（<a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a>）。</p>
+<pre><code>import csv
+from pathlib import Path
+
+def load_cases(name: str) -&gt; list[dict]:
+    path = Path(__file__).parent / name
+    with path.open(encoding=&quot;utf-8-sig&quot;, newline=&quot;&quot;) as f:
+        return list(csv.DictReader(f))</code></pre>
+<p><code>utf-8-sig</code> は、Excel で保存したCSVの先頭に付く印を取り除くための指定です。</p>
+<h2 id="s7">マーカー：選んで動かす</h2>
+<pre><code>import pytest
+
+@pytest.mark.smoke
+def test_can_reserve(ready_form):
+    ready_form.get_by_role(&quot;button&quot;, name=&quot;予約する&quot;).click()</code></pre>
+<p>使う印は、<code>pytest.ini</code> に登録します。</p>
+<pre><code>[pytest]
+addopts = --strict-markers
+markers =
+    smoke: 最初に動かす、主な流れの確認
+    slow: 時間のかかるテスト</code></pre>
+<div class="table"><table><thead><tr><th scope="col">命令</th><th scope="col">動くもの</th></tr></thead><tbody><tr><td><code>python -m pytest</code></td><td>すべて</td></tr><tr><td><code>python -m pytest -m smoke</code></td><td>smoke の印が付いたもの</td></tr><tr><td><code>python -m pytest -m &quot;not slow&quot;</code></td><td>slow 以外</td></tr><tr><td><code>python -m pytest -k fee</code></td><td>名前に fee を含むもの</td></tr><tr><td><code>python -m pytest --lf</code></td><td>前回失敗したものだけ</td></tr><tr><td><code>python -m pytest -x</code></td><td>最初の失敗で止める</td></tr></tbody></table></div>
+<p>不具合があって失敗すると分かっているテストは、消さずに <code>@pytest.mark.xfail(reason=&quot;不具合 RSV-12&quot;, strict=True)</code> を付けます。直って合格するようになると、<code>strict=True</code> のおかげで失敗として知らせてくれるので、印の外し忘れを防げます。</p>
+<h2 id="s8">結果を残す</h2>
+<pre><code>python -m pytest --junitxml=result.xml</code></pre>
+<p>この形式は、Jenkins など多くのツールで読めます。人が見る報告書がほしいときは、<code>pytest-html</code> や Allure を足します。</p>
+<h2 id="s9">不具合入りの版で動かす</h2>
+<p>作ったテストの力を確かめます。</p>
+<pre><code>$env:BUGS = &quot;1&quot;; python -m pytest; $env:BUGS = $null</code></pre>
+<p><strong>正しい版ではすべて合格し、不具合入りの版では失敗する</strong>のが、良いテストです。不具合入りの版でも合格したら、見逃している不具合があります。</p>
+<h2 id="s10">間違えやすい点</h2>
+<h3 id="s11">テスト同士が順番に頼る</h3>
+<p>「予約する」テストの後に「取り消す」テストが動く前提にすると、1つだけ動かせません。<code>one_reservation</code> のように、必要な状態をそれぞれ準備します。</p>
+<h3 id="s12">フィクスチャを重ねすぎる</h3>
+<p>5段も重なると、何が準備されているか分からなくなります。2〜3段までを目安にします。</p>
+<h3 id="s13">1つのテストに多くの確認を入れる</h3>
+<p>最初の失敗で止まり、残りが分かりません。同じ操作の結果をまとめて見るのはよいですが、違う目的は分けます。</p>
+<h2 id="s14">練習</h2>
+<p>利用日の境目（昨日、今日、60日後、61日後）を、パラメーター化して書いてください。期待する文は仕様から考えます。</p>
+<details><summary>答えの例を見る</summary><pre><code>from datetime import date, timedelta
+
+@pytest.mark.parametrize(
+    &quot;days, error&quot;,
+    [(-1, &quot;過去の日は予約できません&quot;), (0, &quot;&quot;), (60, &quot;&quot;), (61, &quot;予約できるのは60日後までです&quot;)],
+    ids=[&quot;昨日&quot;, &quot;今日&quot;, &quot;60日後&quot;, &quot;61日後&quot;],
+)
+def test_day_limits(reservation_page, days, error):
+    day = (date.today() + timedelta(days=days)).isoformat()
+    reservation_page.reserve(Reservation(day=day))
+    if error:
+        expect(reservation_page.error).to_have_text(error)
+        expect(reservation_page.rows).to_have_count(0)
+    else:
+        expect(reservation_page.rows).to_have_count(1)</code></pre>
+<p><code>if</code> で分かれるのが気になるなら、「予約できる日」と「できない日」の2つのテストに分けると、さらに読みやすくなります。</p></details>
+<h2 id="s15">次に学ぶこと</h2>
+<ul><li>外部の答えを決めておく：<a href="web-network.html">通信とログイン状態の制御</a></li></ul>
+<h2 id="s16">社外の参考資料</h2>
+<ul><li><a class="external" href="https://docs.pytest.org/" target="_blank" rel="noopener noreferrer">pytest 公式（英語）</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="smoke-sanity.html">スモークテストとサニティテスト</a></li><li><a href="web-waits.html">自動テストでの待ち方</a></li><li><a href="web-tables.html">表と一覧の自動確認</a></li><li><a href="web-page-object.html">ページオブジェクト</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="web-page-object.html"><span>前へ</span>ページオブジェクト</a><a class="next" href="web-network.html"><span>次へ</span>通信とログイン状態の制御</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">pytest の役割</a></li><li class="l2"><a href="#s2">フィクスチャ：準備と片付け</a></li><li class="l3"><a href="#s3">片付け</a></li><li class="l3"><a href="#s4">範囲（scope）</a></li><li class="l2"><a href="#s5">パラメーター化：値の一覧で繰り返す</a></li><li class="l3"><a href="#s6">CSV から読む</a></li><li class="l2"><a href="#s7">マーカー：選んで動かす</a></li><li class="l2"><a href="#s8">結果を残す</a></li><li class="l2"><a href="#s9">不具合入りの版で動かす</a></li><li class="l2"><a href="#s10">間違えやすい点</a></li><li class="l3"><a href="#s11">テスト同士が順番に頼る</a></li><li class="l3"><a href="#s12">フィクスチャを重ねすぎる</a></li><li class="l3"><a href="#s13">1つのテストに多くの確認を入れる</a></li><li class="l2"><a href="#s14">練習</a></li><li class="l2"><a href="#s15">次に学ぶこと</a></li><li class="l2"><a href="#s16">社外の参考資料</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

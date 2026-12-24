@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Web自動化の環境を作る | テストスキル教育サイト</title>
+<meta name="description" content="Python、pytest、Playwright、Selenium を入れて、練習用サイトを開く最初のテストを動かすまでの手順です。">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/auth.js" data-url="https://script.google.com/macros/s/AKfycbwfz6BMgAPDjoDWZB94QUDlkV92TpruAOVV1ZxOGQhxCXcPYDkpxnS1dlw2j1cuikxiDg/exec"></script>
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><details><summary>はじめに</summary><ul><li><a href="index.html">このサイトについて</a></li></ul></details><details><summary>テストの基礎</summary><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li><li><a href="test-process.html">テストプロセス</a></li><li><a href="integration-testing.html">結合テスト</a></li></ul></details><details><summary>テストの種類</summary><ul><li><a href="software-testing.html">ソフトウェアテストとは</a></li><li><a href="mobile-testing.html">モバイルテスト</a></li><li><a href="agile-testing.html">アジャイルテスト</a></li><li><a href="database-testing.html">データベーステスト</a></li><li><a href="etl-testing.html">ETLテスト</a></li><li><a href="sap-testing.html">SAPテスト</a></li><li><a href="security-testing.html">セキュリティテストの基本</a></li><li><a href="web-app-testing.html">Webアプリのテスト観点</a></li></ul></details><details><summary>テスト技法</summary><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li><li><a href="performance-types.html">性能テストの種類</a></li><li><a href="basis-path-testing.html">基本パステスト</a></li></ul></details><details><summary>テストの実務</summary><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="smoke-sanity.html">スモークテストとサニティテスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul></details><details><summary>計画と管理</summary><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li><li><a href="test-plan-document.html">テスト計画書の作り方</a></li></ul></details><details><summary>品質の分析</summary><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul></details><details><summary>テスト自動化</summary><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul></details><details><summary>自動化ツール</summary><ul><li><a href="selenium.html">Selenium</a></li><li><a href="playwright.html">Playwright</a></li><li><a href="cucumber.html">Cucumber</a></li><li><a href="junit.html">JUnit</a></li><li><a href="qtp-uft.html">QTP（UFT、OpenText Functional Testing）</a></li><li><a href="rpa.html">RPA</a></li></ul></details><details open><summary>Web自動化の実践</summary><ul><li><a href="practice-app.html">練習用サイトで不具合を探す</a></li><li><a href="web-auto-setup.html" aria-current="page">Web自動化の環境を作る</a></li><li><a href="web-locators.html">画面の部品の探し方（ロケーター）</a></li><li><a href="web-waits.html">自動テストでの待ち方</a></li><li><a href="web-forms.html">フォームの自動操作</a></li><li><a href="web-dialogs.html">ダイアログ、別タブ、iframe の操作</a></li><li><a href="web-tables.html">表と一覧の自動確認</a></li><li><a href="web-mouse-js.html">マウス、キーボード、スクロールの操作</a></li><li><a href="web-page-object.html">ページオブジェクト</a></li><li><a href="web-pytest.html">pytest でテストをまとめる</a></li><li><a href="web-network.html">通信とログイン状態の制御</a></li><li><a href="web-debug.html">自動テストの失敗の調べ方</a></li><li><a href="web-cross-browser.html">複数のブラウザと並列実行</a></li><li><a href="web-ci.html">GitHub Actions でテストを動かす</a></li><li><a href="web-capstone.html">Web自動化の総合演習</a></li></ul></details><details><summary>性能・APIのツール</summary><ul><li><a href="jmeter.html">JMeter</a></li><li><a href="loadrunner.html">LoadRunner</a></li><li><a href="postman.html">Postman</a></li><li><a href="soapui.html">SoapUI</a></li></ul></details><details><summary>管理ツール</summary><ul><li><a href="test-management.html">テストマネジメント</a></li><li><a href="jira.html">Jira</a></li><li><a href="testlink.html">TestLink</a></li><li><a href="quality-center-alm.html">Quality Center（ALM）</a></li><li><a href="bugzilla.html">Bugzilla</a></li><li><a href="mantis.html">MantisBT</a></li></ul></details><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">Web自動化の実践</p><h1>Web自動化の環境を作る</h1><p class="lead">Python、pytest、Playwright、Selenium を入れて、練習用サイトを開く最初のテストを動かすまでの手順です。</p>
+<h2 id="s1">この講座の進め方</h2>
+<p>「Web自動化の実践」は、2番目のページから順に読むと、<a href="practice-app.html">練習用サイト</a>を自動でテストできるようになる作りです。</p>
+<ul><li>主な例は <strong>Playwright</strong> と Python で書きます。<a href="selenium.html">Selenium</a> の書き方が大きく違うところは、並べて示します。</li><li>プログラムが初めての人は、最初は書き写して動かし、値を変えてみてください。</li></ul>
+<aside class="callout note"><p class="callout-title">補足</p><p>掲載しているコードは、文法と、画面の部品名が練習用サイトに合うことを確かめてあります。ツールを入れた環境での実行は、まだ確かめていません。会社のPCに入れてよいかは、先に管理者に確かめてください。</p></aside>
+<h2 id="s2">1. Python を確かめる</h2>
+<p>PowerShell を開いて、次を実行します。</p>
+<pre><code>python --version</code></pre>
+<p><code>Python 3.12.4</code> のように表示されれば使えます。表示されなければ、<a class="external" href="https://www.python.org/" target="_blank" rel="noopener noreferrer">python.org</a> から入れます。Windows では、最初の画面で「Add python.exe to PATH」に印を付けます。</p>
+<h2 id="s3">2. 専用の場所を作る</h2>
+<p>プロジェクトごとに部品を分ける仕組みを、<strong>仮想環境</strong>と呼びます。別のプロジェクトの部品と、版がぶつかるのを防ぎます。</p>
+<pre><code>mkdir web-test
+cd web-test
+python -m venv .venv
+.venv\Scripts\Activate.ps1</code></pre>
+<p>行の先頭に <code>(.venv)</code> と出れば成功です。PowerShell を開き直したら、最後の1行をもう一度実行します。</p>
+<p><code>Activate.ps1</code> の実行が禁止されていると出たら、有効にしなくても、<code>.venv\Scripts\python -m pytest</code> のように直接呼び出せます。</p>
+<h2 id="s4">3. ツールを入れる</h2>
+<pre><code>python -m pip install pytest pytest-playwright selenium
+python -m playwright install</code></pre>
+<div class="table"><table><thead><tr><th scope="col">部品</th><th scope="col">役割</th></tr></thead><tbody><tr><td>pytest</td><td>テストを見つけて動かし、合否を報告する</td></tr><tr><td>pytest-playwright</td><td>Playwright を pytest から使いやすくする</td></tr><tr><td>selenium</td><td>Selenium の本体</td></tr><tr><td><code>playwright install</code></td><td>Playwright 用のブラウザを入れる</td></tr></tbody></table></div>
+<p>Selenium は、PCに入っている Chrome や Edge を使います。操作に必要な部品（ドライバー）は、Selenium Manager という仕組みが自動で用意します。</p>
+<p>入れた版を記録しておくと、他の人が同じ環境を作れます。</p>
+<pre><code>python -m pip freeze &gt; requirements.txt</code></pre>
+<h2 id="s5">4. 最初のテスト（Playwright）</h2>
+<p><code>test_first.py</code> という名前で保存します。pytest は、<code>test_</code> で始まるファイルと関数を探します。</p>
+<pre><code>from playwright.sync_api import Page, expect
+
+URL = &quot;https://nagashima0110.github.io/Yggdrasill/assets/practice.html&quot;
+
+def test_login(page: Page):
+    page.goto(URL)
+    page.get_by_label(&quot;ユーザー名&quot;).fill(&quot;tester&quot;)
+    page.get_by_label(&quot;合言葉&quot;).fill(&quot;practice&quot;)
+    page.get_by_role(&quot;button&quot;, name=&quot;ログイン&quot;).click()
+    expect(page.get_by_test_id(&quot;welcome&quot;)).to_have_text(&quot;ようこそ、testerさん&quot;)</code></pre>
+<pre><code>python -m pytest test_first.py --headed --slowmo 500</code></pre>
+<p><code>--headed</code> でブラウザが見え、<code>--slowmo 500</code> で操作ごとに0.5秒止まります。<code>1 passed</code> と出れば成功です。</p>
+<h2 id="s6">5. 同じテスト（Selenium）</h2>
+<pre><code>from selenium import webdriver
+from selenium.webdriver.common.by import By
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.ui import WebDriverWait
+
+URL = &quot;https://nagashima0110.github.io/Yggdrasill/assets/practice.html&quot;
+
+def test_login():
+    driver = webdriver.Edge()
+    try:
+        driver.get(URL)
+        driver.find_element(By.ID, &quot;user&quot;).send_keys(&quot;tester&quot;)
+        driver.find_element(By.ID, &quot;pass&quot;).send_keys(&quot;practice&quot;)
+        driver.find_element(By.ID, &quot;login-button&quot;).click()
+        WebDriverWait(driver, 10).until(
+            EC.text_to_be_present_in_element((By.ID, &quot;welcome&quot;), &quot;ようこそ、testerさん&quot;)
+        )
+    finally:
+        driver.quit()</code></pre>
+<p>Chrome を使うなら、<code>webdriver.Chrome()</code> に変えます。</p>
+<h2 id="s7">失敗する様子を必ず見る</h2>
+<p>期待する文を「ようこそ、adminさん」に変えて、<strong>失敗することを確かめます</strong>。何を変えても合格するテストは、何も確かめていません。</p>
+<p>失敗すると、期待した値（Expected）と実際の値（Actual）が表示されます。この読み方に慣れることが、自動化の仕事の半分です。</p>
+<h2 id="s8">よくある問題</h2>
+<div class="table"><table><thead><tr><th scope="col">表示</th><th scope="col">原因と対処</th></tr></thead><tbody><tr><td><code>No module named pytest</code></td><td>仮想環境が有効でない。手順2の最後の行を実行する</td></tr><tr><td><code>Executable doesn&#x27;t exist</code></td><td>Playwright のブラウザがない。<code>python -m playwright install</code> を実行する</td></tr><tr><td><code>no tests ran</code></td><td>ファイルや関数の名前が <code>test_</code> で始まっていない</td></tr><tr><td>ブラウザを入れる途中で止まる</td><td>会社の通信の制限。管理者に相談する。Edge が入っていれば、<code>--browser-channel msedge</code> を付けて動かせることがある</td></tr><tr><td>Selenium の起動で止まる</td><td>ドライバーの自動の用意が、通信の制限で失敗していることがある</td></tr></tbody></table></div>
+<h2 id="s9">練習</h2>
+<ol><li>合言葉を間違えて、「ユーザー名または合言葉が違います」と表示されるテストを書いてください。</li><li>そのテストを、わざと失敗させてください。</li></ol>
+<details><summary>答えの例を見る</summary><pre><code>def test_login_wrong_pass(page: Page):
+    page.goto(URL)
+    page.get_by_label(&quot;ユーザー名&quot;).fill(&quot;tester&quot;)
+    page.get_by_label(&quot;合言葉&quot;).fill(&quot;wrong&quot;)
+    page.get_by_role(&quot;button&quot;, name=&quot;ログイン&quot;).click()
+    expect(page.locator(&quot;#login-error&quot;)).to_have_text(&quot;ユーザー名または合言葉が違います&quot;)
+    expect(page.get_by_test_id(&quot;welcome&quot;)).to_be_hidden()</code></pre>
+<p>最後の行で、「中に入れていない」ことも確かめています。エラーが出ても、裏で入れてしまう不具合があるためです。</p></details>
+<h2 id="s10">次に学ぶこと</h2>
+<ul><li>部品を確実に見つける：<a href="web-locators.html">画面の部品の探し方（ロケーター）</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="selenium.html">Selenium</a></li><li><a href="playwright.html">Playwright</a></li><li><a href="practice-app.html">練習用サイトで不具合を探す</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="practice-app.html"><span>前へ</span>練習用サイトで不具合を探す</a><a class="next" href="web-locators.html"><span>次へ</span>画面の部品の探し方（ロケーター）</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">この講座の進め方</a></li><li class="l2"><a href="#s2">1. Python を確かめる</a></li><li class="l2"><a href="#s3">2. 専用の場所を作る</a></li><li class="l2"><a href="#s4">3. ツールを入れる</a></li><li class="l2"><a href="#s5">4. 最初のテスト（Playwright）</a></li><li class="l2"><a href="#s6">5. 同じテスト（Selenium）</a></li><li class="l2"><a href="#s7">失敗する様子を必ず見る</a></li><li class="l2"><a href="#s8">よくある問題</a></li><li class="l2"><a href="#s9">練習</a></li><li class="l2"><a href="#s10">次に学ぶこと</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

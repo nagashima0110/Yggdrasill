@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フォームの自動操作 | テストスキル教育サイト</title>
+<meta name="description" content="入力欄、選択肢、チェックボックス、日付、ファイルを自動で操作し、正しく入ったことを確かめる方法です。">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/auth.js" data-url="https://script.google.com/macros/s/AKfycbwfz6BMgAPDjoDWZB94QUDlkV92TpruAOVV1ZxOGQhxCXcPYDkpxnS1dlw2j1cuikxiDg/exec"></script>
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><details><summary>はじめに</summary><ul><li><a href="index.html">このサイトについて</a></li></ul></details><details><summary>テストの基礎</summary><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li><li><a href="test-process.html">テストプロセス</a></li><li><a href="integration-testing.html">結合テスト</a></li></ul></details><details><summary>テストの種類</summary><ul><li><a href="software-testing.html">ソフトウェアテストとは</a></li><li><a href="mobile-testing.html">モバイルテスト</a></li><li><a href="agile-testing.html">アジャイルテスト</a></li><li><a href="database-testing.html">データベーステスト</a></li><li><a href="etl-testing.html">ETLテスト</a></li><li><a href="sap-testing.html">SAPテスト</a></li><li><a href="security-testing.html">セキュリティテストの基本</a></li><li><a href="web-app-testing.html">Webアプリのテスト観点</a></li></ul></details><details><summary>テスト技法</summary><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li><li><a href="performance-types.html">性能テストの種類</a></li><li><a href="basis-path-testing.html">基本パステスト</a></li></ul></details><details><summary>テストの実務</summary><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="smoke-sanity.html">スモークテストとサニティテスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul></details><details><summary>計画と管理</summary><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li><li><a href="test-plan-document.html">テスト計画書の作り方</a></li></ul></details><details><summary>品質の分析</summary><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul></details><details><summary>テスト自動化</summary><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul></details><details><summary>自動化ツール</summary><ul><li><a href="selenium.html">Selenium</a></li><li><a href="playwright.html">Playwright</a></li><li><a href="cucumber.html">Cucumber</a></li><li><a href="junit.html">JUnit</a></li><li><a href="qtp-uft.html">QTP（UFT、OpenText Functional Testing）</a></li><li><a href="rpa.html">RPA</a></li></ul></details><details open><summary>Web自動化の実践</summary><ul><li><a href="practice-app.html">練習用サイトで不具合を探す</a></li><li><a href="web-auto-setup.html">Web自動化の環境を作る</a></li><li><a href="web-locators.html">画面の部品の探し方（ロケーター）</a></li><li><a href="web-waits.html">自動テストでの待ち方</a></li><li><a href="web-forms.html" aria-current="page">フォームの自動操作</a></li><li><a href="web-dialogs.html">ダイアログ、別タブ、iframe の操作</a></li><li><a href="web-tables.html">表と一覧の自動確認</a></li><li><a href="web-mouse-js.html">マウス、キーボード、スクロールの操作</a></li><li><a href="web-page-object.html">ページオブジェクト</a></li><li><a href="web-pytest.html">pytest でテストをまとめる</a></li><li><a href="web-network.html">通信とログイン状態の制御</a></li><li><a href="web-debug.html">自動テストの失敗の調べ方</a></li><li><a href="web-cross-browser.html">複数のブラウザと並列実行</a></li><li><a href="web-ci.html">GitHub Actions でテストを動かす</a></li><li><a href="web-capstone.html">Web自動化の総合演習</a></li></ul></details><details><summary>性能・APIのツール</summary><ul><li><a href="jmeter.html">JMeter</a></li><li><a href="loadrunner.html">LoadRunner</a></li><li><a href="postman.html">Postman</a></li><li><a href="soapui.html">SoapUI</a></li></ul></details><details><summary>管理ツール</summary><ul><li><a href="test-management.html">テストマネジメント</a></li><li><a href="jira.html">Jira</a></li><li><a href="testlink.html">TestLink</a></li><li><a href="quality-center-alm.html">Quality Center（ALM）</a></li><li><a href="bugzilla.html">Bugzilla</a></li><li><a href="mantis.html">MantisBT</a></li></ul></details><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">Web自動化の実践</p><h1>フォームの自動操作</h1><p class="lead">入力欄、選択肢、チェックボックス、日付、ファイルを自動で操作し、正しく入ったことを確かめる方法です。</p>
+<h2 id="s1">操作の一覧</h2>
+<div class="table"><table><thead><tr><th scope="col">部品</th><th scope="col">Playwright</th><th scope="col">Selenium</th></tr></thead><tbody><tr><td>入力欄</td><td><code>fill(&quot;6&quot;)</code></td><td><code>clear()</code> の後に <code>send_keys(&quot;6&quot;)</code></td></tr><tr><td>1文字ずつ入力</td><td><code>press_sequentially(&quot;abc&quot;)</code></td><td><code>send_keys(&quot;abc&quot;)</code></td></tr><tr><td>選択肢（<code>select</code>）</td><td><code>select_option(&quot;A&quot;)</code></td><td><code>Select(要素).select_by_value(&quot;A&quot;)</code></td></tr><tr><td>チェックボックス</td><td><code>check()</code>、<code>uncheck()</code></td><td>状態を見て <code>click()</code></td></tr><tr><td>ラジオボタン</td><td><code>check()</code></td><td><code>click()</code></td></tr><tr><td>日付</td><td><code>fill(&quot;2027-01-12&quot;)</code></td><td><code>send_keys</code> はブラウザの言語で変わるので注意</td></tr><tr><td>ファイル</td><td><code>set_input_files(&quot;a.pdf&quot;)</code></td><td><code>send_keys(&quot;C:\\…\\a.pdf&quot;)</code></td></tr><tr><td>送信</td><td>ボタンを <code>click()</code></td><td>ボタンを <code>click()</code></td></tr></tbody></table></div>
+<h2 id="s2">例題：予約を1件作る</h2>
+<pre><code>from datetime import date, timedelta
+from playwright.sync_api import Page, expect
+
+def test_reserve(logged_in: Page):
+    page = logged_in
+    day = (date.today() + timedelta(days=7)).isoformat()
+
+    page.get_by_label(&quot;予約者名&quot;).fill(&quot;山田&quot;)
+    page.get_by_label(&quot;会議室&quot;, exact=True).select_option(&quot;B&quot;)
+    page.get_by_label(&quot;利用日&quot;).fill(day)
+    page.get_by_label(&quot;開始&quot;).select_option(&quot;10&quot;)
+    page.get_by_label(&quot;終了&quot;).select_option(&quot;14&quot;)
+    page.get_by_label(&quot;人数&quot;).fill(&quot;12&quot;)
+    page.get_by_label(&quot;来客&quot;).check()
+    page.get_by_label(&quot;プロジェクター&quot;).check()
+
+    expect(page.get_by_test_id(&quot;fee&quot;)).to_have_text(&quot;3,700円&quot;)
+    page.get_by_role(&quot;button&quot;, name=&quot;予約する&quot;).click()
+    expect(page.get_by_test_id(&quot;message&quot;)).to_have_text(&quot;予約しました&quot;)
+
+    row = page.locator(&quot;#list tbody tr&quot;).filter(has_text=&quot;山田&quot;)
+    expect(row.locator(&quot;td&quot;)).to_have_text(
+        [day, &quot;10:00〜14:00&quot;, &quot;B&quot;, &quot;山田&quot;, &quot;12人&quot;, &quot;3,700円&quot;, &quot;取り消す&quot;]
+    )</code></pre>
+<p>確かめている内容です。</p>
+<ul><li>料金：4時間で4,000円、20%引きで3,200円、プロジェクター500円を足して3,700円。<strong>プログラムで計算せず、仕様から求めた値を書く</strong>。</li><li>日付：「今日から7日後」にしている。<code>2027-01-12</code> と固定すると、その日を過ぎたら失敗し、60日より前でも失敗する。</li><li>一覧：完了の表示だけでなく、登録された中身をすべて比べている。</li></ul>
+<h2 id="s3">選択肢（select）</h2>
+<p><code>select_option</code> には、値、表示の文字、順番のどれかを渡せます。</p>
+<pre><code>def select_examples(page):
+    room = page.locator(&quot;#room&quot;)
+    room.select_option(&quot;A&quot;)
+    room.select_option(label=&quot;会議室B（12人まで）&quot;)
+    expect(room).to_have_value(&quot;B&quot;)
+    expect(room.locator(&quot;option&quot;)).to_have_count(3)</code></pre>
+<p>Selenium では、専用の部品を使います。</p>
+<pre><code>from selenium.webdriver.common.by import By
+from selenium.webdriver.support.ui import Select
+
+def select_room(driver):
+    room = Select(driver.find_element(By.ID, &quot;room&quot;))
+    room.select_by_value(&quot;A&quot;)
+    assert room.first_selected_option.text == &quot;会議室A（6人まで）&quot;
+    assert [o.text for o in room.options][0] == &quot;選んでください&quot;</code></pre>
+<p>最近のサイトには、見た目は選択肢でも、<code>select</code> ではなく <code>div</code> などで作られたものがあります。その場合は、開くためのクリックと、選ぶためのクリックの2回に分けます。</p>
+<h2 id="s4">チェックボックスとラジオボタン</h2>
+<p><code>click()</code> は、押すたびに状態が入れ替わります。最初から選ばれていると、逆に外してしまいます。Playwright の <code>check()</code> は、すでに選ばれていれば何もしません。</p>
+<p>Selenium では、状態を見てから押します。</p>
+<pre><code>def set_checked(element, wanted: bool):
+    if element.is_selected() != wanted:
+        element.click()
+    assert element.is_selected() == wanted</code></pre>
+<h2 id="s5">日付</h2>
+<p><code>input type=&quot;date&quot;</code> の中身は、表示が「2027/01/12」でも、必ず <code>2027-01-12</code> の形です。Playwright の <code>fill</code> には、この形で渡します。</p>
+<p>Selenium で <code>send_keys</code> を使うと、ブラウザの言語によって入力の順番が変わります。JavaScript で値を入れ、変わったことを知らせる方法が確実です。</p>
+<pre><code>def set_date(driver, element, value):
+    driver.execute_script(
+        &quot;arguments[0].value = arguments[1];&quot;
+        &quot;arguments[0].dispatchEvent(new Event(&#x27;input&#x27;, {bubbles: true}));&quot;
+        &quot;arguments[0].dispatchEvent(new Event(&#x27;change&#x27;, {bubbles: true}));&quot;,
+        element, value,
+    )</code></pre>
+<p>カレンダーの画面から選ぶ作りなら、開く、月を進める、日を押す、という操作になります。すべてのテストでカレンダーを操作せず、カレンダーのテストを1〜2件にして、他は直接入力すると速くなります。</p>
+<h2 id="s6">ファイル</h2>
+<pre><code>def test_file(logged_in, tmp_path):
+    page = logged_in
+    sample = tmp_path / &quot;資料.txt&quot;
+    sample.write_text(&quot;テスト&quot;, encoding=&quot;utf-8&quot;)
+    page.get_by_label(&quot;資料&quot;).set_input_files(sample)
+    expect(page.locator(&quot;#file-name&quot;)).to_have_text(&quot;資料.txt を選びました&quot;)</code></pre>
+<p><code>tmp_path</code> は、pytest が用意する一時的なフォルダです。ファイルを選ぶ窓は、OSの画面なので操作しません。入力欄に直接渡します。</p>
+<p>ダウンロードは、始まるのを待つ書き方をします（練習用サイトには、ダウンロードの機能はありません）。</p>
+<pre><code>def save_csv(page, folder):
+    with page.expect_download() as info:
+        page.get_by_role(&quot;button&quot;, name=&quot;CSVを保存&quot;).click()
+    info.value.save_as(folder / &quot;list.csv&quot;)</code></pre>
+<h2 id="s7">誤った入力を確かめる</h2>
+<pre><code>import pytest
+
+@pytest.mark.parametrize(&quot;people&quot;, [&quot;&quot;, &quot;1&quot;, &quot;13&quot;, &quot;2.5&quot;, &quot;abc&quot;, &quot;-2&quot;])
+def test_invalid_people(ready_form, people):
+    page = ready_form
+    page.get_by_label(&quot;人数&quot;).fill(people)
+    page.get_by_role(&quot;button&quot;, name=&quot;予約する&quot;).click()
+    expect(page.get_by_test_id(&quot;error&quot;)).to_have_text(&quot;2〜12人で入力してください&quot;)
+    expect(page.locator(&quot;#list tbody tr&quot;)).to_have_count(0)</code></pre>
+<p><code>ready_form</code> は、人数以外に正しい値を入れた画面です。<strong>確かめたい項目だけを誤った値にする</strong>ことで、別の理由で断られて合格する間違いを防ぎます。</p>
+<h2 id="s8">間違えやすい点</h2>
+<h3 id="s9">入った値を確かめない</h3>
+<p>桁の制限や自動の変換で、入力した値と違うことがあります。大事な項目は、<code>to_have_value</code> で確かめます。</p>
+<h3 id="s10">表示のエラーだけを見る</h3>
+<p>エラーを表示しながら、登録も行う不具合があります。一覧の件数も確かめます。</p>
+<h3 id="s11">1つのテストですべての項目を試す</h3>
+<p>途中で失敗すると、残りが確かめられません。正しい流れは1件、誤った入力は項目ごとに分けます。</p>
+<h2 id="s12">練習</h2>
+<p>会議室Aで、6人と7人の境目を確かめるテストを書いてください。</p>
+<details><summary>答えの例を見る</summary><pre><code>def test_room_a_six(ready_form):
+    page = ready_form
+    page.locator(&quot;#room&quot;).select_option(&quot;A&quot;)
+    page.get_by_label(&quot;人数&quot;).fill(&quot;6&quot;)
+    page.get_by_role(&quot;button&quot;, name=&quot;予約する&quot;).click()
+    expect(page.get_by_test_id(&quot;message&quot;)).to_have_text(&quot;予約しました&quot;)
+
+def test_room_a_seven(ready_form):
+    page = ready_form
+    page.locator(&quot;#room&quot;).select_option(&quot;A&quot;)
+    page.get_by_label(&quot;人数&quot;).fill(&quot;7&quot;)
+    page.get_by_role(&quot;button&quot;, name=&quot;予約する&quot;).click()
+    expect(page.get_by_test_id(&quot;error&quot;)).to_have_text(&quot;会議室Aは6人までです&quot;)
+    expect(page.locator(&quot;#list tbody tr&quot;)).to_have_count(0)</code></pre>
+<p>不具合入りの版（URLの最後に <code>?bugs=1</code>）で動かすと、2つ目が失敗します。</p></details>
+<h2 id="s13">次に学ぶこと</h2>
+<ul><li>確認の画面や別のタブ：<a href="web-dialogs.html">ダイアログ、別タブ、iframe の操作</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="web-waits.html">自動テストでの待ち方</a></li><li><a href="web-dialogs.html">ダイアログ、別タブ、iframe の操作</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="web-waits.html"><span>前へ</span>自動テストでの待ち方</a><a class="next" href="web-dialogs.html"><span>次へ</span>ダイアログ、別タブ、iframe の操作</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">操作の一覧</a></li><li class="l2"><a href="#s2">例題：予約を1件作る</a></li><li class="l2"><a href="#s3">選択肢（select）</a></li><li class="l2"><a href="#s4">チェックボックスとラジオボタン</a></li><li class="l2"><a href="#s5">日付</a></li><li class="l2"><a href="#s6">ファイル</a></li><li class="l2"><a href="#s7">誤った入力を確かめる</a></li><li class="l2"><a href="#s8">間違えやすい点</a></li><li class="l3"><a href="#s9">入った値を確かめない</a></li><li class="l3"><a href="#s10">表示のエラーだけを見る</a></li><li class="l3"><a href="#s11">1つのテストですべての項目を試す</a></li><li class="l2"><a href="#s12">練習</a></li><li class="l2"><a href="#s13">次に学ぶこと</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>

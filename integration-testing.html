@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>結合テスト | テストスキル教育サイト</title>
+<meta name="description" content="別々に作った部品やシステムをつなげ、受け渡しが正しいかを確かめるテストです。つなぐ順番の決め方と、確かめる観点を学びます。">
+<link rel="stylesheet" href="assets/style.css">
+<script src="assets/auth.js" data-url="https://script.google.com/macros/s/AKfycbwfz6BMgAPDjoDWZB94QUDlkV92TpruAOVV1ZxOGQhxCXcPYDkpxnS1dlw2j1cuikxiDg/exec"></script>
+</head>
+<body>
+<p class="plain-notice">見た目の設定を読み込めませんでした。ページを再読み込みしてください。</p>
+<a class="skip" href="#main">本文へ移動</a>
+<header class="top">
+<button type="button" id="menu" aria-expanded="false" aria-controls="nav">目次</button>
+<a class="brand" href="index.html">テストスキル教育サイト</a>
+<div class="search" role="search">
+<input type="search" id="q" placeholder="サイト内を検索" aria-label="サイト内を検索" autocomplete="off">
+<div id="results" hidden></div>
+</div>
+</header>
+<div class="frame">
+<nav class="side" id="nav" aria-label="サイトの目次"><details><summary>はじめに</summary><ul><li><a href="index.html">このサイトについて</a></li></ul></details><details open><summary>テストの基礎</summary><ul><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li><li><a href="test-process.html">テストプロセス</a></li><li><a href="integration-testing.html" aria-current="page">結合テスト</a></li></ul></details><details><summary>テストの種類</summary><ul><li><a href="software-testing.html">ソフトウェアテストとは</a></li><li><a href="mobile-testing.html">モバイルテスト</a></li><li><a href="agile-testing.html">アジャイルテスト</a></li><li><a href="database-testing.html">データベーステスト</a></li><li><a href="etl-testing.html">ETLテスト</a></li><li><a href="sap-testing.html">SAPテスト</a></li><li><a href="security-testing.html">セキュリティテストの基本</a></li><li><a href="web-app-testing.html">Webアプリのテスト観点</a></li></ul></details><details><summary>テスト技法</summary><ul><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="load-testing.html">負荷テスト</a></li><li><a href="performance-types.html">性能テストの種類</a></li><li><a href="basis-path-testing.html">基本パステスト</a></li></ul></details><details><summary>テストの実務</summary><ul><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="test-execution.html">テスト実行</a></li><li><a href="defect-report.html">不具合報告</a></li><li><a href="defect-management.html">不具合管理</a></li><li><a href="regression-testing.html">回帰テスト</a></li><li><a href="smoke-sanity.html">スモークテストとサニティテスト</a></li><li><a href="kpt.html">KPTによる振り返り</a></li><li><a href="inspection.html">インスペクション</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li></ul></details><details><summary>計画と管理</summary><ul><li><a href="risk-based-testing.html">リスクベースドテスト</a></li><li><a href="test-estimation.html">テストの見積り</a></li><li><a href="gantt-chart.html">ガントチャート</a></li><li><a href="critical-path.html">クリティカルパス法</a></li><li><a href="test-progress-curve.html">テスト消化曲線</a></li><li><a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li><a href="power-interest-grid.html">権力・関心度グリッド</a></li><li><a href="test-plan-document.html">テスト計画書の作り方</a></li></ul></details><details><summary>品質の分析</summary><ul><li><a href="pareto-chart.html">パレート図</a></li><li><a href="cause-effect-diagram.html">特性要因図</a></li><li><a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li><li><a href="fmea-fta.html">FMEAとFTA</a></li><li><a href="reliability-growth.html">信頼度成長曲線</a></li><li><a href="gqm.html">GQM</a></li></ul></details><details><summary>テスト自動化</summary><ul><li><a href="test-pyramid.html">テストピラミッド</a></li><li><a href="test-double.html">テストダブル</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="ci-pipeline.html">パイプラインと品質ゲート</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="flaky-tests.html">不安定なテストの隔離</a></li><li><a href="refactoring-tests.html">テストコードのリファクタリング</a></li><li><a href="automation-roi.html">自動化のROI分析</a></li></ul></details><details><summary>自動化ツール</summary><ul><li><a href="selenium.html">Selenium</a></li><li><a href="playwright.html">Playwright</a></li><li><a href="cucumber.html">Cucumber</a></li><li><a href="junit.html">JUnit</a></li><li><a href="qtp-uft.html">QTP（UFT、OpenText Functional Testing）</a></li><li><a href="rpa.html">RPA</a></li></ul></details><details><summary>Web自動化の実践</summary><ul><li><a href="practice-app.html">練習用サイトで不具合を探す</a></li><li><a href="web-auto-setup.html">Web自動化の環境を作る</a></li><li><a href="web-locators.html">画面の部品の探し方（ロケーター）</a></li><li><a href="web-waits.html">自動テストでの待ち方</a></li><li><a href="web-forms.html">フォームの自動操作</a></li><li><a href="web-dialogs.html">ダイアログ、別タブ、iframe の操作</a></li><li><a href="web-tables.html">表と一覧の自動確認</a></li><li><a href="web-mouse-js.html">マウス、キーボード、スクロールの操作</a></li><li><a href="web-page-object.html">ページオブジェクト</a></li><li><a href="web-pytest.html">pytest でテストをまとめる</a></li><li><a href="web-network.html">通信とログイン状態の制御</a></li><li><a href="web-debug.html">自動テストの失敗の調べ方</a></li><li><a href="web-cross-browser.html">複数のブラウザと並列実行</a></li><li><a href="web-ci.html">GitHub Actions でテストを動かす</a></li><li><a href="web-capstone.html">Web自動化の総合演習</a></li></ul></details><details><summary>性能・APIのツール</summary><ul><li><a href="jmeter.html">JMeter</a></li><li><a href="loadrunner.html">LoadRunner</a></li><li><a href="postman.html">Postman</a></li><li><a href="soapui.html">SoapUI</a></li></ul></details><details><summary>管理ツール</summary><ul><li><a href="test-management.html">テストマネジメント</a></li><li><a href="jira.html">Jira</a></li><li><a href="testlink.html">TestLink</a></li><li><a href="quality-center-alm.html">Quality Center（ALM）</a></li><li><a href="bugzilla.html">Bugzilla</a></li><li><a href="mantis.html">MantisBT</a></li></ul></details><h2>サイトの道具</h2><ul><li><a href="all-pages.html">ページ一覧</a></li><li><a href="recent.html">最近の更新</a></li><li><a href="wanted.html">書いてほしいページ</a></li></ul></nav>
+<main id="main"><article><p class="crumb">テストの基礎</p><h1>結合テスト</h1><p class="lead">別々に作った部品やシステムをつなげ、受け渡しが正しいかを確かめるテストです。つなぐ順番の決め方と、確かめる観点を学びます。</p>
+<h2 id="s1">どんなときに使うか</h2>
+<p>1つずつは正しい部品でも、つなぐと次のような問題が起きます。</p>
+<ul><li>片方は「人数」を数値で送り、もう片方は文字で待っていた</li><li>片方は日本時間、もう片方は世界標準時だった</li><li>片方は失敗を0で返し、もう片方は0を成功と思っていた</li><li>応答が遅いとき、もう一度送って二重に登録された</li></ul>
+<p>単体テストでは見つからず、システムテストでは原因を探しにくい問題です。</p>
+<h2 id="s2">2つの段階</h2>
+<div class="table"><table><thead><tr><th scope="col">段階</th><th scope="col">つなぐもの</th><th scope="col">例</th><th scope="col">主な担当</th></tr></thead><tbody><tr><td>部品の結合</td><td>1つのシステムの中の部品</td><td>予約の処理とデータベース</td><td>開発担当</td></tr><tr><td>システムの結合</td><td>別のシステム</td><td>予約システムと、人事、メール、会計</td><td>テスト担当、相手の担当者</td></tr></tbody></table></div>
+<h2 id="s3">つなぐ順番</h2>
+<p>会議室予約が「画面 → 予約の処理 → データベース、メール」という作りだとします。</p>
+<div class="table"><table><thead><tr><th scope="col">方法</th><th scope="col">順番</th><th scope="col">良い点</th><th scope="col">弱い点</th></tr></thead><tbody><tr><td>一度に（ビッグバン）</td><td>全部できてから、まとめてつなぐ</td><td>準備が少ない</td><td>失敗したとき、原因を探しにくい</td></tr><tr><td>上から（トップダウン）</td><td>画面 → 予約の処理 → …</td><td>早くから動きを見せられる</td><td>下の部品の代わり（<strong>スタブ</strong>）が必要</td></tr><tr><td>下から（ボトムアップ）</td><td>データベース → 予約の処理 → …</td><td>土台を先に固められる</td><td>呼び出す側の代わり（<strong>ドライバ</strong>）が必要。画面は最後</td></tr><tr><td>両側から（サンドイッチ）</td><td>上と下から同時に</td><td>大きな案件で並行できる</td><td>管理が複雑</td></tr><tr><td>機能ごと</td><td>「予約する」に必要な部品を、上から下まで</td><td>使える機能が早くできる</td><td>部品が、機能ごとに少しずつ育つ</td></tr></tbody></table></div>
+<p>アジャイルでは、機能ごとに、できたらすぐつなぐ方法が一般的です。一度につなぐ方法は、部品が数個のときに限ります。</p>
+<p>代わりの部品の作り方は、<a href="test-double.html">テストダブル</a>で説明しています。</p>
+<h2 id="s4">確かめる観点</h2>
+<div class="table"><table><thead><tr><th scope="col">観点</th><th scope="col">例</th></tr></thead><tbody><tr><td>形</td><td>項目の名前、型、必須かどうか、日付や文字の形式</td></tr><tr><td>値</td><td>最大の長さ、0、空、特別な文字が、相手側でも正しく扱われる</td></tr><tr><td>順番</td><td>取り消しの通知が、予約の通知より先に届いたら</td></tr><tr><td>失敗</td><td>相手がエラーを返す、止まっている、応答が遅い</td></tr><tr><td>繰り返し</td><td>同じ通知が2回届いても、二重に登録しない</td></tr><tr><td>同時</td><td>2人が同じ時間を、同時に予約する</td></tr><tr><td>権限</td><td>つなぐための鍵が間違い、または期限切れ</td></tr><tr><td>版</td><td>片方だけ新しくなった</td></tr></tbody></table></div>
+<p>正しい場合は、1つの経路に1〜2件で十分です。<strong>失敗の場合に時間をかけます。</strong></p>
+<h2 id="s5">例題：予約システムと人事システム</h2>
+<blockquote><p>予約の画面で社員番号を入れると、人事システムから名前と部署を受け取り、表示する。</p></blockquote>
+<div class="table"><table><thead><tr><th scope="col">番号</th><th scope="col">状況</th><th scope="col">人事システムの答え</th><th scope="col">期待結果</th></tr></thead><tbody><tr><td>1</td><td>在籍中</td><td>名前、部署</td><td>表示され、予約できる</td></tr><tr><td>2</td><td>番号がない</td><td>404</td><td>「番号を確かめてください」</td></tr><tr><td>3</td><td>退職した人</td><td>状態が「退職」</td><td>予約できない</td></tr><tr><td>4</td><td>部署が空（入社直後）</td><td>部署が空</td><td>画面が崩れず、予約できる</td></tr><tr><td>5</td><td>名前が最長の50文字</td><td>名前、部署</td><td>切れずに保存される</td></tr><tr><td>6</td><td>止まっている</td><td>答えがない</td><td>決めた秒数で止め、案内を出す。入力は消えない</td></tr><tr><td>7</td><td>遅い</td><td>8秒後に返る</td><td>待っている間、待ち中と分かる。何度も押せない</td></tr></tbody></table></div>
+<p>4と5は、相手の仕様書を読まないと思いつきません。両方の仕様書を並べ、項目ごとに型と長さを比べた表を先に作ります。</p>
+<div class="table"><table><thead><tr><th scope="col">項目</th><th scope="col">人事</th><th scope="col">予約</th><th scope="col">問題</th></tr></thead><tbody><tr><td>名前</td><td>最大50文字</td><td>最大30文字</td><td><strong>長い名前が入らない</strong></td></tr><tr><td>部署</td><td>空あり</td><td>必須</td><td><strong>入社直後の人が予約できない</strong></td></tr><tr><td>社員番号</td><td>文字。先頭に0</td><td>数値</td><td><strong>先頭の0が消える</strong></td></tr></tbody></table></div>
+<p>この表を作るだけで、つなぐ前に3つの問題が見つかりました。</p>
+<h2 id="s6">進め方</h2>
+<ol><li>つながりを図にし、経路の一覧を作る。</li><li>経路ごとに、項目の対応表を作り、両方の担当者で確かめる。</li><li>リスクの高い経路（お金、個人情報、初めてのつながり）から順番を決める。</li><li>相手の環境がいつ使えるか、データを誰が用意するかを決める。</li><li>相手がまだないときは、スタブで先に試す。</li><li>本物とつなぎ、正しい場合、失敗の場合の順に試す。</li><li>失敗したら、<strong>どちらまで正しい値が来ていたか</strong>を、境目のログで切り分ける。</li></ol>
+<h2 id="s7">間違えやすい点</h2>
+<h3 id="s8">相手のシステムまでテストする</h3>
+<p>確かめるのは、受け渡しと、それを受けた自分たちの動きです。相手の中の計算は、相手の担当者が確かめます。</p>
+<h3 id="s9">スタブで合格して終わる</h3>
+<p>スタブは、自分たちの思い込みで作った答えを返します。最後に必ず本物とつなぎます。</p>
+<h3 id="s10">相手の環境の予約を忘れる</h3>
+<p>他の会社の検証環境は、数週間前に申し込むことがあります。計画の最初に確かめます。</p>
+<h2 id="s11">練習</h2>
+<p>「予約すると、会計システムに利用料を送る」機能を結合テストします。失敗の場合を4つ挙げ、期待結果も書いてください。</p>
+<details><summary>答えの例を見る</summary><div class="table"><table><thead><tr><th scope="col">状況</th><th scope="col">期待結果（確認が必要なもの）</th></tr></thead><tbody><tr><td>会計が止まっている</td><td>予約は成立し、後で自動的に送り直す（仕様を確認）</td></tr><tr><td>会計は受け取ったが、返事が途中で切れた</td><td>送り直しても、利用料が二重にならない</td></tr><tr><td>会計が「部署の番号がない」と断った</td><td>担当者に知らせが届き、直した後に送り直せる</td></tr><tr><td>予約の直後に取り消した</td><td>利用料の取り消しも送られ、順番が逆に届いても合計が0になる</td></tr></tbody></table></div>
+<p>どれも、仕様に書かれていないことが多い内容です。早い段階で質問します。</p></details>
+<h2 id="s12">次に学ぶこと</h2>
+<ul><li>代わりの部品：<a href="test-double.html">テストダブル</a></li><li>APIで試す：<a href="postman.html">Postman</a></li><li>段階の全体：<a href="v-model.html">V字モデルとテストレベル</a></li></ul>
+</article>
+<section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li></ul></section>
+<nav class="step" aria-label="前後のページ"><a class="prev" href="test-process.html"><span>前へ</span>テストプロセス</a><a class="next" href="software-testing.html"><span>次へ</span>ソフトウェアテストとは</a></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">どんなときに使うか</a></li><li class="l2"><a href="#s2">2つの段階</a></li><li class="l2"><a href="#s3">つなぐ順番</a></li><li class="l2"><a href="#s4">確かめる観点</a></li><li class="l2"><a href="#s5">例題：予約システムと人事システム</a></li><li class="l2"><a href="#s6">進め方</a></li><li class="l2"><a href="#s7">間違えやすい点</a></li><li class="l3"><a href="#s8">相手のシステムまでテストする</a></li><li class="l3"><a href="#s9">スタブで合格して終わる</a></li><li class="l3"><a href="#s10">相手の環境の予約を忘れる</a></li><li class="l2"><a href="#s11">練習</a></li><li class="l2"><a href="#s12">次に学ぶこと</a></li></ul></nav>
+</div>
+<script src="assets/search-index.js"></script>
+<script src="assets/site.js"></script>
+</body>
+</html>
