@@ -6,12 +6,11 @@
     menu.setAttribute("aria-expanded", String(open));
   });
 
-  // 目次が長いとき、開いているページが見える位置まで目次だけを動かす
+  // 今のページがあるまとまりだけを開く。目次が長いとき、開いているページが見える位置まで目次だけを動かす
   window.showCurrentInNav = function () {
     var cur = nav.querySelector("[aria-current]");
     if (!cur) return;
-    var group = cur.closest("details");
-    if (group) group.open = true;
+    nav.querySelectorAll("details").forEach(function (d) { d.open = d.contains(cur); });
     var c = cur.getBoundingClientRect(), n = nav.getBoundingClientRect();
     if (c.top < n.top || c.bottom > n.bottom) nav.scrollTop += c.top - n.top - n.height / 2;
   };
