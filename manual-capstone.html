@@ -42,32 +42,38 @@
 <p>どこで、手動か自動かを分けてください。</p>
 <details><summary>例を見る</summary><ul><li>時間の判定（C4〜C6）：値が多く、待てないので、時刻を差し替えてAPIで自動</li><li>順番と人数（C2、C3、C10）：APIで自動</li><li>メールの文、画面の分かりやすさ：手動</li><li>1番目が選ばず、2番目が予約するまでの流れ：画面で1本、手動</li><li>開発担当に早めに頼むこと：時刻を差し替える仕組み</li></ul></details>
 <h2 id="s6">段階4：詳細設計（60分）</h2>
+<h3 id="s7">技法と、選んだ理由を決める（15分）</h3>
+<p>C1〜C10のそれぞれに、使う技法と、選んだ理由を1行で書いてください。理由は「仕様のどの特徴に合うか」で書きます。</p>
+<details><summary>例を見る</summary><div class="table"><table><thead><tr><th scope="col">条件</th><th scope="col">技法</th><th scope="col">選んだ理由</th></tr></thead><tbody><tr><td>C2、C4、C5、C6</td><td><a href="boundary-value-analysis.html">境界値分析</a></td><td>「3人まで」「2時間以内」「3時間前」と、人数や時刻の境目で結果が変わる</td></tr><tr><td>C1、C8、C9</td><td><a href="equivalence-partitioning.html">同値分割</a></td><td>「埋まっている／空いている」「初めて／登録済み」「全部空いた／一部だけ空いた」のように、同じ扱いになるまとまりに分かれる</td></tr><tr><td>C3、C7、C10</td><td><a href="state-transition-testing.html">状態遷移テスト</a></td><td>「待っている」「知らせた」など、それまでに起きたことで、次の動きが変わる</td></tr></tbody></table></div>
+<p>1つの条件に、技法は1つとは限りません。C5は、2時間を過ぎる境目と、次の人へ移る状態の変化の両方を見ます。</p>
+<p>「いつも使っているから」は理由になりません。理由が書けないときは、条件が大きすぎないか、仕様に決まっていないことがないかを見直します。</p></details>
+<h3 id="s8">値と期待結果を決める（45分）</h3>
 <p>C4〜C6の値を決めてください。会議は15:00から、取り消しは9:00とします。</p>
 <details><summary>例を見る</summary><p>取り消しのメールは9:00に届くとします。</p>
 <div class="table"><table><thead><tr><th scope="col">番号</th><th scope="col">時刻</th><th scope="col">操作</th><th scope="col">期待結果</th></tr></thead><tbody><tr><td>1</td><td>10:59</td><td>1番目が選ぶ</td><td>予約できる</td></tr><tr><td>2</td><td>11:00</td><td>1番目が選ぶ</td><td>予約できる（ちょうどを含む）</td></tr><tr><td>3</td><td>11:01</td><td>1番目が選ぶ</td><td>断る。2番目にメールが届いている</td></tr></tbody></table></div>
 <p>3時間前は12:00です。2番目の期限は、本来なら13:01ごろですが、12:00で終わります。</p>
 <div class="table"><table><thead><tr><th scope="col">番号</th><th scope="col">時刻</th><th scope="col">操作</th><th scope="col">期待結果</th></tr></thead><tbody><tr><td>4</td><td>11:59</td><td>2番目が選ぶ</td><td>予約できる</td></tr><tr><td>5</td><td>12:00</td><td>2番目が選ぶ</td><td>断る。待ちは終わり</td></tr><tr><td>6</td><td>12:01</td><td>待っていない人が、普通に予約</td><td>できる</td></tr></tbody></table></div>
 <p>状態の図も描きましょう：待っている → 知らせた → 予約した／期限切れ／終わり。「予約した」人が、もう一度メールのリンクを押す場合が見つかります。</p></details>
-<h2 id="s7">段階5：実装（40分）</h2>
+<h2 id="s9">段階5：実装（40分）</h2>
 <ul><li>上の表の番号3を、他の人が実行できる手順に書いてください</li><li>必要なデータと利用者を挙げてください</li></ul>
 <details><summary>例を見る</summary><p>利用者：予約した人P、待つ人Q、R、S、T（4人目を断る確認用）。データ：明日15:00〜16:00のPの予約。番号1〜3は、毎回データを作り直す。</p>
 <p>手順（番号3）：Q、Rの順に待ちを登録 → 時刻を9:00にして、Pが取り消す → Qにメールが届くことを確かめる → 時刻を11:01にする → Qでメールのリンクを開き「予約する」を押す → 断る表示を確かめる → Rにメールが届いたことを確かめる。</p></details>
-<h2 id="s8">段階6：実行と報告（60分）</h2>
+<h2 id="s10">段階6：実行と報告（60分）</h2>
 <p><a href="practice-app.html">練習用サイトで不具合を探す</a>を開き、30分の探索で不具合を1つ見つけ、報告を書いてください。その後、次を自分に問いかけます。</p>
 <ul><li>[ ] 他の人が、報告だけで再現できる</li><li>[ ] 期待結果の根拠（仕様の場所）がある</li><li>[ ] 題名だけで、何が困るか分かる</li></ul>
-<h2 id="s9">段階7：まとめ（20分）</h2>
+<h2 id="s11">段階7：まとめ（20分）</h2>
 <p>次の状況で、責任者への報告を5行以内で書いてください。</p>
 <blockquote><p>予定40件、実行36件、合格33件、不合格3件（重大度2が1件、4が2件）。未実行4件は、時刻を変える環境が使えないため。</p></blockquote>
 <details><summary>例を見る</summary><blockquote><p><strong>今のままの公開は勧めません。</strong> 期限の直後に、1番目と2番目の両方が予約できる問題（重大度2）があるためです。40件中36件を実行し、33件が合格しました。残る不合格2件は、表示の問題です。開始の3時間前の動き4件は、環境が使えず<strong>確かめていません</strong>。修正に1日、確認と残り4件に1日、合計2日必要です。決めていただきたいこと：公開を2日延ばすか、キャンセル待ちだけを外して予定どおり公開するか。</p></blockquote></details>
-<h2 id="s10">自分で採点する</h2>
-<div class="table"><table><thead><tr><th scope="col">観点</th><th scope="col">できた</th></tr></thead><tbody><tr><td>規則同士のぶつかりを見つけた</td><td></td></tr><tr><td>ちょうど、直前、直後の値を使った</td><td></td></tr><tr><td>起きないこと（2番目に早く届かない）も確かめた</td><td></td></tr><tr><td>手動と自動を、理由を付けて分けた</td><td></td></tr><tr><td>確かめていないことを、報告に書いた</td><td></td></tr></tbody></table></div>
-<h2 id="s11">次に学ぶこと</h2>
+<h2 id="s12">自分で採点する</h2>
+<div class="table"><table><thead><tr><th scope="col">観点</th><th scope="col">できた</th></tr></thead><tbody><tr><td>規則同士のぶつかりを見つけた</td><td></td></tr><tr><td>条件ごとに技法を選び、仕様の特徴から理由を書いた</td><td></td></tr><tr><td>ちょうど、直前、直後の値を使った</td><td></td></tr><tr><td>起きないこと（2番目に早く届かない）も確かめた</td><td></td></tr><tr><td>手動と自動を、理由を付けて分けた</td><td></td></tr><tr><td>確かめていないことを、報告に書いた</td><td></td></tr></tbody></table></div>
+<h2 id="s13">次に学ぶこと</h2>
 <ul><li>自動化の演習へ：<a href="web-capstone.html">Web自動化の総合演習</a></li><li>知識を確かめる：<a href="quiz-basics.html">理解度チェック：テストの基礎と技法</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="learning-paths.html">役割別の学習順</a></li><li><a href="quiz-basics.html">理解度チェック：テストの基礎と技法</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="ai-test-work.html"><span>前へ</span>生成AIでテストを効率化する</a><a class="next" href="triage-meeting.html"><span>次へ</span>不具合の振り分けと指標</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">進め方</a></li><li class="l2"><a href="#s2">仕様：会議室の「キャンセル待ち」</a></li><li class="l2"><a href="#s3">段階1：質問（40分）</a></li><li class="l2"><a href="#s4">段階2：テスト条件（30分）</a></li><li class="l2"><a href="#s5">段階3：アーキテクチャ設計（20分）</a></li><li class="l2"><a href="#s6">段階4：詳細設計（60分）</a></li><li class="l2"><a href="#s7">段階5：実装（40分）</a></li><li class="l2"><a href="#s8">段階6：実行と報告（60分）</a></li><li class="l2"><a href="#s9">段階7：まとめ（20分）</a></li><li class="l2"><a href="#s10">自分で採点する</a></li><li class="l2"><a href="#s11">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">進め方</a></li><li class="l2"><a href="#s2">仕様：会議室の「キャンセル待ち」</a></li><li class="l2"><a href="#s3">段階1：質問（40分）</a></li><li class="l2"><a href="#s4">段階2：テスト条件（30分）</a></li><li class="l2"><a href="#s5">段階3：アーキテクチャ設計（20分）</a></li><li class="l2"><a href="#s6">段階4：詳細設計（60分）</a></li><li class="l3"><a href="#s7">技法と、選んだ理由を決める（15分）</a></li><li class="l3"><a href="#s8">値と期待結果を決める（45分）</a></li><li class="l2"><a href="#s9">段階5：実装（40分）</a></li><li class="l2"><a href="#s10">段階6：実行と報告（60分）</a></li><li class="l2"><a href="#s11">段階7：まとめ（20分）</a></li><li class="l2"><a href="#s12">自分で採点する</a></li><li class="l2"><a href="#s13">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
