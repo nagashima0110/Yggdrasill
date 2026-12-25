@@ -35,6 +35,7 @@ li { margin:.2rem 0; }
 th, td { padding:.5rem .75rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; min-width:5rem; } th { background:var(--panel); }
 code { font-family:Consolas,"BIZ UDGothic",monospace; font-size:.93em; background:var(--panel); padding:.1em .35em; border-radius:3px; }
 pre { overflow-x:auto; padding:1rem 1.25rem; background:var(--panel); border:1px solid var(--line); border-radius:6px; line-height:1.65; } pre code { padding:0; background:none; }
+.video iframe, .video video { display:block; width:100%; height:auto; aspect-ratio:16/9; border:0; }
 figure { margin:1.75rem 0; } figure svg { display:block; width:100%; height:auto; } figcaption { margin-top:.5rem; color:var(--sub); font-size:.88rem; }
 .callout { margin:1.5rem 0; padding:.9rem 1.25rem; background:var(--accent-bg); border-radius:6px; } .callout > :last-child { margin-bottom:0; } .callout p { margin:.3rem 0; }
 .callout-title { font-weight:700; color:var(--accent); } .callout.warning { background:var(--warn-bg); } .warning .callout-title { color:var(--warn); }
