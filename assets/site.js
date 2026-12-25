@@ -20,7 +20,7 @@
   // 全角と半角、大文字と小文字の違いは無視する。空白で区切ると、すべてを含むページを探す。
   var norm = function (s) { return s.normalize("NFKC").toLowerCase(); };
   var pages = (window.SEARCH_INDEX || []).map(function (p) {
-    return { p: p, title: norm(p.t + " " + p.k), body: norm(p.b), text: p.b.normalize("NFKC") };
+    return { p: p, name: norm(p.t), alias: " " + norm(p.k) + " ", title: norm(p.t + " " + p.k), body: norm(p.b), text: p.b.normalize("NFKC") };
   });
   var input = document.getElementById("q"), box = document.getElementById("results");
 
@@ -45,6 +45,10 @@
         if (!inTitle && !count) return null;
         score += (inTitle ? 100 : 0) + Math.min(count, 20);
       }
+      // 探した言葉と同じ名前のページを先に出す。次が、別名が同じページ
+      var whole = words.join(" ");
+      if (x.name === whole) score += 1000;
+      else if (x.alias.indexOf(" " + whole + " ") >= 0) score += 500;
       return { x: x, score: score };
     }).filter(Boolean).sort(function (a, b) { return b.score - a.score; });
     add(box, "p", hits.length ? hits.length + "件" : "見つかりませんでした。言葉を短くして試してください。", "count");

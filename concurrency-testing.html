@@ -71,7 +71,7 @@ print(run_two(Stock(1, lock=threading.Lock())))         # 1：正しい</code></
 <p><code>Barrier(2)</code> は、2人がそろうまで待つ仕組みです。必ず「2人とも読んだ後」に進むので、<strong>毎回</strong>再現します。直した後のテストにも使えます。</p>
 <p>直した版では、鍵（ロック）で「読む→書く」を1人ずつにしています。データベースを使うシステムでは、<a href="db-constraints.html">データベースの制約と同時更新</a>の方法を使います。サーバーが2台以上あると、プログラムの中の鍵では防げません。</p>
 <h2 id="s5">手で試す</h2>
-<ul><li>2つのブラウザ（片方は別の利用者）を並べ、同じ画面を開き、続けて保存する</li><li>2人で「せーの」で押す。ずれが出るので、10回ほど繰り返す</li><li>開発者ツールで通信を遅くし、応答の前に別の操作をする</li><li>同じボタンを素早く2回押す。<strong>1人でもできる同時実行</strong></li></ul>
+<ul><li>2つのブラウザ（片方は別の利用者）を並べ、同じ画面を開き、続けて保存する</li><li>2人で「せーの」で押す。ずれが出るので、10回ほど繰り返す</li><li>開発者ツールで通信を遅くし、レスポンスの前に別の操作をする</li><li>同じボタンを素早く2回押す。<strong>1人でもできる同時実行</strong></li></ul>
 <h2 id="s6">件数を増やして試す</h2>
 <p>20人が同時に、残り5個のものを取り合います。</p>
 <ul><li>成功はちょうど5人</li><li>残りは0</li><li>記録も5件</li><li>失敗した15人に、分かる言葉が出る</li><li>止まったまま、返事がない人がいない</li></ul>
@@ -94,7 +94,7 @@ print(ceil(log(0.05) / log(0.999)))   # 2995</code></pre>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="learning-paths.html">役割別の学習順</a></li><li><a href="quiz-basics.html">理解度チェック：テストの基礎と技法</a></li><li><a href="test-type-list.html">テストの種類の一覧</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="orthogonal-domain.html"><span>前へ</span>直交表とドメイン分析テスト</a><a class="next" href="negative-testing.html"><span>次へ</span>異常系のテスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
 <nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">なぜ見つけにくいか</a></li><li class="l2"><a href="#s2">重なりを考える手順</a></li><li class="l2"><a href="#s3">問題の種類と見え方</a></li><li class="l2"><a href="#s4">わざと重ねて再現する</a></li><li class="l2"><a href="#s5">手で試す</a></li><li class="l2"><a href="#s6">件数を増やして試す</a></li><li class="l2"><a href="#s7">起きた後の調べ方</a></li><li class="l2"><a href="#s8">間違えやすい点</a></li><li class="l3"><a href="#s9">100回試して起きなかったので、直ったとする</a></li><li class="l3"><a href="#s10">待ちを入れたら起きなくなったので、直ったとする</a></li><li class="l2"><a href="#s11">練習</a></li><li class="l2"><a href="#s12">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>

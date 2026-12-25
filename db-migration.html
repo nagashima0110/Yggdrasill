@@ -48,7 +48,7 @@ FROM reservations;</code></pre>
 <div class="table"><table><thead><tr><th scope="col">段階</th><th scope="col">比べるもの</th><th scope="col">見つかること</th></tr></thead><tbody><tr><td>1 件数</td><td>全体、年ごと、状態ごと</td><td>抜け、重複</td></tr><tr><td>2 合計</td><td>金額、人数、番号の合計</td><td>値の変化</td></tr><tr><td>3 明細</td><td>1件ずつ、全項目</td><td>場所の特定</td></tr></tbody></table></div>
 <p>式にすると、こうなります。</p>
 <blockquote><p>移した件数 ＝ 元の件数 − 対象外 − エラー</p></blockquote>
-<p>例：301件のうち、エラーが2件（社員がいない、日付が直せない）、対象外が0件なら、299件です。この式が1件でも合わなければ、理由が分かるまで進みません。</p>
+<p>例：301件のうち、エラーが1件（日付が直せない）、対象外が0件なら、300件です。社員がいない1件は、対応表のとおり「不明」にして移すので、移した件数に入ります。この式が1件でも合わなければ、理由が分かるまで進みません。</p>
 <p>件数が多くて全部を比べられないときも、機械なら比べられることがほとんどです。各行を1つの値（ハッシュ）にまとめて比べると、速くなります。人の目では、次を抜き取ります。</p>
 <ul><li>最も古いもの、新しいもの、金額が最も大きいもの</li><li>変換の決まりごとに、2〜3件</li><li>「髙」などの文字、長い文章、改行、空を含むもの</li><li>関係するデータが、最も多い利用者</li></ul>
 <h3 id="s6">新しい画面で見る</h3>
@@ -81,7 +81,7 @@ FROM reservations;</code></pre>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="learning-paths.html">役割別の学習順</a></li><li><a href="test-type-list.html">テストの種類の一覧</a></li><li><a href="test-environment-automation.html">テスト環境とデータの準備を自動化する</a></li><li><a href="db-procedures.html">ストアドプロシージャとインデックスのテスト</a></li><li><a href="sap-scenario.html">SAPの業務シナリオをテストする</a></li><li><a href="sap-change.html">SAPの変更とアップグレードのテスト</a></li><li><a href="mainframe-testing.html">メインフレームのテスト</a></li><li><a href="fl-2-3.html">FL 2.3 メンテナンステスト</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="db-procedures.html"><span>前へ</span>ストアドプロシージャとインデックスのテスト</a><a class="next" href="etl-design.html"><span>次へ</span>ETLのテストを設計する</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
 <nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">移行が難しい理由</a></li><li class="l2"><a href="#s2">進め方</a></li><li class="l2"><a href="#s3">1. 調べる（プロファイリング）</a></li><li class="l2"><a href="#s4">2. 対応表</a></li><li class="l2"><a href="#s5">3. 照合する</a></li><li class="l3"><a href="#s6">新しい画面で見る</a></li><li class="l2"><a href="#s7">4. リハーサル</a></li><li class="l2"><a href="#s8">5. 戻す準備</a></li><li class="l2"><a href="#s9">移行の方式</a></li><li class="l2"><a href="#s10">個人の情報</a></li><li class="l2"><a href="#s11">間違えやすい点</a></li><li class="l3"><a href="#s12">移行のプログラムが正常に終わったから、成功とする</a></li><li class="l3"><a href="#s13">きれいな試験用のデータだけで試す</a></li><li class="l2"><a href="#s14">練習</a></li><li class="l2"><a href="#s15">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>

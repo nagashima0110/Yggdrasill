@@ -32,7 +32,7 @@
 <h3 id="s3">起こりやすい問題</h3>
 <ul><li><strong>順番と重複</strong>：同じ知らせが2回届く、順番が逆になる</li><li><strong>少し遅れて正しくなる</strong>：予約した直後の一覧に、まだ出ない。どのくらい待てばよいかを決め、その時間の中で確かめる</li><li><strong>途中の失敗</strong>：予約はできたが、料金の登録に失敗した。取り消すのか、後でやり直すのか</li><li><strong>連鎖</strong>：通知が遅いだけで、予約の画面まで止まる</li><li><strong>版の混在</strong>：新しい料金サービスと、古い予約サービス</li></ul>
 <h2 id="s4">相手の代わりを用意する（サービス仮想化）</h2>
-<p>相手のサービスの代わりに、決めた応答を返すものを動かします。普段起こせない「遅い」「エラー」「変な応答」を作れます。使った応答が今の仕様と合っているかを、定期的に本物と比べます。</p>
+<p>相手のサービスの代わりに、決めたレスポンスを返すものを動かします。普段起こせない「遅い」「エラー」「変なレスポンス」を作れます。使ったレスポンスが今の仕様と合っているかを、定期的に本物と比べます。</p>
 <h2 id="s5">クラウドに特有の観点</h2>
 <div class="table"><table><thead><tr><th scope="col">観点</th><th scope="col">試すこと</th></tr></thead><tbody><tr><td>増える</td><td>負荷を上げ、台数が増えるまでの間のエラーと遅さ</td></tr><tr><td>減る</td><td>減らされるサーバーが、処理中の仕事を終えてから止まるか</td></tr><tr><td>上限</td><td>自動で増える数の上限、サービスの利用の制限</td></tr><tr><td>地域</td><td>1つの区画が止まったとき。データの置き場所の決まり</td></tr><tr><td>権限</td><td>保管場所が、<strong>誰からでも見える</strong>設定になっていないか</td></tr><tr><td>鍵</td><td>プログラムや設定に、鍵が書かれていないか</td></tr><tr><td>費用</td><td>消し忘れ。テストの環境が、夜も動いていないか</td></tr></tbody></table></div>
 <p>クラウドの会社が守る部分と、自分たちが守る部分は分かれています。設定とデータは、利用する側の責任です。</p>
@@ -60,7 +60,7 @@
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="test-type-list.html">テストの種類の一覧</a></li><li><a href="test-environment.html">テスト環境を管理する</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="reliability-testing.html"><span>前へ</span>信頼性と回復のテスト</a><a class="next" href="embedded-iot.html"><span>次へ</span>組み込みとIoTのテスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
 <nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">何が変わるか</a></li><li class="l2"><a href="#s2">小さなサービスの集まりを試す</a></li><li class="l3"><a href="#s3">起こりやすい問題</a></li><li class="l2"><a href="#s4">相手の代わりを用意する（サービス仮想化）</a></li><li class="l2"><a href="#s5">クラウドに特有の観点</a></li><li class="l2"><a href="#s6">負荷テストの前に</a></li><li class="l2"><a href="#s7">テスト環境を、その場で作る</a></li><li class="l2"><a href="#s8">借りるテスト（TaaS）</a></li><li class="l2"><a href="#s9">原因を追う仕組み</a></li><li class="l2"><a href="#s10">間違えやすい点</a></li><li class="l3"><a href="#s11">全部のサービスをそろえて、E2Eで確かめる</a></li><li class="l3"><a href="#s12">待ち時間を固定する</a></li><li class="l2"><a href="#s13">練習</a></li><li class="l2"><a href="#s14">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>

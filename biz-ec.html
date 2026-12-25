@@ -39,7 +39,7 @@
 <p>どちらが正しいかは、仕様で決まります。書かれていなければ、最初に質問します。</p>
 <h3 id="s6">試す値</h3>
 <ul><li>[ ] 送料が無料になる境目。5,000円以上なら、4,999円と5,000円。<strong>割引の前か、後か</strong></li><li>[ ] 割引が商品の金額より大きい → 0円。マイナスにならない</li><li>[ ] 10%と8%（軽減税率）の商品が混ざる。税率ごとに合計する</li><li>[ ] 端数の出る割引を、複数の商品に分ける。分けた合計が元の割引と同じ</li><li>[ ] カートに入れた後に、価格が変わった → どちらで買うか、知らせるか</li><li>[ ] クーポンの期限の、23:59 と 0:00</li><li>[ ] 1人1回のクーポンを、2つの画面で同時に使う</li></ul>
-<p>3つ目と4つ目を、コードで確かめる例です。</p>
+<p>4つ目を、コードで確かめる例です。</p>
 <pre><code>def split_discount(prices: list[int], discount: int) -&gt; list[int]:
     &quot;&quot;&quot;割引を、金額の割合で商品に分ける。端数は最後の商品で合わせる&quot;&quot;&quot;
     total = sum(prices)
@@ -79,7 +79,7 @@ assert sum(parts) == 100</code></pre>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="rpa-sap-tools.html"><span>前へ</span>RPAとSAPのツールを知る</a><a class="next" href="biz-payment.html"><span>次へ</span>決済のテスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
 <nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">この講座について</a></li><li class="l2"><a href="#s2">業務の流れ</a></li><li class="l2"><a href="#s3">危ない場所</a></li><li class="l2"><a href="#s4">金額の計算</a></li><li class="l3"><a href="#s5">決めておくこと</a></li><li class="l3"><a href="#s6">試す値</a></li><li class="l2"><a href="#s7">在庫</a></li><li class="l2"><a href="#s8">注文の状態</a></li><li class="l2"><a href="#s9">検索と表示</a></li><li class="l2"><a href="#s10">人の動き</a></li><li class="l2"><a href="#s11">混雑</a></li><li class="l2"><a href="#s12">返品、返金</a></li><li class="l2"><a href="#s13">法律に関わる表示</a></li><li class="l2"><a href="#s14">練習</a></li><li class="l2"><a href="#s15">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>

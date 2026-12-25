@@ -54,7 +54,7 @@
 <p>期待結果は、プログラムではなく仕様から求めます。</p>
 <h2 id="s8">4件で足りるか</h2>
 <p>足りません。この4件では、次の問題を見つけられません。</p>
-<ul><li>会員で4時間以上のとき、割引の順番が違う（組み合わせ。すべての道筋なら 1＋2×2＝5本）</li><li><code>hours &gt;= 4</code> を <code>hours &gt; 3.5</code> と書いた（境目の値）</li><li>人数が1人のとき（<code>or</code> の片側）</li><li><strong>必要な判定が、そもそも書かれていない</strong></li></ul>
+<ul><li>会員で4時間以上のとき、割引の順番が違う（組み合わせ。すべての道筋なら 1＋2×2＝5本）</li><li><code>hours &gt;= 4</code> を <code>hours &gt;= 3</code> と書いた（境目の値。3時間を試していない）</li><li>人数が1人のとき（<code>or</code> の片側）</li><li><strong>必要な判定が、そもそも書かれていない</strong></li></ul>
 <p>4番目が大切です。プログラムから考えるテストは、ないものに気づけません。仕様から考えた<a href="boundary-value-analysis.html">境界値分析</a>や<a href="decision-table-testing.html">デシジョンテーブルテスト</a>と組み合わせます。</p>
 <h2 id="s9">複雑度の使い方</h2>
 <div class="table"><table><thead><tr><th scope="col">複雑度</th><th scope="col">よく使われる目安</th></tr></thead><tbody><tr><td>1〜10</td><td>単純で、テストしやすい</td></tr><tr><td>11〜20</td><td>やや複雑。レビューを手厚くする</td></tr><tr><td>21〜50</td><td>複雑。分けることを考える</td></tr><tr><td>51以上</td><td>テストが非常に難しい</td></tr></tbody></table></div>
@@ -84,7 +84,7 @@
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="test-type-list.html">テストの種類の一覧</a></li><li><a href="whitebox-coverage.html">ホワイトボックステストの網羅基準</a></li><li><a href="static-review.html">静的テストとレビューの種類</a></li><li><a href="fl-4-3.html">FL 4.3 ホワイトボックステスト技法</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="performance-types.html"><span>前へ</span>性能テストの種類</a><a class="next" href="whitebox-coverage.html"><span>次へ</span>ホワイトボックステストの網羅基準</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
 <nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">どんなときに使うか</a></li><li class="l2"><a href="#s2">用語</a></li><li class="l2"><a href="#s3">例題：予約の判定</a></li><li class="l3"><a href="#s4">1. 点と矢印にする</a></li><li class="l3"><a href="#s5">2. 複雑度を計算する</a></li><li class="l3"><a href="#s6">3. 独立したパスを決める</a></li><li class="l3"><a href="#s7">4. 値と期待結果を決める</a></li><li class="l2"><a href="#s8">4件で足りるか</a></li><li class="l2"><a href="#s9">複雑度の使い方</a></li><li class="l2"><a href="#s10">間違えやすい点</a></li><li class="l3"><a href="#s11">数を下げるために、意味なく分ける</a></li><li class="l3"><a href="#s12">複雑度と同じ数のテストで十分と考える</a></li><li class="l3"><a href="#s13">通れない道筋を探し続ける</a></li><li class="l2"><a href="#s14">練習</a></li><li class="l2"><a href="#s15">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>

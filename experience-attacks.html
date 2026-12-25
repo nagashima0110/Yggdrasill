@@ -31,11 +31,11 @@
 <h2 id="s2">フォールト攻撃</h2>
 <p>起こりやすい誤りの一覧を作り、<strong>それが出るように狙って</strong>操作します。<a href="error-guessing.html">エラー推測</a>を、順序立てて行う方法です。</p>
 <ol><li>誤りの一覧を用意する（過去の不具合、下の表）</li><li>誤りごとに、出すための操作を決める</li><li>実行し、結果を一覧に書き足す</li></ol>
-<div class="table"><table><thead><tr><th scope="col">狙う所</th><th scope="col">攻撃の例</th></tr></thead><tbody><tr><td>入力</td><td>空、空白だけ、最大の長さ＋1、絵文字、0、マイナス</td></tr><tr><td>画面</td><td>連打、戻る、2つのタブで同じ予約を変更</td></tr><tr><td>保存</td><td>途中で通信を切る、同じ番号で2回登録</td></tr><tr><td>日時</td><td>月末、うるう日、日付をまたぐ予約</td></tr><tr><td>つなぐ相手</td><td>遅い応答、空の応答、知らない項目</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">狙う所</th><th scope="col">攻撃の例</th></tr></thead><tbody><tr><td>入力</td><td>空、空白だけ、最大の長さ＋1、絵文字、0、マイナス</td></tr><tr><td>画面</td><td>連打、戻る、2つのタブで同じ予約を変更</td></tr><tr><td>保存</td><td>途中で通信を切る、同じ番号で2回登録</td></tr><tr><td>日時</td><td>月末、うるう日、日付をまたぐ予約</td></tr><tr><td>つなぐ相手</td><td>遅いレスポンス、空のレスポンス、知らない項目</td></tr></tbody></table></div>
 <p>自分が許可された、テスト用の環境で行います。</p>
 <h2 id="s3">フォールト挿入</h2>
 <p><strong>わざと故障や誤りを入れて</strong>、見つける仕組みや守る仕組みが働くかを確かめます。目的は2つあります。</p>
-<div class="table"><table><thead><tr><th scope="col">目的</th><th scope="col">入れるもの</th><th scope="col">確かめること</th></tr></thead><tbody><tr><td>製品の守りを確かめる</td><td>通信の切断、エラーの応答</td><td>正しいエラー表示、データが壊れない</td></tr><tr><td><strong>自動テスト自体</strong>を確かめる</td><td>プログラムの小さな誤り</td><td>テストが失敗して知らせるか</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">目的</th><th scope="col">入れるもの</th><th scope="col">確かめること</th></tr></thead><tbody><tr><td>製品の守りを確かめる</td><td>通信の切断、エラーのレスポンス</td><td>正しいエラー表示、データが壊れない</td></tr><tr><td><strong>自動テスト自体</strong>を確かめる</td><td>プログラムの小さな誤り</td><td>テストが失敗して知らせるか</td></tr></tbody></table></div>
 <pre><code>def price(hours):
     return hours * 1500
 
@@ -64,7 +64,7 @@ print(&quot;よいテスト:&quot;, &quot;見つけた&quot; if not better_test(
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="fl-4-4.html">FL 4.4 経験ベースのテスト技法</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="test-architecture-methods.html"><span>前へ</span>テストの組み立て方（VSTeP、ゆもつよメソッド）</a><a class="next" href="test-case.html"><span>次へ</span>テストケースの作成</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
 <nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">テストツアー</a></li><li class="l2"><a href="#s2">フォールト攻撃</a></li><li class="l2"><a href="#s3">フォールト挿入</a></li><li class="l2"><a href="#s4">間違えやすい点</a></li><li class="l3"><a href="#s5">入れた誤りを戻し忘れる</a></li><li class="l2"><a href="#s6">練習</a></li><li class="l2"><a href="#s7">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>

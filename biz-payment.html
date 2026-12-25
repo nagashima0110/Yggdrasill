@@ -37,7 +37,7 @@
 <div class="table"><table><thead><tr><th scope="col">種類</th><th scope="col">例</th><th scope="col">期待する動き</th></tr></thead><tbody><tr><td>成功</td><td>－</td><td>注文が確定する</td></tr><tr><td>断られた</td><td>残高の不足、期限切れ</td><td>注文しない。別の方法を案内。理由を詳しく出しすぎない</td></tr><tr><td>本人の確認に失敗</td><td>3Dセキュア</td><td>注文しない</td></tr><tr><td>利用者がやめた</td><td>戻るボタン、画面を閉じる</td><td>注文は「支払待ち」のまま。後で取り消される</td></tr><tr><td><strong>結果が分からない</strong></td><td>時間切れ</td><td>決済会社に問い合わせて、決める</td></tr></tbody></table></div>
 <p>最後が最も難しく、最も大切です。「時間切れ＝失敗」として、もう一度支払わせると、二重の請求になります。</p>
 <h2 id="s4">時間切れをテストする</h2>
-<ol><li>お店から決済会社への通信を、応答の前で切る（テスト用の偽物を使う。<a href="test-double.html">テストダブル</a>）。</li><li>決済会社では<strong>成功</strong>していたとする。</li><li>お店の画面は「確認しています」と示す。「失敗しました」としない。</li><li>しばらくして、問い合わせか通知で、注文が確定する。</li><li>利用者がもう一度押しても、請求は1回。</li></ol>
+<ol><li>お店から決済会社への通信を、レスポンスの前で切る（テスト用の偽物を使う。<a href="test-double.html">テストダブル</a>）。</li><li>決済会社では<strong>成功</strong>していたとする。</li><li>お店の画面は「確認しています」と示す。「失敗しました」としない。</li><li>しばらくして、問い合わせか通知で、注文が確定する。</li><li>利用者がもう一度押しても、請求は1回。</li></ol>
 <h3 id="s5">同じ請求を2回しない</h3>
 <p>リクエストに、注文ごとの決まった番号（べき等キー）を付けます。</p>
 <pre><code>class FakeGateway:
@@ -86,7 +86,7 @@ assert first == second and gateway.charged == 5000</code></pre>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="biz-ec.html">ECサイトのテスト</a></li><li><a href="biz-pos.html">小売とPOSレジのテスト</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="biz-ec.html"><span>前へ</span>ECサイトのテスト</a><a class="next" href="biz-banking.html"><span>次へ</span>銀行システムのテスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
 <nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">登場する人と流れ</a></li><li class="l2"><a href="#s2">つなぎ方の種類</a></li><li class="l2"><a href="#s3">結果の種類</a></li><li class="l2"><a href="#s4">時間切れをテストする</a></li><li class="l3"><a href="#s5">同じ請求を2回しない</a></li><li class="l2"><a href="#s6">通知（Webhook）</a></li><li class="l2"><a href="#s7">金額</a></li><li class="l2"><a href="#s8">照合</a></li><li class="l2"><a href="#s9">安全</a></li><li class="l2"><a href="#s10">本番での最後の確認</a></li><li class="l2"><a href="#s11">練習</a></li><li class="l2"><a href="#s12">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>

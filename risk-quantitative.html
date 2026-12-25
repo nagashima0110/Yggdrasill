@@ -48,22 +48,22 @@ print(f&quot;19日以内に終わる確率 {sum(d &lt;= 19 for d in days) / len(
 <h2 id="s3">デシジョンツリー分析</h2>
 <p>選べる道と、その先で起こることを木の形に書き、<strong>期待値</strong>（確率 × 結果の合計）で比べます。</p>
 <blockquote><p>自動テストのツールを選ぶ。うまくいけば100万円分の時間が浮く。</p>
-<p><strong>買う</strong>：費用30万円。成功70％で100万円、失敗30％で10万円 → 70＋3−30＝<strong>43万円</strong></p>
-<p><strong>作る</strong>：費用10万円。成功50％で100万円、失敗50％で0円 → 50＋0−10＝<strong>40万円</strong></p></blockquote>
+<p><strong>買う</strong>：費用30万円。成功70%で100万円、失敗30%で10万円 → 70＋3−30＝<strong>43万円</strong></p>
+<p><strong>作る</strong>：費用10万円。成功50%で100万円、失敗50%で0円 → 50＋0−10＝<strong>40万円</strong></p></blockquote>
 <p>差はわずかです。成功の確率を少し変えるだけで逆になります。このときは、期待値ではなく<strong>失敗したときに耐えられるか</strong>で決めます。</p>
 <p>テスト技法の<a href="decision-table-testing.html">デシジョンテーブルテスト</a>とは、名前が似た別のものです。</p>
 <h2 id="s4">間違えやすい点</h2>
 <h3 id="s5">細かい数字を信じすぎる</h3>
 <p>入力が推測なら、「22.4日」の小数には意味がありません。入力を1割変えて、結論が変わるかを確かめます。</p>
 <h2 id="s6">練習</h2>
-<p>上の「作る」の成功の確率が60％だったら、期待値はいくらですか。どちらを選びますか。</p>
-<details><summary>答えを見る</summary><p>100×0.6−10＝<strong>50万円</strong>です。「買う」の43万円より大きくなります。確率が10％違うだけで結論が変わるので、小さな試作で成功の見込みを確かめてから決めるのがよい方法です。</p></details>
+<p>上の「作る」の成功の確率が60%だったら、期待値はいくらですか。どちらを選びますか。</p>
+<details><summary>答えを見る</summary><p>100×0.6−10＝<strong>50万円</strong>です。「買う」の43万円より大きくなります。確率が10%違うだけで結論が変わるので、小さな試作で成功の見込みを確かめてから決めるのがよい方法です。</p></details>
 <h2 id="s7">次に学ぶこと</h2>
 <ul><li>段階で並べる：<a href="probability-impact-matrix.html">確率・影響度マトリックス</a></li><li>小さく試して選ぶ：<a href="automation-tool-types.html">自動化ツールの種類と選び方</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="risk-identification.html">リスクを洗い出す方法</a></li><li><a href="quality-cost.html">品質の費用と効果を計算する</a></li><li><a href="fl-5-2b.html">FL 5.2 プロダクトリスクの分析とコントロール</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="evm.html"><span>前へ</span>進み具合と費用を数字で見る（EVM）</a><a class="next" href="change-baseline.html"><span>次へ</span>変更を管理する仕組みと監査</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
 <nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">いつ使うか</a></li><li class="l2"><a href="#s2">モンテカルロ・シミュレーション</a></li><li class="l2"><a href="#s3">デシジョンツリー分析</a></li><li class="l2"><a href="#s4">間違えやすい点</a></li><li class="l3"><a href="#s5">細かい数字を信じすぎる</a></li><li class="l2"><a href="#s6">練習</a></li><li class="l2"><a href="#s7">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>

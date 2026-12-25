@@ -27,12 +27,12 @@
 <h2 id="s1">4つの「網羅」</h2>
 <div class="table"><table><thead><tr><th scope="col">網羅</th><th scope="col">数えるもの</th><th scope="col">何が分かるか</th></tr></thead><tbody><tr><td>要求カバレッジ</td><td>テストが結び付いた要求の割合</td><td>手を付けていない要求</td></tr><tr><td>組み合わせカバレッジ</td><td>出てきた値の組の割合</td><td>試していない組</td></tr><tr><td>Nスイッチカバレッジ</td><td>続けて起こる状態の動き</td><td>順番の問題</td></tr><tr><td>MC/DCカバレッジ</td><td>結果を単独で変えた条件</td><td>条件の書き間違い</td></tr></tbody></table></div>
 <h2 id="s2">要求カバレッジ</h2>
-<blockquote><p>要求が20個、テストケースと結び付いたものが18個なら、18÷20＝<strong>90％</strong></p></blockquote>
-<p>「結び付いた」だけでは十分ではありません。1つの要求に正常の1件しかなければ、数字は100％でも異常は確かめていません。合格した要求の割合も、分けて数えます。</p>
+<blockquote><p>要求が20個、テストケースと結び付いたものが18個なら、18÷20＝<strong>90%</strong></p></blockquote>
+<p>「結び付いた」だけでは十分ではありません。1つの要求に正常の1件しかなければ、数字は100%でも異常は確かめていません。合格した要求の割合も、分けて数えます。</p>
 <h2 id="s3">組み合わせカバレッジ</h2>
 <p>2つの因子の値の組が、全部で何組あり、何組を試したかを数えます。</p>
-<blockquote><p>部屋（A、B）× 支払い（請求、カード、現金）は6組。4組を試したら、4÷6＝約67％</p></blockquote>
-<p>全部の2つの因子で100％にするのが<a href="pairwise-testing.html">ペアワイズ法</a>です。3つの因子の組まで見る場合は、件数が大きく増えます。</p>
+<blockquote><p>部屋（A、B）× 支払い（請求、カード、現金）は6組。4組を試したら、4÷6＝約67%</p></blockquote>
+<p>全部の2つの因子で100%にするのが<a href="pairwise-testing.html">ペアワイズ法</a>です。3つの因子の組まで見る場合は、件数が大きく増えます。</p>
 <h2 id="s4">Nスイッチカバレッジ</h2>
 <p>状態の動きを、<strong>何回続けて</strong>確かめるかの基準です。</p>
 <ul><li>0スイッチ：動き1つずつ</li><li>1スイッチ：続けて起こる2つの動き</li><li>Nスイッチ：続けて起こるN＋1個の動き</li></ul>
@@ -59,7 +59,7 @@ for i, name in enumerate(names):
 # 招待券 の効き目を示す組: 4 と 3</code></pre>
 <p>条件が3つなら、全部の組み合わせは8件ですが、MC/DCは4件です。条件がn個のとき、少なくともn＋1件必要です。</p>
 <h2 id="s6">間違えやすい点</h2>
-<h3 id="s7">100％なら、不具合がないと思う</h3>
+<h3 id="s7">100%なら、不具合がないと思う</h3>
 <p>網羅は「通った」ことを示すだけです。書かれていない処理（作り忘れ）は、プログラムの網羅では見つかりません。要求の網羅と一緒に使います。</p>
 <h2 id="s8">練習</h2>
 <p>条件が「管理者 または 予約した本人」のとき、MC/DCを満たす最も少ないテストを書いてください。</p>
@@ -70,8 +70,8 @@ for i, name in enumerate(names):
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="cause-effect-graph.html">原因結果グラフとCFD法</a></li><li><a href="fl-4-2-4.html">FL 4.2.4 状態遷移テスト</a></li><li><a href="fl-4-3.html">FL 4.3 ホワイトボックステスト技法</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="cause-effect-graph.html"><span>前へ</span>原因結果グラフとCFD法</a><a class="next" href="classification-tree.html"><span>次へ</span>クラシフィケーションツリーとラルフチャート</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">4つの「網羅」</a></li><li class="l2"><a href="#s2">要求カバレッジ</a></li><li class="l2"><a href="#s3">組み合わせカバレッジ</a></li><li class="l2"><a href="#s4">Nスイッチカバレッジ</a></li><li class="l2"><a href="#s5">MC/DCカバレッジ</a></li><li class="l2"><a href="#s6">間違えやすい点</a></li><li class="l3"><a href="#s7">100％なら、不具合がないと思う</a></li><li class="l2"><a href="#s8">練習</a></li><li class="l2"><a href="#s9">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">4つの「網羅」</a></li><li class="l2"><a href="#s2">要求カバレッジ</a></li><li class="l2"><a href="#s3">組み合わせカバレッジ</a></li><li class="l2"><a href="#s4">Nスイッチカバレッジ</a></li><li class="l2"><a href="#s5">MC/DCカバレッジ</a></li><li class="l2"><a href="#s6">間違えやすい点</a></li><li class="l3"><a href="#s7">100%なら、不具合がないと思う</a></li><li class="l2"><a href="#s8">練習</a></li><li class="l2"><a href="#s9">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>

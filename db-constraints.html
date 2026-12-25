@@ -58,7 +58,7 @@ ROLLBACK;
 SELECT status FROM reservations WHERE id = 3;</code></pre>
 <p><code>ROLLBACK</code> で戻るので、最後は元の <code>active</code> です。もし <code>COMMIT</code> にすると、<strong>取り消しだけが残ります</strong>。SQLite などでは、1つの文が失敗しても、トランザクション全体が自動で戻るとは限らないからです。プログラムが失敗を見て <code>ROLLBACK</code> しているかを確かめます。</p>
 <h3 id="s4">失敗を起こす方法</h3>
-<div class="table"><table><thead><tr><th scope="col">方法</th><th scope="col">例</th></tr></thead><tbody><tr><td>後の処理が必ず失敗するデータを使う</td><td>移す先の会議室を、使えない状態にする</td></tr><tr><td>外部の応答をエラーにする</td><td><a href="test-double.html">テストダブル</a>で、支払いの失敗を返す</td></tr><tr><td>途中で止める</td><td>開発担当に、2つの処理の間で止まる設定を作ってもらう</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">方法</th><th scope="col">例</th></tr></thead><tbody><tr><td>後の処理が必ず失敗するデータを使う</td><td>移す先の会議室を、使えない状態にする</td></tr><tr><td>外部のレスポンスをエラーにする</td><td><a href="test-double.html">テストダブル</a>で、支払いの失敗を返す</td></tr><tr><td>途中で止める</td><td>開発担当に、2つの処理の間で止まる設定を作ってもらう</td></tr></tbody></table></div>
 <p>失敗の後に、<strong>表のすべて</strong>が元のままかを見ます。予約は戻ったのに、通知や記録だけ残ることがあります。</p>
 <h3 id="s5">4つの性質（ACID）</h3>
 <div class="table"><table><thead><tr><th scope="col">性質</th><th scope="col">意味</th><th scope="col">確かめ方</th></tr></thead><tbody><tr><td>原子性</td><td>全部か、何もなしか</td><td>途中で失敗させる</td></tr><tr><td>一貫性</td><td>決まりを破った状態で終わらない</td><td>制約を破る</td></tr><tr><td>独立性</td><td>同時の処理が、互いに邪魔しない</td><td>2つの接続で試す</td></tr><tr><td>永続性</td><td>終わったものは消えない</td><td>直後に、サーバーを再起動する</td></tr></tbody></table></div>
@@ -106,7 +106,7 @@ print(db.execute(&quot;SELECT people, hour, version FROM r&quot;).fetchone())   
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="learning-paths.html">役割別の学習順</a></li><li><a href="concurrency-testing.html">同時実行のテスト</a></li><li><a href="db-practice.html">練習用データベースで誤りを探す</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="db-practice.html"><span>前へ</span>練習用データベースで誤りを探す</a><a class="next" href="db-procedures.html"><span>次へ</span>ストアドプロシージャとインデックスのテスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
 <nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">制約を試す</a></li><li class="l3"><a href="#s2">制約のテストの観点</a></li><li class="l2"><a href="#s3">トランザクション：全部か、何もなしか</a></li><li class="l3"><a href="#s4">失敗を起こす方法</a></li><li class="l3"><a href="#s5">4つの性質（ACID）</a></li><li class="l2"><a href="#s6">同時の更新</a></li><li class="l3"><a href="#s7">失われる更新</a></li><li class="l3"><a href="#s8">二重の予約</a></li><li class="l3"><a href="#s9">デッドロック</a></li><li class="l2"><a href="#s10">時刻と文字</a></li><li class="l2"><a href="#s11">間違えやすい点</a></li><li class="l3"><a href="#s12">画面で防いでいるから、十分と考える</a></li><li class="l3"><a href="#s13">1人で順に試して、同時の動きを確かめたと考える</a></li><li class="l2"><a href="#s14">練習</a></li><li class="l2"><a href="#s15">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>

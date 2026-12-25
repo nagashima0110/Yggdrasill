@@ -28,14 +28,14 @@
 <p>文書を作ることより、次の3つを<strong>始める前に合意する</strong>ことが目的です。</p>
 <ul><li>何を確かめ、何を確かめないか</li><li>いつ、何がそろえば終わりか</li><li>うまくいかないとき、どうするか</li></ul>
 <h2 id="s2">似た文書との違い</h2>
-<div class="table"><table><thead><tr><th scope="col">文書</th><th scope="col">範囲</th><th scope="col">書くこと</th><th scope="col">変わる頻度</th></tr></thead><tbody><tr><td>テスト方針</td><td>会社、部門</td><td>テストの目的と考え方</td><td>数年に1度</td></tr><tr><td>テスト戦略</td><td>部門、製品</td><td>段階の分け方、使う技法、自動化の考え方</td><td>年に1度ほど</td></tr><tr><td>テスト計画書</td><td>1つの案件、1つの段階</td><td>今回の範囲、日程、体制</td><td>案件ごと。途中でも直す</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">文書</th><th scope="col">範囲</th><th scope="col">書くこと</th><th scope="col">変わる頻度</th></tr></thead><tbody><tr><td>テスト方針</td><td>会社、部門</td><td>テストの目的と考え方</td><td>数年に1度</td></tr><tr><td>テスト戦略</td><td>部門、製品</td><td>段階の分け方、よく使う技法の候補、自動化の考え方</td><td>年に1度ほど</td></tr><tr><td>テスト計画書</td><td>1つの案件、1つの段階</td><td>今回の範囲、日程、体制</td><td>案件ごと。途中でも直す</td></tr></tbody></table></div>
 <p>小さな案件では、戦略の内容を計画書の「進め方」に書けば十分です。</p>
 <h2 id="s3">計画書の3つの分け方</h2>
 <p>大きな案件では、1冊にまとめず、分けて書きます。</p>
 <div class="table"><table><thead><tr><th scope="col">種類</th><th scope="col">書くこと</th><th scope="col">例</th></tr></thead><tbody><tr><td>全体の計画（マスターテスト計画）</td><td>段階どうしの分担、全体の日程、共通の条件</td><td>単体から受け入れまでの全体図</td></tr><tr><td>段階ごとの計画</td><td>その段階の範囲、環境、始める条件と終える条件</td><td>システムテスト計画書</td></tr><tr><td>種類ごとの計画</td><td>専門の準備が要るもの</td><td>性能テスト計画書、移行テスト計画書</td></tr></tbody></table></div>
 <p>全体の計画では、「権限の組み合わせは結合テストで全部、システムテストでは代表だけ」のように、<strong>重なりと抜け</strong>を先に決めます。下の計画は全体に書いたことを写さず、参照します。写すと、片方だけが古くなります。</p>
 <h2 id="s4">作る順番</h2>
-<ol><li><strong>製品を知る。</strong> 誰が何のために使うか。前回、何が問題になったか。</li><li><strong>目的を決める。</strong> 「公開してよいかを判断する」だけでなく、何が分かればよいかを書く。</li><li><strong>範囲を決める。</strong> 含めるもの、含めないもの、その理由。</li><li><strong>リスクを調べ、力の配分を決める。</strong>（<a href="risk-based-testing.html">リスクベースドテスト</a>）</li><li><strong>進め方を決める。</strong> 段階、技法、自動化。</li><li><strong>始める条件、終える条件、止める条件を決める。</strong></li><li><strong>必要なものを決める。</strong> 人、環境、データ、ツール。</li><li><strong>見積もり、日程にする。</strong>（<a href="test-estimation.html">テストの見積り</a>、<a href="gantt-chart.html">ガントチャート</a>）</li><li><strong>関係者と読み合わせ、合意する。</strong></li></ol>
+<ol><li><strong>製品を知る。</strong> 誰が何のために使うか。前回、何が問題になったか。</li><li><strong>目的を決める。</strong> 「公開してよいかを判断する」だけでなく、何が分かればよいかを書く。</li><li><strong>範囲を決める。</strong> 含めるもの、含めないもの、その理由。</li><li><strong>リスクを調べ、力の配分を決める。</strong>（<a href="risk-based-testing.html">リスクベースドテスト</a>）</li><li><strong>進め方を決める。</strong> 段階の分け方、中心になりそうな技法の見込み、自動化。どの条件にどの技法を使うかは、計画ではなく<a href="test-process.html">詳細設計</a>で決める。</li><li><strong>始める条件、終える条件、止める条件を決める。</strong></li><li><strong>必要なものを決める。</strong> 人、環境、データ、ツール。</li><li><strong>見積もり、日程にする。</strong>（<a href="test-estimation.html">テストの見積り</a>、<a href="gantt-chart.html">ガントチャート</a>）</li><li><strong>関係者と読み合わせ、合意する。</strong></li></ol>
 <p>8から始めると、「この日までに終わる範囲」が目的になってしまいます。</p>
 <h2 id="s5">記入例：会議室予約 1.4 のシステムテスト</h2>
 <h3 id="s6">1. 目的</h3>
@@ -43,9 +43,9 @@
 <h3 id="s7">2. 範囲</h3>
 <div class="table"><table><thead><tr><th scope="col">対象</th><th scope="col">内容</th><th scope="col">理由</th></tr></thead><tbody><tr><td>含める</td><td>毎週の予約の登録、変更、取り消し</td><td>新しい機能</td></tr><tr><td>含める</td><td>通常の予約、料金の計算</td><td>同じ処理を使う</td></tr><tr><td>含める</td><td>Edge、Chrome の最新版</td><td>社内の標準</td></tr><tr><td>含めない</td><td>管理者の利用者登録</td><td>変更がなく、影響もない（開発担当と確認済み）</td></tr><tr><td>含めない</td><td>負荷</td><td>利用者の数は変わらない。前回の結果を使う</td></tr></tbody></table></div>
 <h3 id="s8">3. リスクと重点</h3>
-<div class="table"><table><thead><tr><th scope="col">リスク</th><th scope="col">大きさ</th><th scope="col">対応</th></tr></thead><tbody><tr><td>祝日や年末をまたぐ予約の日付がずれる</td><td>高</td><td>日付の組み合わせを重点的に試す。全体の30%の時間を使う</td></tr><tr><td>途中の1回だけ取り消すと、全部消える</td><td>高</td><td>状態遷移テスト。初日に行う</td></tr><tr><td>既存の予約の一覧が遅くなる</td><td>中</td><td>1年分のデータで表示の時間を測る</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">リスク</th><th scope="col">大きさ</th><th scope="col">対応</th></tr></thead><tbody><tr><td>祝日や年末をまたぐ予約の日付がずれる</td><td>高</td><td>日付の組み合わせを重点的に試す。全体の30%の時間を使う</td></tr><tr><td>途中の1回だけ取り消すと、全部消える</td><td>高</td><td>取り消しの前後の状態を重点的に試す。初日に行う</td></tr><tr><td>既存の予約の一覧が遅くなる</td><td>中</td><td>1年分のデータで表示の時間を測る</td></tr></tbody></table></div>
 <h3 id="s9">4. 進め方</h3>
-<ul><li>仕様の読み合わせで、テスト条件を先に確認する。</li><li>日付は<a href="boundary-value-analysis.html">境界値分析</a>、変更と取り消しは<a href="state-transition-testing.html">状態遷移テスト</a>、残りの2日で<a href="exploratory-testing.html">探索的テスト</a>を行う。</li><li>既存の予約は自動の回帰テスト（85件）を毎日動かす。</li></ul>
+<ul><li>仕様の読み合わせで、テスト条件を先に確認する。</li><li>技法の見込みは、日付が<a href="boundary-value-analysis.html">境界値分析</a>、変更と取り消しが<a href="state-transition-testing.html">状態遷移テスト</a>。工数を見積もるための見込みで、条件ごとの技法は詳細設計で決める。</li><li>残りの2日で<a href="exploratory-testing.html">探索的テスト</a>を行う。</li><li>既存の予約は自動の回帰テスト（85件）を毎日動かす。</li></ul>
 <h3 id="s10">5. 条件</h3>
 <div class="table"><table><thead><tr><th scope="col">種類</th><th scope="col">条件</th></tr></thead><tbody><tr><td>始める</td><td>スモークテストに合格。環境に1年分のデータがある</td></tr><tr><td>終える</td><td>優先度「高」を100%、「中」を95%以上実行。重大な不具合が0件。残りの不具合を、責任者が了承</td></tr><tr><td>止める</td><td>スモークテストの失敗、または実行の3割以上が、同じ原因で進められない</td></tr><tr><td>再開する</td><td>原因を直した版で、スモークテストに合格</td></tr></tbody></table></div>
 <h3 id="s11">6. 体制</h3>
@@ -76,7 +76,7 @@
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="learning-paths.html">役割別の学習順</a></li><li><a href="quiz-basics.html">理解度チェック：テストの基礎と技法</a></li><li><a href="test-process.html">テストプロセス</a></li><li><a href="test-documents.html">テスト文書のひな形集</a></li><li><a href="test-strategy.html">テスト戦略とテスト計画の違い</a></li><li><a href="test-team.html">テストチームを作る</a></li><li><a href="agile-regression.html">アジャイルでの回帰テストと役割</a></li><li><a href="fl-5-1a.html">FL 5.1 テスト計画と計画への貢献</a></li><li><a href="fl-5-1b.html">FL 5.1.3 開始基準と終了基準</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="power-interest-grid.html"><span>前へ</span>権力・関心度グリッド</a><a class="next" href="test-strategy.html"><span>次へ</span>テスト戦略とテスト計画の違い</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
 <nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">計画書は何のためにあるか</a></li><li class="l2"><a href="#s2">似た文書との違い</a></li><li class="l2"><a href="#s3">計画書の3つの分け方</a></li><li class="l2"><a href="#s4">作る順番</a></li><li class="l2"><a href="#s5">記入例：会議室予約 1.4 のシステムテスト</a></li><li class="l3"><a href="#s6">1. 目的</a></li><li class="l3"><a href="#s7">2. 範囲</a></li><li class="l3"><a href="#s8">3. リスクと重点</a></li><li class="l3"><a href="#s9">4. 進め方</a></li><li class="l3"><a href="#s10">5. 条件</a></li><li class="l3"><a href="#s11">6. 体制</a></li><li class="l3"><a href="#s12">7. 日程</a></li><li class="l3"><a href="#s13">8. 報告</a></li><li class="l2"><a href="#s14">良い計画書かを確かめる</a></li><li class="l2"><a href="#s15">日程が短くなったときの答え方</a></li><li class="l2"><a href="#s16">間違えやすい点</a></li><li class="l3"><a href="#s17">前の計画書の名前だけを変える</a></li><li class="l3"><a href="#s18">1回で完成させようとする</a></li><li class="l3"><a href="#s19">修正の期間を0にする</a></li><li class="l2"><a href="#s20">練習</a></li><li class="l2"><a href="#s21">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>

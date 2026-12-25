@@ -32,10 +32,10 @@
 <p>上の行に条件、下の行に動作を書き、<strong>1列が1つの決まり（ルール）</strong>です。</p>
 <p>条件が真と偽だけの表を<strong>制限指定</strong>、範囲や種類などいくつもの値を取る表を<strong>拡張指定</strong>と呼びます。</p>
 <h2 id="s3">例題：会議室の割引</h2>
-<blockquote><p>会員は平日に使うと10％引き。会員はクーポンを使うと500円引き。クーポンは会員だけが持てる</p></blockquote>
+<blockquote><p>会員は平日に使うと10%引き。会員はクーポンを使うと500円引き。クーポンは会員だけが持てる</p></blockquote>
 <p>条件が3つなので、2×2×2で8列です。</p>
-<div class="table"><table><thead><tr><th scope="col"></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead><tbody><tr><td>会員</td><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><td>平日</td><td>T</td><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td><td>F</td><td>F</td></tr><tr><td>クーポン</td><td>T</td><td>F</td><td>T</td><td>F</td><td>N/A</td><td>F</td><td>N/A</td><td>F</td></tr><tr><td>10％引き</td><td>X</td><td>X</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>500円引き</td><td>X</td><td></td><td>X</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
-<ul><li>5と7は、「会員でない人がクーポンを持つ」列です。<strong>起こりえない</strong>ので、クーポンの欄をN/Aとしました。取り除くと6列です</li><li>6と8は、どちらも割引なしです。平日かどうかが結果に関係しないので、「会員F、平日-、クーポンF」の1列にまとめられます（最小化）。最小化の決まった手順は、試験の範囲外です</li><li>1の列で「10％引きと500円引きの、どちらを先に計算するか」という<strong>仕様の穴</strong>が見つかります</li></ul>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead><tbody><tr><td>会員</td><td>T</td><td>T</td><td>T</td><td>T</td><td>F</td><td>F</td><td>F</td><td>F</td></tr><tr><td>平日</td><td>T</td><td>T</td><td>F</td><td>F</td><td>T</td><td>T</td><td>F</td><td>F</td></tr><tr><td>クーポン</td><td>T</td><td>F</td><td>T</td><td>F</td><td>N/A</td><td>F</td><td>N/A</td><td>F</td></tr><tr><td>10%引き</td><td>X</td><td>X</td><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><td>500円引き</td><td>X</td><td></td><td>X</td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+<ul><li>5と7は、「会員でない人がクーポンを持つ」列です。<strong>起こりえない</strong>ので、クーポンの欄をN/Aとしました。取り除くと6列です</li><li>6と8は、どちらも割引なしです。平日かどうかが結果に関係しないので、「会員F、平日-、クーポンF」の1列にまとめられます（最小化）。最小化の決まった手順は、試験の範囲外です</li><li>1の列で「10%引きと500円引きの、どちらを先に計算するか」という<strong>仕様の穴</strong>が見つかります</li></ul>
 <p>起こりえない組み合わせでも、「画面を使わずに直接送られたら」という心配は残ります。別のテストとして考えます。</p>
 <h2 id="s4">カバレッジ</h2>
 <blockquote><p>カバレッジ ＝ 通した列の数 ÷ <strong>実行可能な</strong>列の総数 × 100</p></blockquote>
@@ -46,10 +46,10 @@
 <h3 id="s7">問題1（FL-4.2.3）</h3>
 <blockquote><p>上の「会議室の割引」について、担当者は次の3件を行った。(ア) 会員が、平日にクーポンを使う。(イ) 会員が、休日にクーポンなしで使う。(ウ) 会員でない人が、平日にクーポンなしで使う。</p></blockquote>
 <p>最小化する前の表で、起こりえない列を除いたときのカバレッジはどれですか。</p>
-<ul><li>A. 37.5％</li><li>B. 50％</li><li>C. 60％</li><li>D. 100％</li></ul>
+<ul><li>A. 37.5%</li><li>B. 50%</li><li>C. 60%</li><li>D. 100%</li></ul>
 <details><summary>答えと理由</summary><p><strong>正解：B</strong></p>
-<p>通したのは1、4、6の3列です。実行可能な列は6つなので、3 ÷ 6 ＝ 50％です。</p>
-<ul><li>A：3 ÷ 8です。起こりえない列を、分母に入れています。</li><li>C：6と8を1列にまとめた、最小化した後の表（5列）で数えています。</li><li>D：動作の種類や、会員と会員以外の両方を通したことは、100％の根拠になりません。</li></ul></details>
+<p>通したのは1、4、6の3列です。実行可能な列は6つなので、3 ÷ 6 ＝ 50%です。</p>
+<ul><li>A：3 ÷ 8です。起こりえない列を、分母に入れています。</li><li>C：6と8を1列にまとめた、最小化した後の表（5列）で数えています。</li><li>D：動作の種類や、会員と会員以外の両方を通したことは、100%の根拠になりません。</li></ul></details>
 <h3 id="s8">問題2（FL-4.2.3）</h3>
 <blockquote><p>建物の入口の決まりを、次の表にまとめた。</p>
 <div class="table"><table><thead><tr><th scope="col"></th><th scope="col">R1</th><th scope="col">R2</th><th scope="col">R3</th><th scope="col">R4</th></tr></thead><tbody><tr><td>社員証が有効</td><td>T</td><td>T</td><td>T</td><td>F</td></tr><tr><td>7時〜20時の間</td><td>T</td><td>F</td><td>F</td><td>-</td></tr><tr><td>夜間の許可がある</td><td>-</td><td>T</td><td>F</td><td>-</td></tr><tr><td>扉を開ける</td><td>X</td><td>X</td><td></td><td></td></tr><tr><td>時刻を記録する</td><td></td><td>X</td><td></td><td></td></tr><tr><td>警備員に知らせる</td><td></td><td></td><td>X</td><td></td></tr></tbody></table></div>

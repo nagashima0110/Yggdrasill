@@ -41,7 +41,7 @@
 <div class="table"><table><thead><tr><th scope="col">時</th><th scope="col">入れるもの</th></tr></thead><tbody><tr><td>設計</td><td><a href="threat-modeling.html">脅威モデリング</a></td></tr><tr><td>書くとき</td><td>鍵の書き込みを見つける検査</td></tr><tr><td>組み立て</td><td>プログラムの検査（SAST）、部品の検査</td></tr><tr><td>テスト環境</td><td>動かして調べる検査（DAST）</td></tr><tr><td>公開後</td><td>見張り、部品の新しい弱点の通知</td></tr></tbody></table></div>
 <p>一度に全部を入れると、知らせが多すぎて誰も見なくなります。最初は<strong>重大で、確実なもの</strong>だけで止め、少しずつ増やします。</p>
 <h2 id="s5">診断結果の傾向分析</h2>
-<p>何回分かの結果を並べ、くり返す問題を見つけます。</p>
+<p>何回分かの結果を並べ、繰り返す問題を見つけます。</p>
 <div class="table"><table><thead><tr><th scope="col">種類</th><th scope="col">前々回</th><th scope="col">前回</th><th scope="col">今回</th></tr></thead><tbody><tr><td>権限の確認の漏れ</td><td>4</td><td>5</td><td>4</td></tr><tr><td>古い部品</td><td>9</td><td>4</td><td>1</td></tr><tr><td>設定の誤り</td><td>3</td><td>3</td><td>2</td></tr></tbody></table></div>
 <p>古い部品は自動の検査を入れて減りました。権限の漏れは減っていません。1件ずつ直すだけでなく、<strong>共通の部品で確かめる作り</strong>に変える提案をします。対象の数や調べた深さが違う回は、そのまま比べません。</p>
 <h2 id="s6">定期診断の計画</h2>
@@ -63,7 +63,7 @@
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="technique-index.html">技法の名前から探す</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="mobile-app-assessment.html"><span>前へ</span>スマートフォンアプリの診断の考え方</a><a class="next" href="fl-guide.html"><span>次へ</span>JSTQB FL シラバス解説の使い方</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
 <nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">1回の診断では足りない</a></li><li class="l2"><a href="#s2">OWASP SAMM</a></li><li class="l2"><a href="#s3">NIST CSF のプロファイル</a></li><li class="l2"><a href="#s4">DevSecOps</a></li><li class="l2"><a href="#s5">診断結果の傾向分析</a></li><li class="l2"><a href="#s6">定期診断の計画</a></li><li class="l2"><a href="#s7">セキュリティのロードマップ</a></li><li class="l2"><a href="#s8">間違えやすい点</a></li><li class="l3"><a href="#s9">ツールを入れたら、できたと考える</a></li><li class="l2"><a href="#s10">練習</a></li><li class="l2"><a href="#s11">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>

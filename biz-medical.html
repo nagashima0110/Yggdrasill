@@ -33,7 +33,7 @@
 <p><a href="fmea-fta.html">FMEAとFTA</a>を使い、医療の担当者と一緒に作ります。テスト担当者だけでは、影響の大きさを決められません。</p>
 <h2 id="s3">患者の取り違え</h2>
 <ul><li>[ ] 同じ名前（漢字も同じ）の患者が、2人いる。区別できる表示と、注意が出る</li><li>[ ] 2つの窓で、別の患者を開く。片方で保存した内容が、もう片方に入らない</li><li>[ ] 患者を切り替えた直後、前の患者の検査結果が、一瞬でも残らない</li><li>[ ] 一覧の行がずれて、隣の人を選びやすくないか</li><li>[ ] 途中まで書いた記録がある状態で、切り替える</li><li>[ ] 印刷したすべてのページに、患者の名前と番号がある</li><li>[ ] 番号が2つできてしまった人を、1つにまとめる。間違えてまとめたときに戻せる</li></ul>
-<p>2番目と3番目は、画面の作り（遅い通信で、古い応答が後から届く）によって起きます。通信を遅くして試します。</p>
+<p>2番目と3番目は、画面の作り（遅い通信で、古いレスポンスが後から届く）によって起きます。通信を遅くして試します。</p>
 <h2 id="s4">薬の量</h2>
 <p>体重1kgあたり10mg、1日の上限が500mgという、架空の薬です。</p>
 <div class="table"><table><thead><tr><th scope="col">体重</th><th scope="col">計算</th><th scope="col">期待</th></tr></thead><tbody><tr><td>49.9kg</td><td>499mg</td><td>そのまま</td></tr><tr><td>50.0kg</td><td>500mg</td><td>上限ちょうど</td></tr><tr><td>50.1kg</td><td>501mg</td><td>上限の警告</td></tr><tr><td>5.0kg</td><td>50mg</td><td>小さい子ども</td></tr><tr><td>0、空</td><td>計算できない</td><td><strong>0mgと出さず</strong>、体重の入力を求める</td></tr><tr><td>500（50.0の打ち間違い）</td><td>5,000mg</td><td>体重そのものを確認する</td></tr></tbody></table></div>
@@ -66,7 +66,7 @@
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="learning-paths.html">役割別の学習順</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="biz-telecom.html"><span>前へ</span>通信サービスと月額課金のテスト</a><a class="next" href="biz-batch.html"><span>次へ</span>バッチ処理と帳票のテスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
 <nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">特徴</a></li><li class="l2"><a href="#s2">リスクから始める</a></li><li class="l2"><a href="#s3">患者の取り違え</a></li><li class="l2"><a href="#s4">薬の量</a></li><li class="l2"><a href="#s5">警告</a></li><li class="l2"><a href="#s6">実際の使われ方で試す</a></li><li class="l2"><a href="#s7">止まったとき</a></li><li class="l2"><a href="#s8">個人の情報と記録</a></li><li class="l2"><a href="#s9">他のシステムとのつながり</a></li><li class="l2"><a href="#s10">証拠を残す</a></li><li class="l2"><a href="#s11">練習</a></li><li class="l2"><a href="#s12">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>

@@ -38,7 +38,7 @@ print(rows[1].text)                                  # StaleElementReferenceExce
 <p>部品を変数に長く持たず、使うたびに探します。Playwright の <code>locator</code> は、操作のたびに探し直すので、この問題がほとんど起きません。</p>
 <h2 id="s3">後から届く画面（Ajax）</h2>
 <p>画面全体を読み直さず、一部だけをサーバーから取ってきて変える作り方です。</p>
-<ul><li>「読み込み中」が<strong>消える</strong>ことではなく、結果が<strong>出る</strong>ことを待つ</li><li>前の結果が残っていると、すぐに成功してしまう。新しい値になることを待つ</li><li>続けて2回検索したとき、1回目の遅い応答が、後から上書きしないか。これは不具合の観点でもある</li></ul>
+<ul><li>「読み込み中」が<strong>消える</strong>ことではなく、結果が<strong>出る</strong>ことを待つ</li><li>前の結果が残っていると、すぐに成功してしまう。新しい値になることを待つ</li><li>続けて2回検索したとき、1回目の遅いレスポンスが、後から上書きしないか。これは不具合の観点でもある</li></ul>
 <pre><code>from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
 
@@ -71,7 +71,7 @@ except TimeoutException as error:
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="learning-paths.html">役割別の学習順</a></li><li><a href="quiz-automation.html">理解度チェック：自動化、API、性能、データ</a></li><li><a href="web-debug.html">自動テストの失敗の調べ方</a></li><li><a href="web-java-csharp.html">Java と C# で Selenium を書く</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="web-capstone.html"><span>前へ</span>Web自動化の総合演習</a><a class="next" href="web-links-files.html"><span>次へ</span>リンク切れ、ダウンロード、画像の自動確認</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
 <nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">一覧</a></li><li class="l2"><a href="#s2">古い部品（Stale）を理解する</a></li><li class="l2"><a href="#s3">後から届く画面（Ajax）</a></li><li class="l2"><a href="#s4">してはいけない直し方</a></li><li class="l2"><a href="#s5">探し直すときの、正しいやり直し</a></li><li class="l2"><a href="#s6">例外の文に、調べる材料を足す</a></li><li class="l2"><a href="#s7">練習</a></li><li class="l2"><a href="#s8">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>

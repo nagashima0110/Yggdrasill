@@ -36,15 +36,15 @@ defects = [3, 5, 6, 9, 10]    # 見つかった不具合
 slope, base = linear_regression(changed, defects)
 print(f&quot;不具合 ＝ {slope:.1f} × 変更 ＋ {base:.1f}&quot;)
 print(f&quot;関係の強さ {correlation(changed, defects):.2f}&quot;)
-print(f&quot;変更が600行なら 約{slope * 6 + base:.0f}件&quot;)
+print(f&quot;変更が450行なら 約{slope * 4.5 + base:.0f}件&quot;)
 # 不具合 ＝ 1.8 × 変更 ＋ 1.2
 # 関係の強さ 0.99
-# 変更が600行なら 約12件</code></pre>
-<ul><li>5件のデータは説明用に少なくしたものです。実際には、もっと集めます</li><li><strong>集めた範囲の外</strong>は予測しません。5,000行の変更に、この式は使えません</li><li>線から大きく外れた機能を調べると、新しい発見があります</li></ul>
+# 変更が450行なら 約9件</code></pre>
+<ul><li>5件のデータは説明用に少なくしたものです。実際には、もっと集めます</li><li><strong>集めた範囲の外</strong>は予測しません。この例で使えるのは100〜500行の間だけです。5,000行の変更に、この式は使えません</li><li>線から大きく外れた機能を調べると、新しい発見があります</li></ul>
 <p>このコードはPython 3.10以上で動きます。</p>
 <h2 id="s3">仮説検定</h2>
 <p>「差がない」と仮定したとき、<strong>今回くらいの差が偶然に出る確率</strong>を求めます。小さければ、偶然とは考えにくいと判断します。</p>
-<blockquote><p>レビューの方法を変えた。前は400件のうち40件が不合格（10％）、後は400件のうち24件（6％）</p></blockquote>
+<blockquote><p>レビューの方法を変えた。前は400件のうち40件が不合格（10%）、後は400件のうち24件（6%）</p></blockquote>
 <pre><code>from math import sqrt
 from statistics import NormalDist
 
@@ -54,7 +54,7 @@ z = (before - after) / n / sqrt(p * (1 - p) * 2 / n)
 chance = 2 * (1 - NormalDist().cdf(z))
 print(f&quot;偶然でこのくらいの差が出る確率 {chance:.1%}&quot;)
 # 偶然でこのくらいの差が出る確率 3.7%</code></pre>
-<p>よく使う目安の5％より小さいので、差があると考えます。気を付けることは3つです。</p>
+<p>よく使う目安の5%より小さいので、差があると考えます。気を付けることは3つです。</p>
 <ul><li>目安は<strong>結果を見る前に</strong>決める</li><li>差があっても、新しい方法が原因とは限らない（担当や機能も変わったかもしれない）</li><li>件数が多いと、意味のない小さな差でも「差がある」と出る。差の<strong>大きさ</strong>も見る</li></ul>
 <h2 id="s4">多変量解析</h2>
 <p>3つ以上の項目を一緒に扱う方法をまとめた呼び方です。</p>
@@ -63,10 +63,10 @@ print(f&quot;偶然でこのくらいの差が出る確率 {chance:.1%}&quot;)
 <h2 id="s5">品質予測モデル</h2>
 <p>集めたデータから、将来の品質を数字で示す仕組みです。</p>
 <div class="table"><table><thead><tr><th scope="col">いつ</th><th scope="col">使うもの</th><th scope="col">分かること</th></tr></thead><tbody><tr><td>開発の前半</td><td>規模や変更の量からの回帰</td><td>見つかりそうな不具合の数</td></tr><tr><td>テスト中</td><td><a href="reliability-growth.html">信頼度成長曲線</a></td><td>残っていそうな不具合の数</td></tr><tr><td>公開の前</td><td>過去の案件との比較</td><td>公開後に見つかりそうな数</td></tr></tbody></table></div>
-<p>作ったら、<strong>当たったかどうかを必ず記録</strong>します。外れた理由を調べると、モデルが良くなります。「12件」と1つの数でなく、「8〜16件」と幅で示します。</p>
+<p>作ったら、<strong>当たったかどうかを必ず記録</strong>します。外れた理由を調べると、モデルが良くなります。「9件」と1つの数でなく、「6〜12件」のように幅で示します。</p>
 <h2 id="s6">間違えやすい点</h2>
 <h3 id="s7">予測の件数を、目標にする</h3>
-<p>「12件見つけるまで終わらない」「12件見つけたから終わり」となると、軽いものを数えて合わせるようになります。予測は実際との差を調べるために使います。</p>
+<p>「9件見つけるまで終わらない」「9件見つけたから終わり」となると、軽いものを数えて合わせるようになります。予測は実際との差を調べるために使います。</p>
 <h2 id="s8">練習</h2>
 <p>前は20件のうち2件、後は20件のうち1件が不合格でした。「不合格が半分に減った」と報告してよいですか。</p>
 <details><summary>答えを見る</summary><p>件数が少なく、1件の違いは偶然でも普通に起こります。割合だけでなく件数も書き、「まだ判断できない。続けて集める」と伝えます。</p></details>
@@ -75,7 +75,7 @@ print(f&quot;偶然でこのくらいの差が出る確率 {chance:.1%}&quot;)
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="qc-seven-tools.html">QC7つ道具（ヒストグラム、散布図など）</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="new-qc-seven-tools.html"><span>前へ</span>新QC7つ道具で言葉を整理する</a><a class="next" href="quality-cost.html"><span>次へ</span>品質の費用と効果を計算する</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
 <nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">使い分け</a></li><li class="l2"><a href="#s2">回帰分析</a></li><li class="l2"><a href="#s3">仮説検定</a></li><li class="l2"><a href="#s4">多変量解析</a></li><li class="l2"><a href="#s5">品質予測モデル</a></li><li class="l2"><a href="#s6">間違えやすい点</a></li><li class="l3"><a href="#s7">予測の件数を、目標にする</a></li><li class="l2"><a href="#s8">練習</a></li><li class="l2"><a href="#s9">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>

@@ -72,13 +72,13 @@ print(len(table), &quot;件&quot;)   # 8 件</code></pre>
 <h2 id="s8">練習</h2>
 <p>「年齢が20歳以上60歳未満、かつ、勤続1年以上」の、ドメイン分析テストを作ってください。</p>
 <details><summary>答えの例を見る</summary><div class="table"><table><thead><tr><th scope="col">年齢</th><th scope="col">勤続</th><th scope="col">目的</th><th scope="col">期待</th></tr></thead><tbody><tr><td>20（on）</td><td>5</td><td>下限</td><td>対象</td></tr><tr><td>19（off）</td><td>5</td><td>下限</td><td>対象外</td></tr><tr><td>60（on）</td><td>5</td><td>上限</td><td>対象外</td></tr><tr><td>59（off）</td><td>5</td><td>上限</td><td>対象</td></tr><tr><td>40</td><td>1（on）</td><td>勤続</td><td>対象</td></tr><tr><td>40</td><td>0（off）</td><td>勤続</td><td>対象外</td></tr></tbody></table></div>
-<p>「60歳未満」の境目の値は60なので、60が on で、対象外になります。19歳で勤続5年は、現実にはほとんどありません。勤続1年など、ありえる in の値に変えます。</p></details>
+<p>「60歳未満」の境目の値は60なので、60が on で、対象外になります。19歳で勤続5年は、現実にはほとんどありません。勤続2年など、範囲の中（in）で、ありえる値に変えます。</p></details>
 <h2 id="s9">次に学ぶこと</h2>
 <ul><li>因子を洗い出す：<a href="factor-level-table.html">因子水準表（FL表）</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="classification-tree.html">クラシフィケーションツリーとラルフチャート</a></li><li><a href="fl-4-2-2.html">FL 4.2.2 境界値分析</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="model-based-testing.html"><span>前へ</span>モデルベースドテスト</a><a class="next" href="concurrency-testing.html"><span>次へ</span>同時実行のテスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
 <nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">直交表</a></li><li class="l3"><a href="#s2">使い方</a></li><li class="l3"><a href="#s3">ペアワイズ法との違い</a></li><li class="l3"><a href="#s4">HAYST法</a></li><li class="l2"><a href="#s5">ドメイン分析テスト</a></li><li class="l3"><a href="#s6">斜めの境目</a></li><li class="l2"><a href="#s7">使い分け</a></li><li class="l2"><a href="#s8">練習</a></li><li class="l2"><a href="#s9">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>

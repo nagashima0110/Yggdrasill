@@ -43,7 +43,7 @@ def test_people_over_limit(page: Page):
 playwright install</code></pre>
 <ol start="2"><li>例題を <code>test_reserve.py</code> という名前で保存し、<code>pytest</code> で動かす。<code>pytest --headed</code> にすると、ブラウザの動きが見える。</li><li><code>playwright codegen 画面のURL</code> を実行すると、操作を記録してコードのたたき台を作れる。</li><li>失敗を調べるときは、<code>pytest --tracing retain-on-failure</code> で記録を残す。操作ごとの画面と通信を、後から順に見られる。</li></ol>
 <h2 id="s4">使いこなすための機能</h2>
-<div class="table"><table><thead><tr><th scope="col">機能</th><th scope="col">使いどころ</th></tr></thead><tbody><tr><td>通信の置き換え</td><td>外部のサービスの応答を決めておく（<a href="test-double.html">テストダブル</a>）</td></tr><tr><td>ログイン状態の保存</td><td>毎回ログイン画面を通らず、時間を減らす</td></tr><tr><td>端末の設定</td><td>スマートフォンの画面の大きさで試す。実機の代わりにはならない</td></tr><tr><td>APIの呼び出し</td><td>テストの前に、データを素早く用意する</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">機能</th><th scope="col">使いどころ</th></tr></thead><tbody><tr><td>通信の置き換え</td><td>外部のサービスのレスポンスを決めておく（<a href="test-double.html">テストダブル</a>）</td></tr><tr><td>ログイン状態の保存</td><td>毎回ログイン画面を通らず、時間を減らす</td></tr><tr><td>端末の設定</td><td>スマートフォンの画面の大きさで試す。実機の代わりにはならない</td></tr><tr><td>APIの呼び出し</td><td>テストの前に、データを素早く用意する</td></tr></tbody></table></div>
 <h2 id="s5">間違えやすい点</h2>
 <h3 id="s6">自動で待つから安定すると思い込む</h3>
 <p>データの取り合いや、順番への依存は防げません。原因を調べて直します（<a href="flaky-tests.html">不安定なテストの隔離</a>）。</p>
@@ -66,7 +66,7 @@ playwright install</code></pre>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="tool-selection.html">テスト管理ツールを選ぶ</a></li><li><a href="selenium.html">Selenium</a></li><li><a href="cucumber.html">Cucumber</a></li><li><a href="qtp-uft.html">QTP（UFT、OpenText Functional Testing）</a></li><li><a href="rpa.html">RPA</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="selenium.html"><span>前へ</span>Selenium</a><a class="next" href="cucumber.html"><span>次へ</span>Cucumber</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
 <nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">Selenium との違い</a></li><li class="l2"><a href="#s2">例題：人数の上限を確かめる</a></li><li class="l2"><a href="#s3">始め方</a></li><li class="l2"><a href="#s4">使いこなすための機能</a></li><li class="l2"><a href="#s5">間違えやすい点</a></li><li class="l3"><a href="#s6">自動で待つから安定すると思い込む</a></li><li class="l3"><a href="#s7">記録したコードをそのまま使う</a></li><li class="l3"><a href="#s8">表示されたことだけを確かめる</a></li><li class="l2"><a href="#s9">練習</a></li><li class="l2"><a href="#s10">次に学ぶこと</a></li><li class="l2"><a href="#s11">社外の参考資料</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>

@@ -28,7 +28,7 @@
 <div class="table"><table><thead><tr><th scope="col"></th><th scope="col">ウォーターフォール</th><th scope="col">アジャイル</th></tr></thead><tbody><tr><td>テストの時期</td><td>主に実装の後</td><td>毎日。作る前から始める</td></tr><tr><td>期間</td><td>数週間から数か月の工程</td><td>1〜4週間の繰り返し（<strong>スプリント</strong>）の中</td></tr><tr><td>担当</td><td>テスト担当が中心</td><td>チーム全員</td></tr><tr><td>仕様の変更</td><td>手続きを経て変える</td><td>変わることを前提にする</td></tr><tr><td>文書</td><td>詳しく書く</td><td>必要な分だけ書く</td></tr></tbody></table></div>
 <p>詳しい比較とV字、W字モデルとの関係は<a href="waterfall-agile.html">ウォーターフォールとアジャイルの違い</a>、スクラムなどの手法は<a href="agile-methods.html">アジャイル開発の進み方とテスト</a>で説明しています。</p>
 <h2 id="s2">スプリントの中でテスト担当が行うこと</h2>
-<div class="table"><table><thead><tr><th scope="col">場面</th><th scope="col">行うこと</th></tr></thead><tbody><tr><td>計画</td><td>受け入れ基準のあいまいな点を質問し、テストの時間も見積もりに入れる</td></tr><tr><td>開発中</td><td>できたものから、すぐに試す。開発担当と一緒に自動テストを考える</td></tr><tr><td>毎日の打ち合わせ</td><td>テストを妨げているものを伝える</td></tr><tr><td>レビュー</td><td>動くものを関係者に見せ、意見を集める</td></tr><tr><td>振り返り</td><td>見逃した不具合と、進め方の改善を話す</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">場面</th><th scope="col">行うこと</th></tr></thead><tbody><tr><td>計画</td><td>受け入れ基準のあいまいな点を質問し、テストの時間も見積りに入れる</td></tr><tr><td>開発中</td><td>できたものから、すぐに試す。開発担当と一緒に自動テストを考える</td></tr><tr><td>毎日の打ち合わせ</td><td>テストを妨げているものを伝える</td></tr><tr><td>レビュー</td><td>動くものを関係者に見せ、意見を集める</td></tr><tr><td>振り返り</td><td>見逃した不具合と、進め方の改善を話す</td></tr></tbody></table></div>
 <h2 id="s3">例題：毎週の予約を2週間で作る</h2>
 <blockquote><p>利用者として、毎週の会議のために、同じ会議室を続けて予約したい。</p></blockquote>
 <ul><li>1日目：受け入れ基準を話し合う。「途中の週が埋まっていたらどうするか」に気づき、その週だけ飛ばして知らせると決める。</li><li>3日目：1回分の登録ができたので、試す。同時に、APIの自動テストを足す。</li><li>6日目：繰り返しができたので、月や年をまたぐ場合を試す。</li><li>8日目：全体を<a href="exploratory-testing.html">探索的テスト</a>で確かめる。</li><li>9日目：見つけた不具合の修正を確かめ、自動の<a href="regression-testing.html">回帰テスト</a>を動かす。</li><li>10日目：関係者に見せる。</li></ul>
@@ -57,7 +57,7 @@
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="agile-methods.html">アジャイル開発の進み方とテスト</a></li><li><a href="agile-sprint.html">スプリントの中でテストを進める</a></li><li><a href="agile-regression.html">アジャイルでの回帰テストと役割</a></li><li><a href="fl-1-5.html">FL 1.5 スキル、チーム全体、独立性</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="mobile-testing.html"><span>前へ</span>モバイルテスト</a><a class="next" href="database-testing.html"><span>次へ</span>データベーステスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
 <nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ウォーターフォールとの違い</a></li><li class="l2"><a href="#s2">スプリントの中でテスト担当が行うこと</a></li><li class="l2"><a href="#s3">例題：毎週の予約を2週間で作る</a></li><li class="l2"><a href="#s4">テストの4象限</a></li><li class="l2"><a href="#s5">完成の定義</a></li><li class="l2"><a href="#s6">間違えやすい点</a></li><li class="l3"><a href="#s7">スプリントの終わりにテストがたまる</a></li><li class="l3"><a href="#s8">文書を何も残さない</a></li><li class="l3"><a href="#s9">自動テストを後回しにする</a></li><li class="l2"><a href="#s10">練習</a></li><li class="l2"><a href="#s11">次に学ぶこと</a></li><li class="l2"><a href="#s12">社外の参考資料</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
