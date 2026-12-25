@@ -27,9 +27,9 @@
 <h2 id="s1">どんなときに使うか</h2>
 <ul><li>「テストケースを書く前に、何をすればよいか」が分からないとき</li><li>作業を分担し、日程に落とし込むとき</li><li>手戻りが多く、どこに原因があるかを調べるとき</li></ul>
 <h2 id="s2">全体の流れ</h2>
-<div class="table"><table><thead><tr><th scope="col">段階</th><th scope="col">問い</th><th scope="col">受け取るもの</th><th scope="col">作るもの</th><th scope="col">終わりの目安</th></tr></thead><tbody><tr><td>計画</td><td>何のために、どこまで</td><td>要件、日程、リスク</td><td><a href="test-plan-document.html">テスト計画書</a></td><td>関係者が合意した</td></tr><tr><td>分析</td><td><strong>何を</strong>確かめるか</td><td>仕様、設計書</td><td>テスト条件の一覧</td><td>仕様のすべてに、条件か対象外の理由がある</td></tr><tr><td>アーキテクチャ設計</td><td>全体を<strong>どう組み立てるか</strong></td><td>テスト条件、リスク</td><td>テストの全体構成（レベル、種類、手動と自動の分担、環境）</td><td>すべての条件に、確かめる場所が決まっている</td></tr><tr><td>詳細設計</td><td><strong>どの値、どの操作で</strong>確かめるか</td><td>テスト条件、全体構成</td><td>値、組み合わせ、期待結果</td><td>条件が、値と期待結果につながっている</td></tr><tr><td>実装</td><td>実行できる形になっているか</td><td>詳細設計の結果</td><td><strong>手動テスト用のテストケース、自動テスト用のテストスクリプト</strong>、データ、環境</td><td>主な流れが1回通る</td></tr><tr><td>実行</td><td>結果はどうか</td><td>上のすべて</td><td>結果、不具合報告</td><td>終える条件を満たした</td></tr><tr><td>完了</td><td>何を残すか</td><td>結果の全体</td><td>まとめの報告、改善点</td><td>引き継ぎが終わった</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">段階</th><th scope="col">問い</th><th scope="col">受け取るもの</th><th scope="col">作るもの</th><th scope="col">終わりの目安</th></tr></thead><tbody><tr><td>計画</td><td>何のために、どこまで</td><td>要件、日程、リスク</td><td><a href="test-plan-document.html">テスト計画書</a></td><td>関係者が合意した</td></tr><tr><td>分析</td><td><strong>何を</strong>確かめるか</td><td>仕様、設計書</td><td>テスト条件の一覧</td><td>仕様のすべてに、条件か対象外の理由がある</td></tr><tr><td>アーキテクチャ設計</td><td>全体を<strong>どう組み立てるか</strong></td><td>テスト条件、リスク</td><td>テストの全体構成（レベル、種類、手動と自動の分担、環境）</td><td>すべての条件に、確かめる場所が決まっている</td></tr><tr><td>詳細設計</td><td><strong>どの技法、どの値で</strong>確かめるか</td><td>テスト条件、全体構成</td><td>技法と選んだ理由、値、組み合わせ、期待結果</td><td>条件が、値と期待結果につながっている</td></tr><tr><td>実装</td><td>実行できる形になっているか</td><td>詳細設計の結果</td><td><strong>手動テスト用のテストケース、自動テスト用のテストスクリプト</strong>、データ、環境</td><td>主な流れが1回通る</td></tr><tr><td>実行</td><td>結果はどうか</td><td>上のすべて</td><td>結果、不具合報告</td><td>終える条件を満たした</td></tr><tr><td>完了</td><td>何を残すか</td><td>結果の全体</td><td>まとめの報告、改善点</td><td>引き継ぎが終わった</td></tr></tbody></table></div>
 <p>どの段階でも、進み具合を見て直す「監視とコントロール」を並行して行います。</p>
-<aside class="callout note"><p class="callout-title">補足</p><p>段階の分け方や名前は、本や会社によって違います。JSTQBなどでは「テスト設計」を1つの段階として扱います。このサイトでは、全体の組み立てを決める「アーキテクチャ設計」と、値や期待結果を決める「詳細設計」に分けて説明します。</p></aside>
+<aside class="callout note"><p class="callout-title">補足</p><p>段階の分け方や名前は、本や会社によって違います。JSTQBなどでは「テスト設計」を1つの段階として扱います。このサイトでは、全体の組み立てを決める「アーキテクチャ設計」と、技法、値、期待結果を決める「詳細設計」に分けて説明します。</p></aside>
 <p>一方向に進むだけではありません。詳細設計の途中で仕様の抜けに気づけば、分析に戻ります。アジャイルでは、小さな機能ごとに、数日でこの流れを一回りします。</p>
 <h2 id="s3">例題：「取り消し」の機能で一回りする</h2>
 <blockquote><p>仕様：予約した本人は、開始時刻の1時間前まで予約を取り消せる。取り消すと、予約した人にメールが届く。</p></blockquote>
@@ -41,12 +41,14 @@
 <p><strong>テストを1件も実行せずに、3つの問題を見つけました。</strong> 分析は、最も安く不具合を防げる段階です。</p>
 <h3 id="s5">アーキテクチャ設計：全体をどう組み立てるか</h3>
 <p>いきなり値を考えず、先に全体の形を決めます。決めることは、主に4つです。</p>
-<ol><li><strong>まとまり</strong>：条件を、似たもの同士でまとめる</li><li><strong>場所</strong>：どのテストレベルで確かめるか</li><li><strong>方法</strong>：手動か自動か、どの技法を使うか</li><li><strong>順番と環境</strong>：何を先に行うか。何を用意するか</li></ol>
+<ol><li><strong>まとまり</strong>：条件を、似たもの同士でまとめる</li><li><strong>場所</strong>：どのテストレベルで確かめるか</li><li><strong>方法</strong>：手動か自動か。値の組み合わせ、業務の流れなど、何を中心に確かめるか</li><li><strong>順番と環境</strong>：何を先に行うか。何を用意するか</li></ol>
+<p><a href="equivalence-partitioning.html">同値分割</a>や<a href="boundary-value-analysis.html">境界値分析</a>などの技法は、次の詳細設計で、値と一緒に決めます。</p>
 <div class="table"><table><thead><tr><th scope="col">まとまり</th><th scope="col">条件</th><th scope="col">場所</th><th scope="col">方法</th><th scope="col">必要なもの</th></tr></thead><tbody><tr><td>期限の判定</td><td>C1、C2</td><td>細かい値はAPI。画面では代表の1件</td><td>自動</td><td>時刻を変えられる仕組み</td></tr><tr><td>権限</td><td>C3</td><td>API</td><td>自動</td><td>利用者2人</td></tr><tr><td>予約の状態</td><td>C4、C6</td><td>API、画面で1つの流れ</td><td>自動と手動</td><td>予約のデータ</td></tr><tr><td>通知</td><td>C5</td><td>システム全体</td><td>手動</td><td>テスト用の宛先</td></tr></tbody></table></div>
 <p>この表から、「期限の細かい値は画面で繰り返さない」「時刻を変える仕組みを、早めに開発担当へ頼む」と決まります。</p>
 <p>建物でいえば、部屋の配置を決める段階です。ここを飛ばすと、担当者ごとに同じことを試したり、誰も見ない部分が残ったりします。小さな機能なら、この程度の表を15分ほどで作れば十分です。大きなシステムでは、図にして関係者と確かめます。</p>
-<h3 id="s6">詳細設計：どの値、どの操作で確かめるか</h3>
-<p>回答は「ちょうど1時間前を含む」でした。C1とC2に<a href="boundary-value-analysis.html">境界値分析</a>を使います。予約は10時からとします。</p>
+<h3 id="s6">詳細設計：どの技法、どの値で確かめるか</h3>
+<p>まとまりごとに、対象の特徴に合う技法を選び、値と期待結果を決めます。選んだ理由も残します。</p>
+<p>仕様の疑問への回答は「ちょうど1時間前を含む」でした。C1とC2は時刻の境目で結果が変わるので、<a href="boundary-value-analysis.html">境界値分析</a>を使います。予約は10時からとします。</p>
 <div class="table"><table><thead><tr><th scope="col">番号</th><th scope="col">条件</th><th scope="col">現在時刻</th><th scope="col">期待結果</th></tr></thead><tbody><tr><td>T1</td><td>C1</td><td>8:59</td><td>取り消せる</td></tr><tr><td>T2</td><td>C1</td><td>9:00</td><td>取り消せる</td></tr><tr><td>T3</td><td>C2</td><td>9:01</td><td>「取り消しの期限を過ぎています」と表示。予約は残る</td></tr></tbody></table></div>
 <p>C3は権限ごとの表、C6は<a href="state-transition-testing.html">状態遷移テスト</a>で考えます。</p>
 <h3 id="s7">実装：実行できる形にする</h3>
@@ -75,7 +77,7 @@ def test_取り消しの期限(now, expected):
 <h3 id="s9">完了</h3>
 <p>「時刻の境目の不具合が、これで3件目」と分かったので、次の仕様書から「ちょうどを含むか」を必ず書くことにしました（<a href="kpt.html">KPTによる振り返り</a>）。</p>
 <h3 id="s10">手戻りが起きたとき、どこを直すか</h3>
-<div class="table"><table><thead><tr><th scope="col">起きたこと</th><th scope="col">戻る段階</th></tr></thead><tbody><tr><td>確かめるべきことが、抜けていた</td><td>分析</td></tr><tr><td>同じことを2か所で試していた、環境が足りない</td><td>アーキテクチャ設計</td></tr><tr><td>値や期待結果が間違っていた</td><td>詳細設計</td></tr><tr><td>手順が分かりにくい、スクリプトが不安定</td><td>実装</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">起きたこと</th><th scope="col">戻る段階</th></tr></thead><tbody><tr><td>確かめるべきことが、抜けていた</td><td>分析</td></tr><tr><td>同じことを2か所で試していた、環境が足りない</td><td>アーキテクチャ設計</td></tr><tr><td>技法が合っていなかった、値や期待結果が間違っていた</td><td>詳細設計</td></tr><tr><td>手順が分かりにくい、スクリプトが不安定</td><td>実装</td></tr></tbody></table></div>
 <h2 id="s11">テスト条件とテストケースの違い</h2>
 <div class="table"><table><thead><tr><th scope="col"></th><th scope="col">テスト条件</th><th scope="col">テストケース</th></tr></thead><tbody><tr><td>答える問い</td><td>何を</td><td>どの値で、何が起きれば合格か</td></tr><tr><td>例</td><td>期限を過ぎたら取り消せない</td><td>9:01に取り消すと、エラーが出て予約が残る</td></tr><tr><td>相談する相手</td><td>仕様の担当者、業務の担当者</td><td>テスト担当同士</td></tr></tbody></table></div>
 <p>先に条件で合意すると、100件のケースを書いた後で「そこは見なくてよかった」と言われるのを防げます。</p>
@@ -85,7 +87,7 @@ def test_取り消しの期限(now, expected):
 <p>始める条件を満たさないまま実行すると、環境の問題で止まり、同じテストを何度もやり直します。</p>
 <h2 id="s13">間違えやすい点</h2>
 <h3 id="s14">仕様書を写してテストケースにする</h3>
-<p>「仕様のとおり動くこと」と書いても、何も確かめられません。分析で条件に分け、詳細設計で値を決めます。</p>
+<p>「仕様のとおり動くこと」と書いても、何も確かめられません。分析で条件に分け、詳細設計で技法と値を決めます。</p>
 <h3 id="s15">アーキテクチャ設計を飛ばして、ケースを書き始める</h3>
 <p>500件を書いた後で、「画面とAPIで同じ確認をしている」「自動にするはずだった」と気づきます。件数が増えるほど、直すのが大変です。</p>
 <h3 id="s16">自動テストは、設計がいらないと考える</h3>
@@ -106,8 +108,8 @@ def test_取り消しの期限(now, expected):
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="career.html">テスト技術者の仕事と資格</a></li><li><a href="learning-paths.html">役割別の学習順</a></li><li><a href="glossary.html">用語集</a></li><li><a href="quiz-basics.html">理解度チェック：テストの基礎と技法</a></li><li><a href="terms-comparison.html">混同しやすい用語の違い</a></li><li><a href="test-architecture-methods.html">テストの組み立て方（VSTeP、ゆもつよメソッド）</a></li><li><a href="test-documents.html">テスト文書のひな形集</a></li><li><a href="ai-test-work.html">生成AIでテストを効率化する</a></li><li><a href="test-plan-document.html">テスト計画書の作り方</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="user-story.html"><span>前へ</span>ユーザーストーリーと受け入れ基準</a><a class="next" href="integration-testing.html"><span>次へ</span>結合テスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-24</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">どんなときに使うか</a></li><li class="l2"><a href="#s2">全体の流れ</a></li><li class="l2"><a href="#s3">例題：「取り消し」の機能で一回りする</a></li><li class="l3"><a href="#s4">分析：何を確かめるか</a></li><li class="l3"><a href="#s5">アーキテクチャ設計：全体をどう組み立てるか</a></li><li class="l3"><a href="#s6">詳細設計：どの値、どの操作で確かめるか</a></li><li class="l3"><a href="#s7">実装：実行できる形にする</a></li><li class="l3"><a href="#s8">実行</a></li><li class="l3"><a href="#s9">完了</a></li><li class="l3"><a href="#s10">手戻りが起きたとき、どこを直すか</a></li><li class="l2"><a href="#s11">テスト条件とテストケースの違い</a></li><li class="l2"><a href="#s12">始める条件と終える条件</a></li><li class="l2"><a href="#s13">間違えやすい点</a></li><li class="l3"><a href="#s14">仕様書を写してテストケースにする</a></li><li class="l3"><a href="#s15">アーキテクチャ設計を飛ばして、ケースを書き始める</a></li><li class="l3"><a href="#s16">自動テストは、設計がいらないと考える</a></li><li class="l3"><a href="#s17">分析と2つの設計の時間を見積もらない</a></li><li class="l3"><a href="#s18">完了を省く</a></li><li class="l2"><a href="#s19">練習</a></li><li class="l2"><a href="#s20">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">どんなときに使うか</a></li><li class="l2"><a href="#s2">全体の流れ</a></li><li class="l2"><a href="#s3">例題：「取り消し」の機能で一回りする</a></li><li class="l3"><a href="#s4">分析：何を確かめるか</a></li><li class="l3"><a href="#s5">アーキテクチャ設計：全体をどう組み立てるか</a></li><li class="l3"><a href="#s6">詳細設計：どの技法、どの値で確かめるか</a></li><li class="l3"><a href="#s7">実装：実行できる形にする</a></li><li class="l3"><a href="#s8">実行</a></li><li class="l3"><a href="#s9">完了</a></li><li class="l3"><a href="#s10">手戻りが起きたとき、どこを直すか</a></li><li class="l2"><a href="#s11">テスト条件とテストケースの違い</a></li><li class="l2"><a href="#s12">始める条件と終える条件</a></li><li class="l2"><a href="#s13">間違えやすい点</a></li><li class="l3"><a href="#s14">仕様書を写してテストケースにする</a></li><li class="l3"><a href="#s15">アーキテクチャ設計を飛ばして、ケースを書き始める</a></li><li class="l3"><a href="#s16">自動テストは、設計がいらないと考える</a></li><li class="l3"><a href="#s17">分析と2つの設計の時間を見積もらない</a></li><li class="l3"><a href="#s18">完了を省く</a></li><li class="l2"><a href="#s19">練習</a></li><li class="l2"><a href="#s20">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
