@@ -28,7 +28,7 @@ table { width:100%; border-collapse:collapse; } th,td { padding:.4rem; border-bo
 <h2>ログイン</h2>
 <form id="login-form">
 <div class="row"><label for="user">ユーザー名</label><input id="user" name="user" autocomplete="off"></div>
-<div class="row"><label for="pass">合言葉</label><input id="pass" name="pass" type="password" autocomplete="off"></div>
+<div class="row"><label for="pass">パスワード</label><input id="pass" name="pass" type="password" autocomplete="off"></div>
 <button id="login-button" type="submit">ログイン</button> <span>（tester ／ practice で入れます）</span>
 <p id="login-error" role="alert"></p>
 </form>
@@ -146,7 +146,7 @@ table { width:100%; border-collapse:collapse; } th,td { padding:.4rem; border-bo
   $('login-form').onsubmit = function (e) {
     e.preventDefault();
     if ($('user').value === 'tester' && $('pass').value === 'practice') { sessionStorage.setItem('practice-user', 'tester'); $('login-error').textContent = ''; enter(); }
-    else $('login-error').textContent = 'ユーザー名または合言葉が違います';
+    else $('login-error').textContent = 'ユーザー名またはパスワードが違います';
   };
   $('reserve-form').oninput = fee;
   $('file').onchange = function () { $('file-name').textContent = this.files[0] ? this.files[0].name + ' を選びました' : ''; };
