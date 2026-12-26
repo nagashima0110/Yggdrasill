@@ -33,25 +33,30 @@
 <div class="table"><table><thead><tr><th scope="col">例</th><th scope="col">分類</th><th scope="col">理由</th></tr></thead><tbody><tr><td>テストケースを作る時間</td><td>評定</td><td>見つけるための活動</td></tr><tr><td>テストで見つけた欠陥を直す時間</td><td>内部失敗</td><td>渡す前の、見つけた後の対応</td></tr><tr><td>直した後の確認テスト</td><td>内部失敗</td><td>欠陥があったので必要になった</td></tr><tr><td>同じ欠陥を、公開後に直す時間</td><td>外部失敗</td><td>作業は同じでも、時期が違う</td></tr><tr><td>要件のレビュー</td><td>欠陥予防、または評定</td><td>コードに欠陥が生まれるのを防ぐ見方と、文書の欠陥を見つける見方がある</td></tr></tbody></table></div>
 <p>レビューはどちらにも出てきます。<strong>何のために行うか</strong>で分けます。集計するときは、チームで決めた分け方を続けて使います。</p>
 <aside class="callout note"><p class="callout-title">補足</p><p>品質コストの考え方は1つではありません。AL テストマネジメントはファイゲンバウムの4分類、FLはベームの「後で見つかるほど直す費用が上がる」という考え方を使っています。どちらも同じことを、別の面から見たものです。</p></aside>
-<h2 id="s4">仕事で困ったとき</h2>
+<h2 id="s4">順を追った例：予防を増やすと、合計はどうなるか</h2>
+<p>会議室予約の、2つの版の費用を比べます。金額（万円）は説明のための例です。</p>
+<div class="table"><table><thead><tr><th scope="col">分類</th><th scope="col">前の版</th><th scope="col">今の版</th><th scope="col">変えたこと</th></tr></thead><tbody><tr><td>欠陥予防</td><td>10</td><td>30</td><td>要件の書き方の研修と、早いレビューを始めた</td></tr><tr><td>評定</td><td>120</td><td>140</td><td>請求のテストを増やした</td></tr><tr><td>内部失敗</td><td>80</td><td>90</td><td>見つかる欠陥が増え、直す時間も増えた</td></tr><tr><td>外部失敗</td><td>300</td><td>120</td><td>請求の誤りの返金が減った</td></tr><tr><td>合計</td><td>510</td><td>380</td><td>130減った</td></tr></tbody></table></div>
+<p>評定と予防だけを見ると、費用は40増えています。合計を見ると130減っています。<strong>一部だけを見て「テストの費用が増えた」と判断しない</strong>ために、4つを並べます。</p>
+<p>内部失敗が増えたのも、悪い知らせとは限りません。外部で起きるはずだった失敗を、渡す前に見つけたのかもしれません。ただし、2つの版だけでは、予防が効いたとは言い切れません。版の大きさや内容の違いも、一緒に伝えます。</p>
+<h2 id="s5">仕事で困ったとき</h2>
 <div class="table"><table><thead><tr><th scope="col">困りごと</th><th scope="col">考え方</th></tr></thead><tbody><tr><td>「テストは費用ばかりかかる」と言われる</td><td>4つの表を埋めて見せる。外部失敗の欄が、いま誰も数えていない費用</td></tr><tr><td>外部失敗の費用が分からない</td><td>問い合わせの対応時間と、緊急の修正の時間から始める。全部でなくてよい</td></tr><tr><td>予防にお金を出してもらえない</td><td>内部失敗の中で、同じ原因の欠陥にかかった時間を示す</td></tr></tbody></table></div>
-<h2 id="s5">長文問題</h2>
-<h3 id="s6">問題1（TM-3.2.1）</h3>
+<h2 id="s6">長文問題</h2>
+<h3 id="s7">問題1（TM-3.2.1）</h3>
 <blockquote><p>予約サイトのある月の作業は次のとおり。(ア)請求の規則の書き方の研修。(イ)システムテストの実行。(ウ)システムテストで見つかった欠陥の修正。(エ)公開後に見つかった誤った請求の返金と、おわびの電話。</p></blockquote>
 <p>4つの分類の組み合わせとして、正しいものはどれですか。</p>
 <ul><li>A. ア：評定、イ：内部失敗、ウ：内部失敗、エ：外部失敗</li><li>B. ア：欠陥予防、イ：評定、ウ：内部失敗、エ：外部失敗</li><li>C. ア：欠陥予防、イ：評定、ウ：外部失敗、エ：外部失敗</li><li>D. ア：欠陥予防、イ：欠陥予防、ウ：評定、エ：内部失敗</li></ul>
 <details><summary>答えと理由</summary><p><strong>正解：B</strong></p>
 <ul><li>A：研修は見つける活動ではなく、生まれないようにする活動です。テストの実行は評定です。</li><li>B：防ぐ、見つける、渡す前に直す、渡した後の損失、の順に合っています。</li><li>C：システムテストは渡す前なので、ウは内部失敗です。</li><li>D：テストは予防ではなく評定、返金は外部失敗です。</li></ul>
 <p><strong>考え方</strong>：「まだ欠陥はないか」「探しているか」「渡す前か、後か」の3つを順に聞きます。</p></details>
-<h2 id="s7">深く学ぶ</h2>
+<h2 id="s8">深く学ぶ</h2>
 <ul><li><a href="quality-cost.html">品質の費用と効果を計算する</a>：費用と効果の計算</li><li><a href="fl-1-3.html">FL 1.3 テストの原則</a>：FLでの基本（早く見つける）</li></ul>
-<h2 id="s8">出典</h2>
+<h2 id="s9">出典</h2>
 <p>ISTQB テスト技術者資格制度 Advanced Level シラバス テストマネジメント 日本語版 Version 3.0.J04の3.2.1項（著作権者：ISTQB、日本語訳：JSTQB）。原文は<a class="external" href="https://www.jstqb.jp/syllabus/" target="_blank" rel="noopener noreferrer">JSTQB のシラバスのページ</a>で読めます。このページはシラバスをもとに独自に書いた解説です。公式の教材ではなく、問題も自作です。</p>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="tm-guide.html">JSTQB AL テストマネジメント解説の使い方</a></li><li><a href="tm-desk.html">困ったときに引く表（JSTQB AL テストマネジメント）</a></li><li><a href="tm-3.html">TM 第3章 チームのマネジメント：全体像と用語</a></li><li><a href="ta-5-1.html">TA 5.1 欠陥予防の実践</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="tm-3-1-5.html"><span>前へ</span>TM 3.1 チームを率いるスキルとモチベーション</a><a class="next" href="tm-3-2-2.html"><span>次へ</span>TM 3.2.2 テストの費用対効果</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">4つの分類</a></li><li class="l2"><a href="#s3">迷いやすい所</a></li><li class="l2"><a href="#s4">仕事で困ったとき</a></li><li class="l2"><a href="#s5">長文問題</a></li><li class="l3"><a href="#s6">問題1（TM-3.2.1）</a></li><li class="l2"><a href="#s7">深く学ぶ</a></li><li class="l2"><a href="#s8">出典</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">4つの分類</a></li><li class="l2"><a href="#s3">迷いやすい所</a></li><li class="l2"><a href="#s4">順を追った例：予防を増やすと、合計はどうなるか</a></li><li class="l2"><a href="#s5">仕事で困ったとき</a></li><li class="l2"><a href="#s6">長文問題</a></li><li class="l3"><a href="#s7">問題1（TM-3.2.1）</a></li><li class="l2"><a href="#s8">深く学ぶ</a></li><li class="l2"><a href="#s9">出典</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>

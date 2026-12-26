@@ -33,25 +33,30 @@
 <h2 id="s3">テストアナリストが行うこと</h2>
 <ul><li>今回の版に合うテストウェアを選ぶ</li><li>機能ごと、または種類や環境ごとの<strong>並べ方</strong>を決める</li><li>テストケースに、かかる時間や要る環境などの<strong>付け札</strong>（メタデータ）を付ける</li><li>要件、条件、ケース、結果、欠陥をつなぐ</li><li>リグレッションテストの組を選ぶ</li><li>古くなったテストケースを見つけ、版を管理する</li></ul>
 <p>並べ方は、<strong>探す人の使い方</strong>で決めます。「請求が変わったとき、どれを実行するか」と探すなら、機能ごとが便利です。環境ごとの付け札があれば、「スマートフォンの環境が使える間にできるもの」も取り出せます。</p>
-<h2 id="s4">仕事で困ったとき</h2>
+<h2 id="s4">順を追った例：付け札で、実行するものを選ぶ</h2>
+<p>テストケースが320件あり、取り消しの要件R-12が変わりました。使えるのは3時間です。</p>
+<div class="table"><table><thead><tr><th scope="col">絞り方</th><th scope="col">残る件数</th><th scope="col">使った情報</th></tr></thead><tbody><tr><td>要件R-12につながるもの</td><td>24件</td><td>要件とのつながり</td></tr><tr><td>そのうち、今ある環境でできるもの</td><td>20件</td><td>環境の付け札</td></tr><tr><td>1件の時間を足す</td><td>合わせて2時間40分</td><td>時間の付け札</td></tr></tbody></table></div>
+<p>3時間に収まるので、20件を行います。環境がなくて外した4件は、いつ行うかを決めて残します。</p>
+<p>付け札がなければ、320件の題名を読むところから始まります。ただし、<strong>つながりの付いていないケースは、この方法では出てきません</strong>。最後に「取り消し」という言葉でも探し、漏れを確かめます。</p>
+<h2 id="s5">仕事で困ったとき</h2>
 <div class="table"><table><thead><tr><th scope="col">困りごと</th><th scope="col">考え方</th></tr></thead><tbody><tr><td>同じようなテストケースがいくつもある</td><td>目的の欄で並べ替え、重なりを消す。新しく作る前に探す決まりにする</td></tr><tr><td>要件が変わったのに、テストが古いまま</td><td>要件の版とケースのつながりを付け、変わった要件から引けるようにする</td></tr><tr><td>表計算で管理していて、最新が分からない</td><td>置き場所を1つにする。ツールを替えるより先にできる</td></tr></tbody></table></div>
-<h2 id="s5">長文問題</h2>
-<h3 id="s6">問題1（TA-1.3.7）</h3>
+<h2 id="s6">長文問題</h2>
+<h3 id="s7">問題1（TA-1.3.7）</h3>
 <blockquote><p>予約サイトの取り消しで、欠陥が見つかった。開発の担当者から「いつの版から起きていたか」と聞かれた。テストケースは毎週実行しているが、結果は、最新のものだけを表計算に上書きしている。</p></blockquote>
 <p>この質問に答えるために最も役立つものはどれですか。</p>
 <ul><li>A. テストマネジメントツールで、実行ごとの結果を、版と一緒に残す</li><li>B. 欠陥マネジメントツールで、優先度を上げる</li><li>C. テストデータマネジメントツールで、名前を番号に置き換える</li><li>D. 要件マネジメントツールで、要件に新しい番号を付ける</li></ul>
 <details><summary>答えと理由</summary><p><strong>正解：A</strong></p>
 <ul><li>A：過去の実行の結果と版があれば、合格から不合格に変わった時点を探せます。</li><li>B：早く直せるようになりますが、いつからかは分かりません。</li><li>C：機密を守る機能で、質問と関係がありません。</li><li>D：要件の変化は追えますが、結果の変化は分かりません。</li></ul>
 <p><strong>考え方</strong>：質問に答えるために要る情報（過去の結果と版）を先に決め、それを預かるツールを選びます。</p></details>
-<h2 id="s7">深く学ぶ</h2>
+<h2 id="s8">深く学ぶ</h2>
 <ul><li><a href="test-repository.html">テストケースと実行結果を管理する</a>：ケースと結果の管理</li><li><a href="tool-selection.html">テスト管理ツールを選ぶ</a>：ツールの選び方</li><li><a href="fl-5-4.html">FL 5.4 構成管理</a>：構成管理の基本</li></ul>
-<h2 id="s8">出典</h2>
+<h2 id="s9">出典</h2>
 <p>ISTQB テスト技術者資格制度 Advanced Level シラバス テストアナリスト 日本語版 Version 4.0.J01の1.3.7項（著作権者：ISTQB、日本語訳：JSTQB）。原文は<a class="external" href="https://www.jstqb.jp/syllabus/" target="_blank" rel="noopener noreferrer">JSTQB のシラバスのページ</a>で読めます。このページはシラバスをもとに独自に書いた解説です。公式の教材ではなく、問題も自作です。</p>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="ta-guide.html">JSTQB AL テストアナリスト解説の使い方</a></li><li><a href="ta-desk.html">困ったときに引く表（JSTQB AL テストアナリスト）</a></li><li><a href="ta-1.html">TA 第1章 テストアナリストのタスク：全体像と用語</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="ta-1-3-6.html"><span>前へ</span>TA 1.3.6 キーワード駆動テスト</a><a class="next" href="ta-2.html"><span>次へ</span>TA 第2章 リスクベースドテストのタスク：全体像と用語</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">5つの種類</a></li><li class="l2"><a href="#s3">テストアナリストが行うこと</a></li><li class="l2"><a href="#s4">仕事で困ったとき</a></li><li class="l2"><a href="#s5">長文問題</a></li><li class="l3"><a href="#s6">問題1（TA-1.3.7）</a></li><li class="l2"><a href="#s7">深く学ぶ</a></li><li class="l2"><a href="#s8">出典</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">5つの種類</a></li><li class="l2"><a href="#s3">テストアナリストが行うこと</a></li><li class="l2"><a href="#s4">順を追った例：付け札で、実行するものを選ぶ</a></li><li class="l2"><a href="#s5">仕事で困ったとき</a></li><li class="l2"><a href="#s6">長文問題</a></li><li class="l3"><a href="#s7">問題1（TA-1.3.7）</a></li><li class="l2"><a href="#s8">深く学ぶ</a></li><li class="l2"><a href="#s9">出典</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>

@@ -35,31 +35,36 @@
 <blockquote><p>不具合の報告：「料金が違います」</p>
 <p>構成管理があると：「版 2.4.1、テスト環境B、料金表 2027-01版、テストケース T-31 の版3で、料金が違います」</p></blockquote>
 <p>CI/CDでは、多くの場合、構成管理が自動の流れの中に入っています。</p>
-<h2 id="s4">仕事で困ったとき</h2>
+<h2 id="s4">順を追った例：「こちらでは再現しません」を解く</h2>
+<p>テスト担当者の環境では、12人の予約の料金が違います。開発担当者の環境では、正しく出ます。4つを並べて比べます。</p>
+<div class="table"><table><thead><tr><th scope="col">比べるもの</th><th scope="col">テスト環境B</th><th scope="col">開発担当者のPC</th></tr></thead><tbody><tr><td>版</td><td>2.4.1</td><td>2.4.1</td></tr><tr><td>データ</td><td>会議室B、12人、10〜12時</td><td>同じ</td></tr><tr><td>設定（料金表）</td><td><strong>2027-01版</strong></td><td><strong>2026-10版</strong></td></tr><tr><td>環境</td><td>Edge</td><td>Edge</td></tr></tbody></table></div>
+<p>違うのは料金表だけです。開発担当者のPCに2027-01版の料金表を入れると、同じ誤りが起きました。</p>
+<p>「プログラムの版は同じ」だけでは足りませんでした。<strong>結果を変えるものは、設定もデータも、構成アイテムとして版を記録します</strong>。比べるときは、1つずつそろえます。一度に全部をそろえると、どれが原因だったか分からなくなります。</p>
+<h2 id="s5">仕事で困ったとき</h2>
 <div class="table"><table><thead><tr><th scope="col">困りごと</th><th scope="col">考え方</th></tr></thead><tbody><tr><td>「こちらでは再現しません」と言われる</td><td>版、環境、データ、設定の4つを並べて比べる。報告のひな形に、欄を作る</td></tr><tr><td>直ったはずの欠陥が、また出た</td><td>古い版を入れていないかを見る。画面に版の番号を出してもらう</td></tr><tr><td>テスト環境を誰かが変え、結果が変わった</td><td>変える人、理由、日時を書く場所を決める。設定もファイルで管理する</td></tr><tr><td>手順書の最新がどれか分からない</td><td>「最新_最終2」をやめ、置き場を1つにして、履歴の残る仕組みを使う</td></tr><tr><td>小さなチームで、手続きが重い</td><td>版の番号、置き場、変更の記録の3つから始める</td></tr></tbody></table></div>
-<h2 id="s5">長文問題</h2>
-<h3 id="s6">問題1（FL-5.4.1）</h3>
+<h2 id="s6">長文問題</h2>
+<h3 id="s7">問題1（FL-5.4.1）</h3>
 <blockquote><p>公開の1週間前、性能のテストで応答が2秒だった。昨日同じテストをすると、5秒かかった。プログラム、データベースの設定、テスト用のデータのどれが変わったかを、誰も説明できない。先週の状態に戻して比べることもできなかった。</p></blockquote>
 <p>構成管理があれば<strong>最も役立った</strong>ことはどれですか。</p>
 <ul><li>A. 前のベースラインに戻して結果を再現し、変わった構成アイテムを調べられた</li><li>B. 応答時間が5秒になることを、前もって防げた</li><li>C. 性能のテストを行わずに、公開を決められた</li><li>D. テストの担当者を増やし、早く終えられた</li></ul>
 <details><summary>答えと理由</summary><p><strong>正解：A</strong></p>
 <ul><li>A：ベースラインと変更の記録があれば、戻して比べ、原因の候補を絞れます。</li><li>B：遅くなること自体は防げません。何が変わったかが分かるようになります。</li><li>C：テストの代わりにはなりません。</li><li>D：人を増やすこととは関係がありません。</li></ul></details>
-<h3 id="s7">問題2（FL-5.4.1）</h3>
+<h3 id="s8">問題2（FL-5.4.1）</h3>
 <p>構成管理の説明として、<strong>最も適切</strong>なものはどれですか。</p>
 <ul><li>A. プログラムのソースコードだけを対象にし、テストケースやテスト環境は含まない</li><li>B. 承認されたベースラインは、担当者が必要だと思えば、いつでも自由に変えてよい</li><li>C. テストケースやテストの記録も構成アイテムとして識別し、版と関連を管理することで、トレーサビリティを支える</li><li>D. CI/CDを使うと、構成管理は不要になる</li></ul>
 <details><summary>答えと理由</summary><p><strong>正解：C</strong></p>
 <ul><li>A：テスト計画書、テストケース、スクリプト、結果、環境も対象です。</li><li>B：正式な変更コントロールの手続きを通します。</li><li>C：テストを支える働きを、正しく説明しています。</li><li>D：なくなるのではなく、自動の流れの中に含まれることが多くなります。</li></ul></details>
-<h2 id="s8">深く学ぶ</h2>
+<h2 id="s9">深く学ぶ</h2>
 <ul><li><a href="change-baseline.html">変更を管理する仕組みと監査</a>、<a href="branch-strategy.html">ブランチ戦略</a>、<a href="test-environment.html">テスト環境を管理する</a>、<a href="traceability-matrix.html">トレーサビリティマトリクス</a></li></ul>
-<h2 id="s9">動画で見る</h2>
+<h2 id="s10">動画で見る</h2>
 <p>次の動画を準備しています。</p><ul><li>「どのバージョンをテストしたのか」（約11分）</li><li>あの日の結果を、もう一度（約11分）</li></ul>
-<h2 id="s10">出典</h2>
+<h2 id="s11">出典</h2>
 <p>ISTQB テスト技術者資格制度 Foundation Level シラバス 日本語版 Version 2023V4.0.J02の5.4節（著作権者：ISTQB、日本語訳：JSTQB）。原文は<a class="external" href="https://www.jstqb.jp/syllabus/" target="_blank" rel="noopener noreferrer">JSTQB のシラバスのページ</a>で読めます。このページはシラバスをもとに独自に書いた解説です。公式の教材ではなく、問題も自作です。</p>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="fl-guide.html">JSTQB FL シラバス解説の使い方</a></li><li><a href="fl-desk.html">困ったときに引く表（JSTQB FL）</a></li><li><a href="fl-5.html">FL 第5章 テスト活動のマネジメント：全体像と用語</a></li><li><a href="ta-1-3-7.html">TA 1.3.7 テストウェアを管理するツール</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="fl-5-3.html"><span>前へ</span>FL 5.3 モニタリング、コントロール、完了</a><a class="next" href="fl-5-5.html"><span>次へ</span>FL 5.5 欠陥マネジメント</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">用語</a></li><li class="l2"><a href="#s3">テストをどう助けるか（5.4.1）</a></li><li class="l2"><a href="#s4">仕事で困ったとき</a></li><li class="l2"><a href="#s5">長文問題</a></li><li class="l3"><a href="#s6">問題1（FL-5.4.1）</a></li><li class="l3"><a href="#s7">問題2（FL-5.4.1）</a></li><li class="l2"><a href="#s8">深く学ぶ</a></li><li class="l2"><a href="#s9">動画で見る</a></li><li class="l2"><a href="#s10">出典</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">用語</a></li><li class="l2"><a href="#s3">テストをどう助けるか（5.4.1）</a></li><li class="l2"><a href="#s4">順を追った例：「こちらでは再現しません」を解く</a></li><li class="l2"><a href="#s5">仕事で困ったとき</a></li><li class="l2"><a href="#s6">長文問題</a></li><li class="l3"><a href="#s7">問題1（FL-5.4.1）</a></li><li class="l3"><a href="#s8">問題2（FL-5.4.1）</a></li><li class="l2"><a href="#s9">深く学ぶ</a></li><li class="l2"><a href="#s10">動画で見る</a></li><li class="l2"><a href="#s11">出典</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>

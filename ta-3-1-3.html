@@ -36,25 +36,29 @@
 <p>全体に認められたカバレッジの基準がありません。<strong>件数や時間で、終わりを決めます</strong>。</p>
 <h2 id="s4">会議室予約で使うなら</h2>
 <p>予約の開始と終了を無作為に1万件作り、「予約が重ならない」「料金が0円以上」という性質を確かめます（<a href="ta-1-3-4.html">TA 1.3.4 テストオラクル問題</a>）。種の値（シード）を記録しておくと、同じ入力をもう一度作れます。境目（5時間ちょうどなど）は、別の技法で必ず試します。</p>
-<h2 id="s5">仕事で困ったとき</h2>
+<h2 id="s5">順を追った例：1万件流しても、境目に当たるとは限らない</h2>
+<p>「5時間以上なら割引」の境目に、ランダムテストがどれだけ当たるかを計算します。長さは0より長く8時間まで、どの長さも同じ確率とします。</p>
+<div class="table"><table><thead><tr><th scope="col">長さの刻み</th><th scope="col">何通りか</th><th scope="col">1万件で、ちょうど5時間に当たる見込み</th></tr></thead><tbody><tr><td>15分</td><td>32通り</td><td>約313件</td></tr><tr><td>1分</td><td>480通り</td><td>約21件</td></tr><tr><td>1秒</td><td>28,800通り</td><td>約0.35件</td></tr></tbody></table></div>
+<p>1秒の刻みでは、<strong>1万件流しても、約7割の確率で一度も当たりません</strong>。刻みが細かいほど、境目は狭い的になります。だから、5時間ちょうどとその隣は、境界値分析で必ず入れ、ランダムテストは広い範囲を見る役にします。</p>
+<h2 id="s6">仕事で困ったとき</h2>
 <div class="table"><table><thead><tr><th scope="col">困りごと</th><th scope="col">考え方</th></tr></thead><tbody><tr><td>見つかった不合格を、もう一度起こせない</td><td>入力とシードを、必ず記録に残す</td></tr><tr><td>1万件流したので十分だと言われた</td><td>件数は、触れた範囲を示さない。大事な境目と決まりは別に示す</td></tr></tbody></table></div>
-<h2 id="s6">長文問題</h2>
-<h3 id="s7">問題1（TA-3.1.3）</h3>
+<h2 id="s7">長文問題</h2>
+<h3 id="s8">問題1（TA-3.1.3）</h3>
 <blockquote><p>予約の時間を計算する部品を、新しく作った。入力は開始と終了の時刻。古い部品が残っていて、同じ仕様で動く。テストアナリストは、思い込みを避けて、広い範囲をたくさん試したい。境目のテストは、別に作ってある。</p></blockquote>
 <p>ランダムテストを使う判断として、<strong>最も適切</strong>なものはどれですか。</p>
 <ul><li>A. 使わない。期待結果を決める方法がないため</li><li>B. 使う。古い部品と結果を比べられ、大量の入力を安く試せる。終わりは件数か時間で決める</li><li>C. 使う。ランダムテストのカバレッジが100%になったら終わる</li><li>D. 使う。境目も必ず通るので、別に作った境目のテストは消す</li></ul>
 <details><summary>答えと理由</summary><p><strong>正解：B</strong></p>
 <ul><li>A：古い部品が、オラクルとして使えます。</li><li>B：向いている条件（量が要る、自動のオラクルがある、思い込みを避けたい）がそろっています。</li><li>C：広く認められたカバレッジの基準がありません。</li><li>D：狭い境目に当たるとは限りません。</li></ul>
 <p><strong>考え方</strong>：「自動で合否を決められるか」を最初に見ます。次に、苦手な所をほかの技法で補っているかを見ます。</p></details>
-<h2 id="s8">深く学ぶ</h2>
+<h2 id="s9">深く学ぶ</h2>
 <ul><li><a href="vulnerability-fuzzing.html">脆弱性診断とファジング</a>：無作為の入力で弱点を探す</li><li><a href="fl-4-1.html">FL 4.1 テスト技法の概要</a>：技法の分け方</li></ul>
-<h2 id="s9">出典</h2>
+<h2 id="s10">出典</h2>
 <p>ISTQB テスト技術者資格制度 Advanced Level シラバス テストアナリスト 日本語版 Version 4.0.J01の3.1.3項（著作権者：ISTQB、日本語訳：JSTQB）。原文は<a class="external" href="https://www.jstqb.jp/syllabus/" target="_blank" rel="noopener noreferrer">JSTQB のシラバスのページ</a>で読めます。このページはシラバスをもとに独自に書いた解説です。公式の教材ではなく、問題も自作です。</p>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="random-testing.html">ランダムテストとモンキーテスト</a></li><li><a href="ta-guide.html">JSTQB AL テストアナリスト解説の使い方</a></li><li><a href="ta-3.html">TA 第3章 テスト分析とテスト設計：全体像と用語</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="ta-3-1-2.html"><span>前へ</span>TA 3.1.2 組み合わせテスト</a><a class="next" href="ta-3-2-1.html"><span>次へ</span>TA 3.2.1 CRUDテスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">分布の決め方</a></li><li class="l2"><a href="#s3">良い点と限界</a></li><li class="l2"><a href="#s4">会議室予約で使うなら</a></li><li class="l2"><a href="#s5">仕事で困ったとき</a></li><li class="l2"><a href="#s6">長文問題</a></li><li class="l3"><a href="#s7">問題1（TA-3.1.3）</a></li><li class="l2"><a href="#s8">深く学ぶ</a></li><li class="l2"><a href="#s9">出典</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">分布の決め方</a></li><li class="l2"><a href="#s3">良い点と限界</a></li><li class="l2"><a href="#s4">会議室予約で使うなら</a></li><li class="l2"><a href="#s5">順を追った例：1万件流しても、境目に当たるとは限らない</a></li><li class="l2"><a href="#s6">仕事で困ったとき</a></li><li class="l2"><a href="#s7">長文問題</a></li><li class="l3"><a href="#s8">問題1（TA-3.1.3）</a></li><li class="l2"><a href="#s9">深く学ぶ</a></li><li class="l2"><a href="#s10">出典</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>

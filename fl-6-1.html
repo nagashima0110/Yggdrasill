@@ -32,31 +32,34 @@
 <p>最後の行が大事です。<strong>表計算ソフト</strong>も、テストに使えばテストツールです。専用のツールでなければならない、ということはありません。</p>
 <h3 id="s3">活動とのつながり</h3>
 <blockquote><p>計画、モニタリング：マネジメント　→　分析、設計、実装：静的テスト、設計・実装　→　実行：実行・カバレッジ、非機能　→　全体を通して：DevOps、コラボレーション、環境の標準化</p></blockquote>
-<h2 id="s4">仕事で困ったとき</h2>
+<h2 id="s4">順を追った例：困りごとからツールを決める</h2>
+<ol><li><strong>困りごとを1文にする</strong>：「テスト用の予約データを500件、毎回手で作り、2日かかる」</li><li><strong>活動に当てはめる</strong>：データを用意するのは、テスト実装</li><li><strong>種類を決める</strong>：テスト設計・実装ツール</li><li><strong>今ある物で試す</strong>：表計算で500行を作り、取り込みの機能で入れてみる</li><li><strong>足りないことを書く</strong>：「開始の時刻が重なる行ができる。人が30分かけて直している」</li><li><strong>比べる</strong>：重なりを避けて作れるかを、ツールを選ぶ条件の1番目に置く</li></ol>
+<p>2日が30分になったなら、そこで止めてもかまいません。続けて専用のツールを探すのは、残った30分が本当に困るときだけです。</p>
+<h2 id="s5">仕事で困ったとき</h2>
 <div class="table"><table><thead><tr><th scope="col">困りごと</th><th scope="col">考え方</th></tr></thead><tbody><tr><td>ツールがたくさんあり、選べない</td><td>困りごとを1文にし、上の表で種類を決めてから、2〜3個を比べる</td></tr><tr><td>専用のツールを買う予算がない</td><td>表計算と共有の場所で、運用の形を先に作る。何が足りないかが分かってから買う</td></tr><tr><td>ツールを入れたが、使われない</td><td>誰の、どの手間が減るのかを確かめる。入力が増えるだけなら、使われない</td></tr><tr><td>ツールが増えすぎて、同じことを3か所に書いている</td><td>正しい情報を持つ場所を1つ決め、残りは自動でつなぐか、やめる</td></tr></tbody></table></div>
-<h2 id="s5">長文問題</h2>
-<h3 id="s6">問題1（FL-6.1.1）</h3>
+<h2 id="s6">長文問題</h2>
+<h3 id="s7">問題1（FL-6.1.1）</h3>
 <blockquote><p>チームには3つの困りごとがある。(ア) 開発担当者ごとにPCの設定が違い、「自分の環境では動く」という話が週に何度も出る。(イ) コードの書き方の同じ誤りを、レビューで毎回人が指摘している。(ウ) 5,000人が同時に申し込んだときの動きを、確かめられない。</p></blockquote>
 <p>それぞれに合うツールの種類の組み合わせはどれですか。</p>
 <ul><li>A. ア＝コンテナ化ツール、イ＝静的テストツール、ウ＝非機能テストツール</li><li>B. ア＝マネジメントツール、イ＝テスト実行ツール、ウ＝コラボレーションツール</li><li>C. ア＝コンテナ化ツール、イ＝非機能テストツール、ウ＝静的テストツール</li><li>D. ア＝静的テストツール、イ＝コラボレーションツール、ウ＝テスト設計・実装ツール</li></ul>
 <details><summary>答えと理由</summary><p><strong>正解：A</strong></p>
 <ul><li>ア：環境をそろえるので、展開の標準化を助けるツールです。</li><li>イ：決まった書き方の点検なので、静的解析です。</li><li>ウ：手では作れない負荷なので、非機能テストのツールです。</li></ul></details>
-<h3 id="s7">問題2（FL-6.1.1）</h3>
+<h3 id="s8">問題2（FL-6.1.1）</h3>
 <p>次の説明のうち、<strong>最も適切</strong>なものはどれですか。</p>
 <ul><li>A. テストツールとは、テスト実行を自動化するツールだけを指す</li><li>B. テストの結果を並べ替えて傾向を調べるために使う表計算ソフトも、テストツールと言える</li><li>C. マネジメントツールは管理者のためのもので、テスト担当者の活動は助けない</li><li>D. DevOpsツールは運用のためのもので、テストとは関係がない</li></ul>
 <details><summary>答えと理由</summary><p><strong>正解：B</strong></p>
 <ul><li>A：計画、設計、静的テスト、協力など、多くの活動を助けるツールがあります。</li><li>B：テストを助けるために使えば、テストツールです。</li><li>C：要件、テスト、欠陥の管理は、担当者も毎日使います。</li><li>D：パイプラインの中で、自動のテストを動かします。</li></ul></details>
-<h2 id="s8">深く学ぶ</h2>
+<h2 id="s9">深く学ぶ</h2>
 <ul><li><a href="automation-tool-types.html">自動化ツールの種類と選び方</a>、<a href="tool-selection.html">テスト管理ツールを選ぶ</a>、<a href="test-environment-automation.html">テスト環境とデータの準備を自動化する</a>、<a href="automation-tools-map.html">自動化ツールの地図</a></li></ul>
-<h2 id="s9">動画で見る</h2>
+<h2 id="s10">動画で見る</h2>
 <p>次の動画を準備しています。</p><ul><li>その道具は、何をしてくれるのか（約11分）</li></ul>
-<h2 id="s10">出典</h2>
+<h2 id="s11">出典</h2>
 <p>ISTQB テスト技術者資格制度 Foundation Level シラバス 日本語版 Version 2023V4.0.J02の6.1節（著作権者：ISTQB、日本語訳：JSTQB）。原文は<a class="external" href="https://www.jstqb.jp/syllabus/" target="_blank" rel="noopener noreferrer">JSTQB のシラバスのページ</a>で読めます。このページはシラバスをもとに独自に書いた解説です。公式の教材ではなく、問題も自作です。</p>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="fl-guide.html">JSTQB FL シラバス解説の使い方</a></li><li><a href="fl-desk.html">困ったときに引く表（JSTQB FL）</a></li><li><a href="fl-6.html">FL 第6章 テストツール：全体像と用語</a></li><li><a href="tm-1-6-1.html">TM 1.6 ツールの導入、ライフサイクル、メトリクス</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="fl-6.html"><span>前へ</span>FL 第6章 テストツール：全体像と用語</a><a class="next" href="fl-6-2.html"><span>次へ</span>FL 6.2 テスト自動化の利点とリスク</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">9つの種類</a></li><li class="l3"><a href="#s3">活動とのつながり</a></li><li class="l2"><a href="#s4">仕事で困ったとき</a></li><li class="l2"><a href="#s5">長文問題</a></li><li class="l3"><a href="#s6">問題1（FL-6.1.1）</a></li><li class="l3"><a href="#s7">問題2（FL-6.1.1）</a></li><li class="l2"><a href="#s8">深く学ぶ</a></li><li class="l2"><a href="#s9">動画で見る</a></li><li class="l2"><a href="#s10">出典</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">9つの種類</a></li><li class="l3"><a href="#s3">活動とのつながり</a></li><li class="l2"><a href="#s4">順を追った例：困りごとからツールを決める</a></li><li class="l2"><a href="#s5">仕事で困ったとき</a></li><li class="l2"><a href="#s6">長文問題</a></li><li class="l3"><a href="#s7">問題1（FL-6.1.1）</a></li><li class="l3"><a href="#s8">問題2（FL-6.1.1）</a></li><li class="l2"><a href="#s9">深く学ぶ</a></li><li class="l2"><a href="#s10">動画で見る</a></li><li class="l2"><a href="#s11">出典</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>

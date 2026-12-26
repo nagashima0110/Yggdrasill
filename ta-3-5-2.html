@@ -34,25 +34,32 @@
 <h2 id="s4">会議室予約で使うなら</h2>
 <p>時間枠の状態の図（<a href="ta-3-2-2.html">TA 3.2.2 状態遷移テスト</a>）をツールに入れ、1スイッチを指定すると、変化の順番が出てきます。「延長」という変化が仕様に足されたら、図に矢印を1本足して、作り直します。手で書いた50件を直すより速く、抜けもありません。</p>
 <p>一方、「画面の文が分かりやすいか」は、図のどこにもありません。人が見ます。</p>
-<h2 id="s5">仕事で困ったとき</h2>
+<h2 id="s5">順を追った例：矢印が1本増えると、何件増えるか</h2>
+<p>予約の状態の図に、次の4つの変化があるとします。</p>
+<ul><li>仮予約 → 承認 → 確定</li><li>仮予約 → 取り消し → 取り消し済み</li><li>確定 → 取り消し → 取り消し済み</li><li>確定 → 使い始める → 利用済み</li></ul>
+<p><strong>1スイッチ</strong>は、続けて起こる2つの変化の組です。この図では「承認 → 取り消し」「承認 → 使い始める」の2組です。</p>
+<p>ここに「確定 → 日時の変更 → 確定」が1本増えました。</p>
+<div class="table"><table><thead><tr><th scope="col">1つ目の変化</th><th scope="col">続けられる変化</th><th scope="col">組の数</th></tr></thead><tbody><tr><td>承認</td><td>取り消し、使い始める、日時の変更</td><td>3</td></tr><tr><td>日時の変更</td><td>取り消し、使い始める、日時の変更</td><td>3</td></tr></tbody></table></div>
+<p>2組が<strong>6組</strong>になりました。手で直すと、「日時の変更を2回続ける」のような組を忘れやすくなります。モデルから作れば、矢印を1本足すだけで6組が出てきます。</p>
+<h2 id="s6">仕事で困ったとき</h2>
 <div class="table"><table><thead><tr><th scope="col">困りごと</th><th scope="col">考え方</th></tr></thead><tbody><tr><td>ツールが500件も作った</td><td>カバレッジの基準が強すぎる。リスクに合わせて弱くする</td></tr><tr><td>作られたケースを手で直している</td><td>次に作り直すと消える。モデルのほうを直す</td></tr></tbody></table></div>
-<h2 id="s6">長文問題</h2>
-<h3 id="s7">問題1（TA-3.5.2）</h3>
+<h2 id="s7">長文問題</h2>
+<h3 id="s8">問題1（TA-3.5.2）</h3>
 <blockquote><p>あるチームは、状態の図からテストケースを作るツールを入れた。半年後、次のことが起きた。仕様が4回変わり、担当者は、作られたケースを直接直した。5回目の変更で図から作り直すと、直した内容が消えた。</p></blockquote>
 <p>原因と手当ての組み合わせとして、<strong>最も適切</strong>なものはどれですか。</p>
 <ul><li>A. 図を、ただ1つのもととして扱っていなかった。変更は図に入れ、その時間を予定に入れる</li><li>B. テスト設計の自動化は効果がない。手で書く方法に戻す</li><li>C. ツールの性能が低い。別のツールに替える</li><li>D. ケースの数が多すぎた。全体を半分に減らす</li></ul>
 <details><summary>答えと理由</summary><p><strong>正解：A</strong></p>
 <ul><li>A：「もとは1つ」が守られず、図を直す手間が予定に入っていませんでした。</li><li>B：使い方の問題で、効果がないとは言えません。</li><li>C：ツールは、図のとおりに作っています。</li><li>D：件数は、消えた原因ではありません。</li></ul>
 <p><strong>考え方</strong>：「どれが、もとの情報か」を考えます。作られた物を直すと、次に作るときに失われます。</p></details>
-<h2 id="s8">深く学ぶ</h2>
+<h2 id="s9">深く学ぶ</h2>
 <ul><li><a href="model-based-testing.html">モデルベースドテスト</a>：モデルから作る方法</li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a>：AIに設計を手伝わせる</li><li><a href="automation-roi.html">自動化のROI分析</a>：効果の計算</li></ul>
-<h2 id="s9">出典</h2>
+<h2 id="s10">出典</h2>
 <p>ISTQB テスト技術者資格制度 Advanced Level シラバス テストアナリスト 日本語版 Version 4.0.J01の3.5.2項（著作権者：ISTQB、日本語訳：JSTQB）。原文は<a class="external" href="https://www.jstqb.jp/syllabus/" target="_blank" rel="noopener noreferrer">JSTQB のシラバスのページ</a>で読めます。このページはシラバスをもとに独自に書いた解説です。公式の教材ではなく、問題も自作です。</p>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="ta-guide.html">JSTQB AL テストアナリスト解説の使い方</a></li><li><a href="ta-desk.html">困ったときに引く表（JSTQB AL テストアナリスト）</a></li><li><a href="ta-3.html">TA 第3章 テスト分析とテスト設計：全体像と用語</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="ta-3-5-1.html"><span>前へ</span>TA 3.5.1 テスト技法を選ぶ</a><a class="next" href="ta-4.html"><span>次へ</span>TA 第4章 品質特性のテスト：全体像と用語</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">良い点</a></li><li class="l2"><a href="#s3">気を付けること</a></li><li class="l2"><a href="#s4">会議室予約で使うなら</a></li><li class="l2"><a href="#s5">仕事で困ったとき</a></li><li class="l2"><a href="#s6">長文問題</a></li><li class="l3"><a href="#s7">問題1（TA-3.5.2）</a></li><li class="l2"><a href="#s8">深く学ぶ</a></li><li class="l2"><a href="#s9">出典</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">良い点</a></li><li class="l2"><a href="#s3">気を付けること</a></li><li class="l2"><a href="#s4">会議室予約で使うなら</a></li><li class="l2"><a href="#s5">順を追った例：矢印が1本増えると、何件増えるか</a></li><li class="l2"><a href="#s6">仕事で困ったとき</a></li><li class="l2"><a href="#s7">長文問題</a></li><li class="l3"><a href="#s8">問題1（TA-3.5.2）</a></li><li class="l2"><a href="#s9">深く学ぶ</a></li><li class="l2"><a href="#s10">出典</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>

@@ -34,31 +34,38 @@
 <h2 id="s4">自動化するかを決める5つの質問</h2>
 <ol><li>何回繰り返すか</li><li>内容は安定しているか。来月も同じか</li><li>結果が正しいかを、ツールで判断できるか</li><li>壊れたときに、誰がいつ直すか</li><li>自動化しない場合、何が危ないか</li></ol>
 <p>4に答えられないものは、まだ始めません。</p>
-<h2 id="s5">仕事で困ったとき</h2>
+<h2 id="s5">順を追った例：何回で元が取れるか</h2>
+<p>あるテストの組を自動化するかを、時間で考えます。数字は説明のための例です。</p>
+<ul><li>手で行うと、1回2時間</li><li>自動テストを作るのに30時間</li><li>自動にした後も、結果を見て直すのに1回30分</li></ul>
+<p>1回で減る時間は、2時間−0.5時間＝<strong>1.5時間</strong>です。30÷1.5＝<strong>20回</strong>で、作った時間を取り戻します。</p>
+<div class="table"><table><thead><tr><th scope="col">行う回数</th><th scope="col">20回になるまで</th></tr></thead><tbody><tr><td>毎週</td><td>約5か月</td></tr><tr><td>月に1回</td><td>1年8か月</td></tr><tr><td>半年に1回</td><td>10年</td></tr></tbody></table></div>
+<p>保守の手間が1回1時間30分なら、減るのは30分だけで、60回かかります。<strong>見積りで一番効くのは、作る時間より、続ける時間</strong>です。</p>
+<p>時間だけで決めるわけではありません。夜の間に結果が分かる、早く気づける、という利点も、並べて考えます。</p>
+<h2 id="s6">仕事で困ったとき</h2>
 <div class="table"><table><thead><tr><th scope="col">困りごと</th><th scope="col">考え方</th></tr></thead><tbody><tr><td>「自動化率100%」が目標になった</td><td>目的は、早く安全に公開すること。よく壊れる所と、何度も行う所の割合で見る</td></tr><tr><td>効果を示すように言われた</td><td>減った手作業の時間から、作成と保守の時間を引く。見つけた欠陥と、気づくまでの時間も添える</td></tr><tr><td>自動テストは全部合格なのに、不具合が出た</td><td>決めたことしか確かめていない。出た不具合をテストに足し、探索の時間も取る</td></tr><tr><td>ツールの担当者が異動する</td><td>1人だけが分かる状態は、大きなリスク。2人で直す日を作る</td></tr><tr><td>使っているツールの提供が終わる</td><td>テストの内容（条件、データ、期待結果）を、ツールと切り離して残しておく</td></tr></tbody></table></div>
-<h2 id="s6">長文問題</h2>
-<h3 id="s7">問題1（FL-6.2.1）</h3>
+<h2 id="s7">長文問題</h2>
+<h3 id="s8">問題1（FL-6.2.1）</h3>
 <blockquote><p>担当者は、次の4つのうち、1つだけを自動化できる。(ア) 新しい画面が、初めての人に分かりやすいかの確認。(イ) 毎週の公開の前に行う、内容の安定した120件のリグレッションテスト。(ウ) 1回だけ行う、古いデータの移行の確認。(エ) まだ仕様が毎日変わっている機能の確認。</p></blockquote>
 <p><strong>最も適切</strong>なものはどれですか。</p>
 <ul><li>A. ア</li><li>B. ウ</li><li>C. エ</li><li>D. イ</li></ul>
 <details><summary>答えと理由</summary><p><strong>正解：D</strong></p>
 <ul><li>A（ア）：分かりやすさの判断は、人に向きます。</li><li>B（ウ）：1回だけなら、作る手間を取り戻しにくいものです。ただし、データの量が多く、手では比べられないときは、比較だけをツールで行います。</li><li>C（エ）：変わるたびに直すことになります。落ち着いてから考えます。</li><li>D（イ）：何度も繰り返し、内容が安定し、結果を比べやすいので、利点が最も大きくなります。</li></ul></details>
-<h3 id="s8">問題2（FL-6.2.1）</h3>
+<h3 id="s9">問題2（FL-6.2.1）</h3>
 <p>次のうち、テスト自動化の<strong>リスク</strong>として挙げられるものはどれですか。</p>
 <ul><li>A. テスト担当者が、新しいテストを設計する時間が増える</li><li>B. ツールに頼りすぎて、人の批判的な考えが必要なことを忘れる</li><li>C. 同じ順番、同じ回数でテストが実行される</li><li>D. 欠陥に早く気づき、速く知らせることができる</li></ul>
 <details><summary>答えと理由</summary><p><strong>正解：B</strong></p>
 <ul><li>A、C、Dは、どれも利点です。</li><li>B：合格という表示だけを見て、考えるのをやめてしまうリスクです。</li></ul></details>
-<h2 id="s9">深く学ぶ</h2>
+<h2 id="s10">深く学ぶ</h2>
 <ul><li><a href="automation-roi.html">自動化のROI分析</a>、<a href="flaky-tests.html">不安定なテストの隔離</a>、<a href="framework-types.html">自動化フレームワークの種類</a>、<a href="ai-automation.html">AIを使ったテスト自動化</a></li></ul>
-<h2 id="s10">動画で見る</h2>
+<h2 id="s11">動画で見る</h2>
 <p>次の動画を準備しています。</p><ul><li>自動化は、無料ではない（約11分）</li></ul>
-<h2 id="s11">出典</h2>
+<h2 id="s12">出典</h2>
 <p>ISTQB テスト技術者資格制度 Foundation Level シラバス 日本語版 Version 2023V4.0.J02の6.2節（著作権者：ISTQB、日本語訳：JSTQB）。原文は<a class="external" href="https://www.jstqb.jp/syllabus/" target="_blank" rel="noopener noreferrer">JSTQB のシラバスのページ</a>で読めます。このページはシラバスをもとに独自に書いた解説です。公式の教材ではなく、問題も自作です。</p>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="fl-guide.html">JSTQB FL シラバス解説の使い方</a></li><li><a href="fl-desk.html">困ったときに引く表（JSTQB FL）</a></li><li><a href="fl-6.html">FL 第6章 テストツール：全体像と用語</a></li><li><a href="tm-1-6-1.html">TM 1.6 ツールの導入、ライフサイクル、メトリクス</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="fl-6-1.html"><span>前へ</span>FL 6.1 テストのためのツールによる支援</a><a class="next" href="tm-guide.html"><span>次へ</span>JSTQB AL テストマネジメント解説の使い方</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">利点</a></li><li class="l2"><a href="#s3">リスク</a></li><li class="l2"><a href="#s4">自動化するかを決める5つの質問</a></li><li class="l2"><a href="#s5">仕事で困ったとき</a></li><li class="l2"><a href="#s6">長文問題</a></li><li class="l3"><a href="#s7">問題1（FL-6.2.1）</a></li><li class="l3"><a href="#s8">問題2（FL-6.2.1）</a></li><li class="l2"><a href="#s9">深く学ぶ</a></li><li class="l2"><a href="#s10">動画で見る</a></li><li class="l2"><a href="#s11">出典</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">利点</a></li><li class="l2"><a href="#s3">リスク</a></li><li class="l2"><a href="#s4">自動化するかを決める5つの質問</a></li><li class="l2"><a href="#s5">順を追った例：何回で元が取れるか</a></li><li class="l2"><a href="#s6">仕事で困ったとき</a></li><li class="l2"><a href="#s7">長文問題</a></li><li class="l3"><a href="#s8">問題1（FL-6.2.1）</a></li><li class="l3"><a href="#s9">問題2（FL-6.2.1）</a></li><li class="l2"><a href="#s10">深く学ぶ</a></li><li class="l2"><a href="#s11">動画で見る</a></li><li class="l2"><a href="#s12">出典</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>

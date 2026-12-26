@@ -38,32 +38,38 @@
 <div class="table"><table><thead><tr><th scope="col">範囲</th><th scope="col">環境モデルを作る日数の例</th><th scope="col">1回の計算の例</th></tr></thead><tbody><tr><td>1つの部品</td><td>2日</td><td>5秒</td></tr><tr><td>部品のつながり</td><td>10日</td><td>2分</td></tr><tr><td>システム全体</td><td>40日</td><td>1時間</td></tr></tbody></table></div>
 <p>数字は説明のための例です。ある所からは、MiLを続けるより、SiLやHiLに進むほうが得になります。この「得でなくなる時期が来る」という性質は、SiLやHiLにもあります。</p>
 <p>小さい範囲なら、計算が実際の時間より<strong>速く</strong>終わることもあります。10分の動きを、5秒で見られるということです。</p>
-<h2 id="s5">仕事で困ったとき</h2>
+<h2 id="s5">順を追った例：雨の量でワイパーを変えるモデル</h2>
+<p>「雨の量が50以上なら速く、50未満なら遅く動かす」という設計を、モデルで動かしました。</p>
+<div class="table"><table><thead><tr><th scope="col">時刻</th><th scope="col">雨の量</th><th scope="col">直す前の速さ</th><th scope="col">直した後の速さ</th></tr></thead><tbody><tr><td>1秒</td><td>48</td><td>遅い</td><td>遅い</td></tr><tr><td>2秒</td><td>51</td><td>速い</td><td>遅い</td></tr><tr><td>3秒</td><td>49</td><td>遅い</td><td>遅い</td></tr><tr><td>4秒</td><td>52</td><td>速い</td><td>遅い</td></tr><tr><td>5秒</td><td>56</td><td>速い</td><td>速い</td></tr><tr><td>6秒</td><td>49</td><td>遅い</td><td>速い</td></tr></tbody></table></div>
+<p>直す前は、境目の近くで、速さが毎秒変わりました。式は設計どおりで、計算の誤りもありません。<strong>設計の考え方が足りなかった</strong>のです。</p>
+<p>そこで「55以上で速くし、45以下で遅くする。間なら、今の速さを続ける」に変えました。直した後は、1回しか変わりません。</p>
+<p>コードも電子部品もない段階で、図の条件を直すだけで済みました。同じことを車で見つけると、コード、テスト、書き込みまでやり直しになります。</p>
+<h2 id="s6">仕事で困ったとき</h2>
 <div class="table"><table><thead><tr><th scope="col">困りごと</th><th scope="col">考え方</th></tr></thead><tbody><tr><td>モデルでは合格したのに、コードで違う結果になる</td><td>MiLは設計の確かめ。コードになってからの違いは、SiL以降で見る</td></tr><tr><td>環境モデルが、本物とどれだけ近いか分からない</td><td>実際の車の記録を1つ入れ、同じ結果になるかを見る。違う範囲を書いておく</td></tr></tbody></table></div>
-<h2 id="s6">長文問題</h2>
-<h3 id="s7">問題1（AuT-3.2.1.1）</h3>
+<h2 id="s7">長文問題</h2>
+<h3 id="s8">問題1（AuT-3.2.1.1）</h3>
 <blockquote><p>坂道で車が下がらないようにする機能を、専用のツールで、動くモデルとして作った。コードはまだない。このモデルを、同じツールの中で、坂と車をまねた計算につないで動かした。</p></blockquote>
 <p>このテスト環境の説明として、<strong>正しい</strong>ものはどれですか。</p>
 <ul><li>A. SiLである。モデルを、特定の電子部品向けにコンパイルしている</li><li>B. MiLである。テスト対象は動かせるモデルで、環境モデルにつないでいる</li><li>C. HiLである。坂と車は、本物の代わりである</li><li>D. どれでもない。コードがないので、動的テストではない</li></ul>
 <details><summary>答えと理由</summary><p><strong>正解：B</strong></p>
 <ul><li>A：まだコンパイルしたソフトウェアはありません。</li><li>B：テスト対象がモデルなので、MiLです。</li><li>C：HiLには、本物の電子部品が要ります。</li><li>D：モデルを動かしているので、動かすテストができます。</li></ul>
 <p><strong>考え方</strong>：名前は「ループに入れたテスト対象が何か」で決まります。周りが何でできているかではありません。</p></details>
-<h3 id="s8">問題2（AuT-3.2.1.2）</h3>
+<h3 id="s9">問題2（AuT-3.2.1.2）</h3>
 <blockquote><p>開発の初めの段階で、機能の設計をモデルで作った。チームは、MiLで行うテストの候補を4つ挙げた。</p></blockquote>
 <p>MiLで行うものとして、<strong>最も適切</strong>なものはどれですか。</p>
 <ul><li>A. 電源の線が切れたときに、故障の記録が残るか</li><li>B. 整備の工場で、診断の機器から故障を消せるか</li><li>C. ほかの40個のECUと通信が混んだとき、0.01秒以内に反応するか</li><li>D. 止める条件と動かす条件が重なったとき、設計どおりに止まる動きが選ばれるか</li></ul>
 <details><summary>答えと理由</summary><p><strong>正解：D</strong></p>
 <ul><li>A：断線は、HiLで試すほうが楽で、安くできます。</li><li>B：診断の機能は、MiLでは普通試しません。</li><li>C：実際の時間と通信の確かめです。MiLは、実際の時間では動きません。</li><li>D：設計の考え方の確かめで、コードがなくてもできます。</li></ul>
 <p><strong>考え方</strong>：「設計の考え方」か「電気、通信、時間、診断」かで分けます。</p></details>
-<h2 id="s9">深く学ぶ</h2>
+<h2 id="s10">深く学ぶ</h2>
 <ul><li><a href="model-based-testing.html">モデルベースドテスト</a>：モデルからテストを作る</li><li><a href="au-4-2-2.html">AuT 4.2.2 バックツーバックテスト</a>：モデルとコードの結果を比べる</li></ul>
-<h2 id="s10">出典</h2>
+<h2 id="s11">出典</h2>
 <p>ISTQB テスト技術者資格制度 Foundation Level Specialist シラバス 自動車ソフトウェアテスト担当者 日本語版 Version 2.1.1.J01の3.2.1項（著作権者：ISTQB、日本語訳：JSTQB）。原文は<a class="external" href="https://www.jstqb.jp/syllabus/" target="_blank" rel="noopener noreferrer">JSTQB のシラバスのページ</a>で読めます。このページはシラバスをもとに独自に書いた解説です。公式の教材ではなく、問題も自作です。</p>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="au-guide.html">JSTQB 自動車ソフトウェアテスト担当者解説の使い方</a></li><li><a href="au-desk.html">困ったときに引く表（JSTQB 自動車ソフトウェアテスト担当者）</a></li><li><a href="au-3.html">AuT 第3章 仮想環境でのテスト：全体像と用語</a></li><li><a href="au-3-1-3.html">AuT 3.1.3 クローズドループとオープンループ</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="au-3-1-3.html"><span>前へ</span>AuT 3.1.3 クローズドループとオープンループ</a><a class="next" href="au-3-2-2.html"><span>次へ</span>AuT 3.2.2 SiL：コンパイルしたソフトを試す</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">何でできているか</a></li><li class="l2"><a href="#s3">向くこと、向かないこと</a></li><li class="l2"><a href="#s4">いつまで使うか</a></li><li class="l2"><a href="#s5">仕事で困ったとき</a></li><li class="l2"><a href="#s6">長文問題</a></li><li class="l3"><a href="#s7">問題1（AuT-3.2.1.1）</a></li><li class="l3"><a href="#s8">問題2（AuT-3.2.1.2）</a></li><li class="l2"><a href="#s9">深く学ぶ</a></li><li class="l2"><a href="#s10">出典</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">何でできているか</a></li><li class="l2"><a href="#s3">向くこと、向かないこと</a></li><li class="l2"><a href="#s4">いつまで使うか</a></li><li class="l2"><a href="#s5">順を追った例：雨の量でワイパーを変えるモデル</a></li><li class="l2"><a href="#s6">仕事で困ったとき</a></li><li class="l2"><a href="#s7">長文問題</a></li><li class="l3"><a href="#s8">問題1（AuT-3.2.1.1）</a></li><li class="l3"><a href="#s9">問題2（AuT-3.2.1.2）</a></li><li class="l2"><a href="#s10">深く学ぶ</a></li><li class="l2"><a href="#s11">出典</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>

@@ -36,31 +36,36 @@
 <h2 id="s4">リリース計画とイテレーション計画（5.1.2）</h2>
 <div class="table"><table><thead><tr><th scope="col"></th><th scope="col">リリース計画</th><th scope="col">イテレーション計画</th></tr></thead><tbody><tr><td>見る先</td><td>製品の公開まで</td><td><strong>この反復</strong>の終わりまで</td></tr><tr><td>使うもの</td><td>プロダクトバックログ</td><td>イテレーションバックログ</td></tr><tr><td>テスト担当者が加えること</td><td>テストできるストーリーと受け入れ基準を作る。プロジェクトと品質のリスクを分析する。工数を見積もる。テストアプローチを決め、公開までのテストを計画する</td><td>ストーリーの<strong>細かい</strong>リスク分析。<strong>テストしやすさ</strong>の判断。<strong>作業への分解</strong>。テスト作業の見積り。機能と非機能の面を見つけ、具体的にする</td></tr></tbody></table></div>
 <p>「大きく決める」のがリリース計画、「今回の作業にする」のがイテレーション計画です。</p>
-<h2 id="s5">仕事で困ったとき</h2>
+<h2 id="s5">順を追った例：1枚の計画書</h2>
+<p>会議室予約に「繰り返しの予約」を加える、2週間のテストの計画です。</p>
+<div class="table"><table><thead><tr><th scope="col">欄</th><th scope="col">書いたこと</th></tr></thead><tbody><tr><td>範囲</td><td>繰り返しの登録、変更、取り消し。<strong>やらないこと</strong>：1回だけの予約の画面（変えていない）</td></tr><tr><td>前提</td><td>テスト環境を、1月12日から使える。<strong>未定</strong>：祝日の扱い。総務のAさんが1月8日までに決める</td></tr><tr><td>一番のリスク</td><td>1回分だけ取り消したとき、ほかの回まで消える</td></tr><tr><td>アプローチ</td><td>状態遷移テストを厚くする。表示の文字は、探索的テストの中で見る</td></tr><tr><td>終える条件</td><td>高いリスクのテストが全部終わり、重大な欠陥が残っていない</td></tr><tr><td>日程</td><td>準備3日、実行5日、直した後の確認2日</td></tr></tbody></table></div>
+<p>合計は10日で、平日の2週間を全部使います。余りがないので、「環境が2日遅れたら、何をやめるか」も、今のうちに聞いておきます。</p>
+<p>「祝日の扱い」が決まっていないことは、この表を書くまで誰も気づきませんでした。これが、計画を書いて得たものです。</p>
+<h2 id="s6">仕事で困ったとき</h2>
 <div class="table"><table><thead><tr><th scope="col">困りごと</th><th scope="col">考え方</th></tr></thead><tbody><tr><td>前の計画書を写して、日付だけ直している</td><td>範囲、一番のリスク、終える条件の3つだけを、最初から書き直す</td></tr><tr><td>計画書が、誰にも読まれない</td><td>1枚目に「やること、やらないこと、一番の心配、決めてほしいこと」を書く</td></tr><tr><td>決まっていないことが多くて書けない</td><td>「未定、決める人、決める日」と書いて進める。計画は、分かった順に育てる</td></tr><tr><td>計画の会議に呼ばれない</td><td>「この機能は、確かめるのに外部の環境が要ります」のように、日程に響く事実を1つ持って行く</td></tr><tr><td>会社の標準から外れたい</td><td>外れてよい。理由と、代わりに行うことを書く</td></tr></tbody></table></div>
-<h2 id="s6">長文問題</h2>
-<h3 id="s7">問題1（FL-5.1.1）</h3>
+<h2 id="s7">長文問題</h2>
+<h3 id="s8">問題1（FL-5.1.1）</h3>
 <blockquote><p>担当者は、組織のテスト戦略で「全案件で行う」とされている互換性のテストを、今回は行わないことにした。使う端末が、会社が配った1機種だけだからである。計画書には何も書かなかった。後の監査で、「なぜ行わなかったのか」と聞かれ、当時の担当者は異動していて、誰も答えられなかった。</p></blockquote>
 <p>計画書の働きから見て、<strong>最も適切</strong>な指摘はどれですか。</p>
 <ul><li>A. 戦略で決まっているので、どんな場合も互換性のテストを行うべきだった</li><li>B. 計画書は日程を書くものなので、行わない理由は書かなくてよかった</li><li>C. 戦略から外れること自体は認められるが、その理由を計画書に書いておくべきだった</li><li>D. 監査は開発が終わった後のことなので、計画書とは関係がない</li></ul>
 <details><summary>答えと理由</summary><p><strong>正解：C</strong></p>
 <ul><li>A：状況に合わせて変えることはできます。端末が1機種という理由も、筋が通っています。</li><li>B：計画書は、戦略に従うこと、または外れる理由を示します。</li><li>C：省いたことではなく、理由が残っていないことが問題です。</li><li>D：後から判断の根拠を示せることも、文書の価値です。</li></ul></details>
-<h3 id="s8">問題2（FL-5.1.2）</h3>
+<h3 id="s9">問題2（FL-5.1.2）</h3>
 <p>次のうち、<strong>イテレーション計画</strong>でのテスト担当者の貢献として、<strong>最も適切</strong>なものはどれですか。</p>
 <ul><li>A. 選ばれたユーザーストーリーのテストしやすさを判断し、テストの作業に分ける</li><li>B. 製品の公開までの全体のテストアプローチを決める</li><li>C. 組織全体のテストポリシーを作る</li><li>D. プロダクトバックログ全体を見て、公開までの大きなテスト工数を見積もる</li></ul>
 <details><summary>答えと理由</summary><p><strong>正解：A</strong></p>
 <ul><li>A：この反復の終わりまでを見て、今回のストーリーを作業にしています。</li><li>B：公開までを見るので、リリース計画です。</li><li>C：組織の方針で、反復ごとに作るものではありません。</li><li>D：公開までの見積りなので、リリース計画です。</li></ul></details>
-<h2 id="s9">深く学ぶ</h2>
+<h2 id="s10">深く学ぶ</h2>
 <ul><li><a href="test-plan-document.html">テスト計画書の作り方</a>、<a href="test-strategy.html">テスト戦略とテスト計画の違い</a>、<a href="test-documents.html">テスト文書のひな形集</a>、<a href="agile-sprint.html">スプリントの中でテストを進める</a></li></ul>
-<h2 id="s10">動画で見る</h2>
+<h2 id="s11">動画で見る</h2>
 <p>次の動画を準備しています。</p><ul><li>テスト計画 ─始める前に決めること（約11分）</li><li>計画書は、なぜ書くのか（約11分）</li><li>白紙の計画書に、何を書くのか（約11分）</li><li>始める・終える・止める・戻る（約11分）</li><li>計画書は、育てるもの（約11分）</li><li>危ないことを、一覧にする（約12分）</li><li>並べたあとに、手を打つ（約11分）</li><li>いちばん厚い欄を、開いてみる（約11分）</li><li>計画の席に、テストはいるか（約12分）</li></ul>
-<h2 id="s11">出典</h2>
+<h2 id="s12">出典</h2>
 <p>ISTQB テスト技術者資格制度 Foundation Level シラバス 日本語版 Version 2023V4.0.J02の5.1.1項、5.1.2項（著作権者：ISTQB、日本語訳：JSTQB）。原文は<a class="external" href="https://www.jstqb.jp/syllabus/" target="_blank" rel="noopener noreferrer">JSTQB のシラバスのページ</a>で読めます。このページはシラバスをもとに独自に書いた解説です。公式の教材ではなく、問題も自作です。</p>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="fl-guide.html">JSTQB FL シラバス解説の使い方</a></li><li><a href="fl-desk.html">困ったときに引く表（JSTQB FL）</a></li><li><a href="fl-5.html">FL 第5章 テスト活動のマネジメント：全体像と用語</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="fl-5.html"><span>前へ</span>FL 第5章 テスト活動のマネジメント：全体像と用語</a><a class="next" href="fl-5-1b.html"><span>次へ</span>FL 5.1.3 開始基準と終了基準</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">計画書の目的（5.1.1）</a></li><li class="l2"><a href="#s3">典型的な内容</a></li><li class="l2"><a href="#s4">リリース計画とイテレーション計画（5.1.2）</a></li><li class="l2"><a href="#s5">仕事で困ったとき</a></li><li class="l2"><a href="#s6">長文問題</a></li><li class="l3"><a href="#s7">問題1（FL-5.1.1）</a></li><li class="l3"><a href="#s8">問題2（FL-5.1.2）</a></li><li class="l2"><a href="#s9">深く学ぶ</a></li><li class="l2"><a href="#s10">動画で見る</a></li><li class="l2"><a href="#s11">出典</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">計画書の目的（5.1.1）</a></li><li class="l2"><a href="#s3">典型的な内容</a></li><li class="l2"><a href="#s4">リリース計画とイテレーション計画（5.1.2）</a></li><li class="l2"><a href="#s5">順を追った例：1枚の計画書</a></li><li class="l2"><a href="#s6">仕事で困ったとき</a></li><li class="l2"><a href="#s7">長文問題</a></li><li class="l3"><a href="#s8">問題1（FL-5.1.1）</a></li><li class="l3"><a href="#s9">問題2（FL-5.1.2）</a></li><li class="l2"><a href="#s10">深く学ぶ</a></li><li class="l2"><a href="#s11">動画で見る</a></li><li class="l2"><a href="#s12">出典</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>

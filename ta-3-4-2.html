@@ -34,25 +34,29 @@
 <p>ひな型や業界の標準から始めてもかまいません。ただし、<strong>自分の製品に合う項目だけ</strong>にします。</p>
 <h2 id="s3">項目を直す</h2>
 <div class="table"><table><thead><tr><th scope="col">直す前</th><th scope="col">困ること</th><th scope="col">直した後</th></tr></thead><tbody><tr><td>日付に問題はないか</td><td>何を見るか分からない</td><td>月末をまたぐ予約が、両方の月の一覧に出るか</td></tr><tr><td>使いやすく、速いか</td><td>2つを聞いている。測れない</td><td>検索の結果が、2秒以内に出るか</td></tr><tr><td>予約の画面を開いて、部屋Bを選んで……</td><td>手順になっている</td><td>定員を超える人数を、断るか</td></tr><tr><td>エラーの表示を確認する</td><td>問いでない</td><td>エラーの文に、次に行うことが書いてあるか</td></tr></tbody></table></div>
-<h2 id="s4">仕事で困ったとき</h2>
+<h2 id="s4">順を追った例：1つの欠陥から、項目を作る</h2>
+<blockquote><p>見逃した欠陥：23時から24時の予約が、当日の一覧に出なかった。</p></blockquote>
+<div class="table"><table><thead><tr><th scope="col">書き方</th><th scope="col">項目</th><th scope="col">評価</th></tr></thead><tbody><tr><td>狭すぎる</td><td>23時から24時の予約が、一覧に出るか</td><td>同じ欠陥しか見つからない</td></tr><tr><td>広すぎる</td><td>時刻の扱いは正しいか</td><td>何を見るか分からない</td></tr><tr><td>ちょうどよい</td><td>1日の始めと終わりに接する予約が、一覧、検索、集計のすべてに出るか</td><td>似た欠陥も見つかり、はい、いいえで答えられる</td></tr></tbody></table></div>
+<p>こつは、欠陥の<strong>種類</strong>（1日の境目）と、<strong>見る場所</strong>（一覧、検索、集計）を分けて考えることです。種類はそのまま残し、場所を少し広げます。</p>
+<h2 id="s5">仕事で困ったとき</h2>
 <div class="table"><table><thead><tr><th scope="col">困りごと</th><th scope="col">考え方</th></tr></thead><tbody><tr><td>項目が150もあり、誰も使わない</td><td>1年間、何も見つけていない項目を外す。1つのまとまりを10項目までにする</td></tr><tr><td>全部に印が付いているのに、欠陥が漏れる</td><td>問いがあいまい。漏れた欠陥を、項目に変える</td></tr><tr><td>一覧にないことを試さなくなる</td><td>最後に「一覧にないことを15分調べる」時間を取る</td></tr></tbody></table></div>
-<h2 id="s5">長文問題</h2>
-<h3 id="s6">問題1（TA-3.4.2）</h3>
+<h2 id="s6">長文問題</h2>
+<h3 id="s7">問題1（TA-3.4.2）</h3>
 <blockquote><p>「繰り返しの予約」の経験ベースのテストのために、チェックリストを作る。使うのは、製品をよく知る担当者。過去の欠陥は「祝日と重なると、予約が消える」「うるう年の2月29日に、画面が止まる」の2つ。</p></blockquote>
 <p>項目として、<strong>最も適切</strong>なものはどれですか。</p>
 <ul><li>A. 日付の処理は適切か</li><li>B. 祝日とうるう年と月末の処理が正しく、画面も見やすく、速いか</li><li>C. 予約の画面を開き、毎週を選び、開始の日に4月1日を入れ、登録を押し、一覧を開く</li><li>D. 繰り返しの日が祝日に当たったとき、その回の予約が一覧に残っているか</li></ul>
 <details><summary>答えと理由</summary><p><strong>正解：D</strong></p>
 <ul><li>A：「適切」の意味が、人で変わります。</li><li>B：いくつものことを1つにしていて、「いいえ」のとき、どれか分かりません。</li><li>C：操作の手順です。詳しい人には要らず、何を確かめるかも書いてありません。</li><li>D：過去の欠陥をもとに、「はい」「いいえ」で答えられる1つのことを聞いています。</li></ul>
 <p><strong>考え方</strong>：「1つのことか」「はい、いいえで答えられるか」「この製品に合うか」の順に見ます。</p></details>
-<h2 id="s7">深く学ぶ</h2>
+<h2 id="s8">深く学ぶ</h2>
 <ul><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a>：チェックリストの基本</li><li><a href="error-guessing.html">エラー推測</a>：誤りを予想する</li><li><a href="defect-analysis.html">不具合のデータを分類して読む（ODC、ゾーン分析）</a>：過去の欠陥の使い方</li></ul>
-<h2 id="s8">出典</h2>
+<h2 id="s9">出典</h2>
 <p>ISTQB テスト技術者資格制度 Advanced Level シラバス テストアナリスト 日本語版 Version 4.0.J01の3.4.2項（著作権者：ISTQB、日本語訳：JSTQB）。原文は<a class="external" href="https://www.jstqb.jp/syllabus/" target="_blank" rel="noopener noreferrer">JSTQB のシラバスのページ</a>で読めます。このページはシラバスをもとに独自に書いた解説です。公式の教材ではなく、問題も自作です。</p>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="ta-guide.html">JSTQB AL テストアナリスト解説の使い方</a></li><li><a href="ta-desk.html">困ったときに引く表（JSTQB AL テストアナリスト）</a></li><li><a href="ta-3.html">TA 第3章 テスト分析とテスト設計：全体像と用語</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="ta-3-4-1.html"><span>前へ</span>TA 3.4.1 テストチャーター</a><a class="next" href="ta-3-4-3.html"><span>次へ</span>TA 3.4.3 クラウドテスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">作る手順</a></li><li class="l2"><a href="#s3">項目を直す</a></li><li class="l2"><a href="#s4">仕事で困ったとき</a></li><li class="l2"><a href="#s5">長文問題</a></li><li class="l3"><a href="#s6">問題1（TA-3.4.2）</a></li><li class="l2"><a href="#s7">深く学ぶ</a></li><li class="l2"><a href="#s8">出典</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">作る手順</a></li><li class="l2"><a href="#s3">項目を直す</a></li><li class="l2"><a href="#s4">順を追った例：1つの欠陥から、項目を作る</a></li><li class="l2"><a href="#s5">仕事で困ったとき</a></li><li class="l2"><a href="#s6">長文問題</a></li><li class="l3"><a href="#s7">問題1（TA-3.4.2）</a></li><li class="l2"><a href="#s8">深く学ぶ</a></li><li class="l2"><a href="#s9">出典</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>

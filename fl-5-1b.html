@@ -37,31 +37,36 @@
 <p><strong>なります。ただし条件があります。</strong> 関係者がこれ以上テストせずに公開するリスクを<strong>確かめて、受け入れた</strong>ときです。</p>
 <div class="table"><table><thead><tr><th scope="col">同じ「時間切れ」でも</th><th scope="col"></th></tr></thead><tbody><tr><td>よくない</td><td>「時間なので終わりました」とだけ伝える</td></tr><tr><td>よい</td><td>「返金の15件が未確認です。誤ると1件あたり最大3万円の返しすぎが起きます。このまま公開するか、返金だけ後にするか、選んでください」と伝え、決めた人と理由を残す</td></tr></tbody></table></div>
 <p>テスト担当者は、終えることを<strong>決める人ではなく、決められるようにする人</strong>です。</p>
-<h2 id="s5">仕事で困ったとき</h2>
+<h2 id="s5">順を追った例：開始基準を1つ満たさない日</h2>
+<p>システムテストを始める朝、チームは基準を1つずつ見ました。</p>
+<div class="table"><table><thead><tr><th scope="col">開始基準</th><th scope="col">結果</th></tr></thead><tbody><tr><td>担当者と権限がそろっている</td><td>満たす</td></tr><tr><td>テスト環境に、決めた版が入っている</td><td>満たす</td></tr><tr><td>テストデータがある</td><td>満たす</td></tr><tr><td>スモークテストが全部合格</td><td><strong>満たさない</strong>。12件中1件、メールの通知が不合格</td></tr></tbody></table></div>
+<ol><li><strong>何が止まるか</strong>を調べる：通知を確かめる18件は行えない。予約と料金の90件は行える</li><li><strong>始めた場合に起きること</strong>を書く：通知を直した版が来たら、環境の入れ替えと、スモークテストのやり直しに半日かかる</li><li><strong>選べる形にして伝える</strong>：「予約と料金だけ今日から始め、通知は直ってから行う案と、全部を待つ案があります」</li><li>決めた人と、理由を残す</li></ol>
+<p>「1件くらい」と黙って始めると、後で18件が行えない理由を、改めて説明することになります。基準は、止まるためだけでなく、<strong>分かったうえで進む</strong>ためにも使います。</p>
+<h2 id="s6">仕事で困ったとき</h2>
 <div class="table"><table><thead><tr><th scope="col">困りごと</th><th scope="col">考え方</th></tr></thead><tbody><tr><td>開始基準を満たしていないのに「始めて」と言われる</td><td>満たしていない項目と、始めた場合に起きることを1行ずつ示す。できる一部だけ始める案も出す</td></tr><tr><td>「不具合0件」が終了基準になっている</td><td>軽いものまで直すのか、報告されなくなるだけにならないかを話し、重大度ごとの条件にする</td></tr><tr><td>基準を満たしたが、不安が残る</td><td>不安の中身を書き出す。基準にない観点なら、次から足す</td></tr><tr><td>完了の定義が、人によって違う</td><td>「コードを書いた」「テストした」「見せられる」のどこまでかを、項目にして貼る</td></tr><tr><td>基準が多すぎて、守られない</td><td>満たさないと本当に止める項目だけを残す</td></tr></tbody></table></div>
-<h2 id="s6">長文問題</h2>
-<h3 id="s7">問題1（FL-5.1.3）</h3>
+<h2 id="s7">長文問題</h2>
+<h3 id="s8">問題1（FL-5.1.3）</h3>
 <blockquote><p>システムテストの終了基準は「要件カバレッジ100%、重大な欠陥の残り0件」である。期限の日、カバレッジは94%、重大な欠陥は0件だった。残りの6%は、年に1回だけ使う棚卸しの機能である。担当者は、未確認の機能、使われる時期（4か月後）、誤ったときの影響をまとめた。事業の責任者は、「棚卸しは来月までに確かめる」という条件で公開を決め、記録に残した。</p></blockquote>
 <p><strong>最も適切</strong>な説明はどれですか。</p>
 <ul><li>A. カバレッジが100%ではないので、どんな場合も公開してはならない</li><li>B. リスクを関係者が確かめて受け入れているので、この終わり方は認められる</li><li>C. 終了基準はテスト担当者だけで変えてよいので、責任者の判断は要らなかった</li><li>D. 残りが6%なので、伝えずに公開しても問題はなかった</li></ul>
 <details><summary>答えと理由</summary><p><strong>正解：B</strong></p>
 <ul><li>A：ほかの基準を満たさなくても、関係者がリスクを確かめて受け入れれば、終えることが認められます。</li><li>B：未確認の中身と影響が分かり、決める人が決め、記録もあります。</li><li>C：リスクを受け入れるのは、事業に責任を持つ関係者です。</li><li>D：割合が小さくても、影響が小さいとは限りません。伝えなければ、受け入れたことになりません。</li></ul></details>
-<h3 id="s8">問題2（FL-5.1.3）</h3>
+<h3 id="s9">問題2（FL-5.1.3）</h3>
 <p>次のうち、<strong>開始基準</strong>の例として<strong>最も適切</strong>なものはどれですか。</p>
 <ul><li>A. 計画したテストケースを、すべて実行した</li><li>B. 欠陥密度が決めた値より低い</li><li>C. 見つけた欠陥を、すべて報告した</li><li>D. 引き渡された版で、スモークテストがすべて合格している</li></ul>
 <details><summary>答えと理由</summary><p><strong>正解：D</strong></p>
 <ul><li>A、C：行うべき活動を終えたかを見る、終了基準です。</li><li>B：どこまで徹底したかを見る、終了基準です。</li><li>D：テスト対象の初めの品質を確かめる、開始基準です。</li></ul></details>
-<h2 id="s9">深く学ぶ</h2>
+<h2 id="s10">深く学ぶ</h2>
 <ul><li><a href="test-plan-document.html">テスト計画書の作り方</a>、<a href="smoke-sanity.html">スモークテストとサニティテスト</a>、<a href="ci-pipeline.html">パイプラインと品質ゲート</a>、<a href="test-progress-curve.html">テスト消化曲線</a></li></ul>
-<h2 id="s10">動画で見る</h2>
+<h2 id="s11">動画で見る</h2>
 <p>次の動画を準備しています。</p><ul><li>いつ始めて、いつ終えるか（約12分）</li></ul>
-<h2 id="s11">出典</h2>
+<h2 id="s12">出典</h2>
 <p>ISTQB テスト技術者資格制度 Foundation Level シラバス 日本語版 Version 2023V4.0.J02の5.1.3項（著作権者：ISTQB、日本語訳：JSTQB）。原文は<a class="external" href="https://www.jstqb.jp/syllabus/" target="_blank" rel="noopener noreferrer">JSTQB のシラバスのページ</a>で読めます。このページはシラバスをもとに独自に書いた解説です。公式の教材ではなく、問題も自作です。</p>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="index.html">このサイトについて</a></li><li><a href="fl-guide.html">JSTQB FL シラバス解説の使い方</a></li><li><a href="fl-desk.html">困ったときに引く表（JSTQB FL）</a></li><li><a href="fl-5.html">FL 第5章 テスト活動のマネジメント：全体像と用語</a></li><li><a href="tm-1-4-3.html">TM 1.4.3 スマートの法則でテスト目的を決める</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="fl-5-1a.html"><span>前へ</span>FL 5.1 テスト計画と計画への貢献</a><a class="next" href="fl-5-1c.html"><span>次へ</span>FL 5.1.4 見積り技法</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-25</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">2つの基準</a></li><li class="l3"><a href="#s3">典型的な中身</a></li><li class="l2"><a href="#s4">時間切れは、終了基準になるか</a></li><li class="l2"><a href="#s5">仕事で困ったとき</a></li><li class="l2"><a href="#s6">長文問題</a></li><li class="l3"><a href="#s7">問題1（FL-5.1.3）</a></li><li class="l3"><a href="#s8">問題2（FL-5.1.3）</a></li><li class="l2"><a href="#s9">深く学ぶ</a></li><li class="l2"><a href="#s10">動画で見る</a></li><li class="l2"><a href="#s11">出典</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">まず、ここをつかむ</a></li><li class="l2"><a href="#s2">2つの基準</a></li><li class="l3"><a href="#s3">典型的な中身</a></li><li class="l2"><a href="#s4">時間切れは、終了基準になるか</a></li><li class="l2"><a href="#s5">順を追った例：開始基準を1つ満たさない日</a></li><li class="l2"><a href="#s6">仕事で困ったとき</a></li><li class="l2"><a href="#s7">長文問題</a></li><li class="l3"><a href="#s8">問題1（FL-5.1.3）</a></li><li class="l3"><a href="#s9">問題2（FL-5.1.3）</a></li><li class="l2"><a href="#s10">深く学ぶ</a></li><li class="l2"><a href="#s11">動画で見る</a></li><li class="l2"><a href="#s12">出典</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
