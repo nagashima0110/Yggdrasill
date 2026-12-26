@@ -79,3 +79,44 @@
     if (!e.target.closest(".search")) box.hidden = true;
   });
 })();
+
+// トップページの体験。仕様は2〜12人だが、12人だけ断られる不具合をわざと入れてある
+(function () {
+  "use strict";
+  var form = document.getElementById("trial-form");
+  if (!form) return;
+  var input = document.getElementById("trial-n"), say = document.getElementById("trial-say"), more = document.getElementById("trial-more");
+  var tried = {}, count = 0, found = false;
+
+  function shape(parent, name, attrs) {
+    var el = document.createElementNS("http://www.w3.org/2000/svg", name);
+    Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+    return parent.appendChild(el);
+  }
+  function mark(n, ok, bug) {
+    form.parentNode.querySelectorAll(".marks").forEach(function (g) {
+      var r = +g.dataset.r, x = g.dataset.step * (n + 0.5), y = r * 2.5, d = r * 0.65;
+      var m = shape(g, "g", { "class": "mark" + (ok ? " ok" : "") + (bug ? " bug" : "") });
+      shape(m, "circle", { cx: x, cy: y, r: r, style: "stroke-width:" + r / 3.5 });
+      if (!ok) shape(m, "path", { d: "M" + (x - d) + " " + (y - d) + "l" + 2 * d + " " + 2 * d + "m0 " + -2 * d + "l" + -2 * d + " " + 2 * d, style: "stroke-width:" + r / 3 });
+    });
+  }
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var n = Number(input.value), ok = n >= 2 && n < 12, bug = n === 12, head = document.createElement("b"), rest;
+    if (!tried[n]) { tried[n] = true; count++; if (n <= 14) mark(n, ok, bug); }
+    if (bug) {
+      head.textContent = "12人は、断られました。不具合を見つけました（" + count + "回目）";
+      rest = "仕様では12人まで予約できます。範囲の端を狙うこの方法を、境界値分析と呼びます。";
+    } else {
+      head.textContent = n + "人は、" + (ok ? "予約できました" : "断られました");
+      rest = "仕様どおりです。" + (found ? "" : count >= 4 ? "ヒント：範囲の端の人数を試してみましょう。" : "ほかの人数も試してみましょう。");
+    }
+    found = found || bug;
+    say.classList.toggle("hit", bug);
+    say.textContent = "";
+    say.append(head, document.createElement("br"), rest);
+    if (bug) say.append(more.content.cloneNode(true));
+    input.select();
+  });
+})();
