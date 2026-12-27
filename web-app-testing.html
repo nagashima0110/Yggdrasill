@@ -65,11 +65,17 @@
 <div class="table"><table><thead><tr><th scope="col">観点</th><th scope="col">入れる値</th><th scope="col">期待結果</th></tr></thead><tbody><tr><td>空</td><td>何も入れない</td><td>「会議名を入力してください」と出る</td></tr><tr><td>空白だけ</td><td>全角の空白を3つ</td><td>空と同じ扱いになる（仕様を確認）</td></tr><tr><td>最大の長さ</td><td>50文字</td><td>登録でき、一覧で50文字とも読める</td></tr><tr><td>最大＋1</td><td>51文字</td><td>理由が出る。<strong>黙って50文字に切らない</strong></td></tr><tr><td>記号</td><td><code>&lt;b&gt;定例&lt;/b&gt;</code></td><td>太字にならず、入れたとおりに見える</td></tr><tr><td>絵文字</td><td>📅定例</td><td>登録でき、一覧、メール、CSVで同じに見える</td></tr></tbody></table></div>
 <h3 id="s14">絵文字や「𠮷」が壊れる理由</h3>
 <p>コンピューターは、文字を番号で覚えています。昔に決めた番号の範囲では足りなくなり、後から範囲を広げました。広げた所にある文字は、<strong>2つ分の場所を使って表します</strong>。この2つ組を、サロゲートペアと呼びます。</p>
-<div class="table"><table><thead><tr><th scope="col">文字</th><th scope="col">見た目の数</th><th scope="col">JavaScriptの <code>length</code></th><th scope="col">UTF-8のバイト数</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td><td>1</td></tr><tr><td>髙</td><td>1</td><td>1</td><td>3</td></tr><tr><td>𠮷（上が「土」）</td><td>1</td><td>2</td><td>4</td></tr><tr><td>📅</td><td>1</td><td>2</td><td>4</td></tr><tr><td>👨‍👩‍👧</td><td>1</td><td>8</td><td>18</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">文字</th><th scope="col">見た目の数</th><th scope="col">JavaScriptの <code>length</code></th><th scope="col">UTF-8のバイト数</th></tr></thead><tbody><tr><td>A</td><td>1</td><td>1</td><td>1</td></tr><tr><td>髙</td><td>1</td><td>1</td><td>3</td></tr><tr><td>𠮷（上が「土」）</td><td>1</td><td>2</td><td>4</td></tr><tr><td>𠮟（右が「七」に似た形）</td><td>1</td><td>2</td><td>4</td></tr><tr><td>📅</td><td>1</td><td>2</td><td>4</td></tr><tr><td>👨‍👩‍👧</td><td>1</td><td>8</td><td>18</td></tr></tbody></table></div>
 <p>最後の家族の絵文字は、3人の絵文字を見えない文字でつないだものです。見た目は1つでも、中は8つ分あります。</p>
 <p>ここから、試すことが決まります。</p>
 <ul><li><strong>文字数の上限</strong>：50文字までの欄に、絵文字を50個入れる。画面とサーバーで数え方が違うと、片方だけが断る。</li><li><strong>途中で切る処理</strong>：一覧で「先頭の10文字だけ」を出す所に、10文字目が絵文字の会議名を出す。半分に切れると、「�」のような記号になる。</li><li><strong>保存</strong>：データベースの設定によっては、4バイトの文字を保存できない。エラーになるか、その文字から後ろが消える。</li><li><strong>受け渡し</strong>：CSV、メール、ほかのシステムへ渡した後も、同じ文字かを見る。</li></ul>
 <p>「髙」（はしごだか）は、サロゲートペアではありません。こちらが壊れるのは、古い文字の一覧に入っていないためです。原因が違うので、<strong>「𠮷」と「髙」は両方試します</strong>。</p>
+<p>「しかる」の字も、よい例です。見た目がほとんど同じで、番号の違う文字が2つあります。</p>
+<div class="table"><table><thead><tr><th scope="col">文字</th><th scope="col">文字の番号</th><th scope="col">サロゲートペア</th></tr></thead><tbody><tr><td>叱</td><td>53F1</td><td>ではない</td></tr><tr><td>𠮟</td><td>20B9F</td><td>である</td></tr></tbody></table></div>
+<ul><li><strong>入れた文字が、別の字に変わっていないか</strong>：20B9Fの字で登録し、53F1の字や「?」に変わっていないかを見る。</li><li><strong>検索で、両方が見つかるべきか</strong>：片方の字で探したとき、もう片方の字で書いた会議名も出すのか。仕様に書かれていなければ、質問する。</li></ul>
+<p>目で見ても区別できないので、番号で確かめます。ブラウザーの開発者ツールを開き、コンソールに次のように書いて、登録された文字を引用符の中に貼り付けます。</p>
+<pre><code>&quot;𠮟&quot;.codePointAt(0).toString(16)</code></pre>
+<p><code>20b9f</code> と出れば、入れた文字のままです。<code>53f1</code> と出れば、途中で別の字に変わっています。</p>
 <h3 id="s15">「最大＋1」は、登録された結果まで見る</h3>
 <p>「最大＋1」では、断られると思い込みがちです。実際には、後ろの1文字が消えて登録される、という形の不具合がよくあります。だから、登録された結果まで見ます。</p>
 <h2 id="s16">間違えやすい点</h2>
@@ -92,7 +98,7 @@
 <h2 id="s25">次に学ぶこと</h2>
 <ul><li>使いやすさを深く：<a href="usability-testing.html">ユーザビリティテスト</a></li><li>誰でも使えるか：<a href="accessibility-testing.html">アクセシビリティテスト</a></li><li>環境の組み合わせ：<a href="compatibility-testing.html">互換性と構成のテスト</a></li><li>自由に試しながら調べる：<a href="exploratory-testing.html">探索的テスト</a></li><li>スマートフォンの観点：<a href="mobile-testing.html">モバイルテスト</a></li></ul>
 <h2 id="s26">社外の参考資料</h2>
-<ul><li><a class="external" href="https://waic.jp/translations/WCAG22/" target="_blank" rel="noopener noreferrer">WCAG 2.2 日本語訳（ウェブアクセシビリティ基盤委員会）</a></li><li><a class="external" href="https://codezine.jp/article/detail/1592" target="_blank" rel="noopener noreferrer">サロゲートペア入門（CodeZine）</a>：2007年の記事です。仕組みの理解に使い、環境の説明は当時のものとして読んでください</li></ul>
+<ul><li><a class="external" href="https://waic.jp/translations/WCAG22/" target="_blank" rel="noopener noreferrer">WCAG 2.2 日本語訳（ウェブアクセシビリティ基盤委員会）</a></li><li><a class="external" href="https://codezine.jp/article/detail/1592" target="_blank" rel="noopener noreferrer">サロゲートペア入門（CodeZine）</a>：文字の番号を2つ組に変える計算を、JavaScriptの例で説明した2007年の記事です。記事の「1文字は2バイト、サロゲートペアは4バイト」は、UTF-16という方式での数です。上の表のUTF-8のバイト数とは、数え方が違います。Windows VistaやXPの説明は、当時のものとして読んでください</li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="test-type-list.html">テストの種類の一覧</a></li><li><a href="practice-app.html">練習用サイトで不具合を探す</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="security-testing.html"><span>前へ</span>セキュリティテストの基本</a><a class="next" href="test-type-list.html"><span>次へ</span>テストの種類の一覧</a></nav>
