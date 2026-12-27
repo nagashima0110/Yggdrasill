@@ -69,31 +69,34 @@ for n in (30, 300, 3000):
 # 3000 0.10%</code></pre>
 <p>300件とも成功すれば、「失敗の割合は1%より小さい。この言い方は、95%の確かさで正しい」と言えます。<strong>「3÷件数」</strong>と覚えると、暗算できます（3÷300＝1%）。</p>
 <p>この計算は、<strong>使われ方の割合のとおりに、偏りなく選んだ</strong>ときだけ使えます。人が選んだテストケースの結果には使えません。</p>
-<h2 id="s7">間違えやすい点</h2>
-<h3 id="s8">めったに使わない機能を、試さないままにする</h3>
+<h2 id="s7">操作して試す</h2>
+<section class="try" data-trial="statistical-testing" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s8">間違えやすい点</h2>
+<h3 id="s9">めったに使わない機能を、試さないままにする</h3>
 <p>「年に1回の締め処理」は割合が小さいので、ほとんど選ばれません。しかし、失敗したときの影響は大きいことがあります。影響の大きいものは、<a href="risk-based-testing.html">リスクベースドテスト</a>で別に選びます。</p>
-<h3 id="s9">古い記録を使う</h3>
+<h3 id="s10">古い記録を使う</h3>
 <p>新しい機能の使われ方は、前の記録にありません。業務の担当者に予想を聞き、公開した後に直します。</p>
-<h3 id="s10">不具合を直しながら、数え続ける</h3>
+<h3 id="s11">不具合を直しながら、数え続ける</h3>
 <p>途中でプログラムが変わると、前の結果は使えません。直した後に数え直します。直しながら見る場合は、<a href="reliability-growth.html">信頼度成長曲線</a>を使います。</p>
-<h2 id="s11">練習</h2>
+<h2 id="s12">練習</h2>
 <ol><li>1,000件を割合のとおりに実行し、全部成功しました。失敗の割合の上の限界は、約何%ですか。</li><li>失敗の割合が0.1%より小さいことを示すには、約何件の成功が必要ですか。</li></ol>
 <details><summary>答えを見る</summary><ol><li>3÷1,000＝<strong>約0.3%</strong></li><li>3÷0.001＝<strong>約3,000件</strong></li></ol>
 <p>小さい割合を示すには、多くの件数が要ります。自動で実行できることが前提です。</p></details>
-<h2 id="s12">よくある質問</h2>
-<h3 id="s13">性能テストで使う割合と、同じものですか</h3>
+<h2 id="s13">よくある質問</h2>
+<h3 id="s14">性能テストで使う割合と、同じものですか</h3>
 <p>もとになる考え方は同じです。<a href="load-testing.html">負荷テスト</a>でも、検索が7割、予約が3割のように、使われ方に合わせます。見るものが違い、負荷テストは速さ、統計的テストは失敗の割合です。</p>
-<h3 id="s14">サンプリングテストとは、違いますか</h3>
+<h3 id="s15">サンプリングテストとは、違いますか</h3>
 <p>サンプリングは、作ってあるテストケースから一部を抜き出し、残りの不具合の数を予想する方法です。<a href="interim-quality.html">途中の品質を確かめる（探針、品質マップ）</a>で説明しています。</p>
-<h2 id="s15">次に学ぶこと</h2>
+<h2 id="s16">次に学ぶこと</h2>
 <ul><li>くじ引きの方法を知る：<a href="random-testing.html">ランダムテストとモンキーテスト</a></li><li>不具合の減り方を見る：<a href="reliability-growth.html">信頼度成長曲線</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="technique-map.html">テスト技法の地図</a></li><li><a href="random-testing.html">ランダムテストとモンキーテスト</a></li><li><a href="ta-3-1-3.html">TA 3.1.3 ランダムテスト</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="random-testing.html"><span>前へ</span>ランダムテストとモンキーテスト</a><a class="next" href="timing-testing.html"><span>次へ</span>タイミングテストと割り込みテスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">言葉の説明</a></li><li class="l2"><a href="#s3">どんなときに使うか</a></li><li class="l2"><a href="#s4">手順</a></li><li class="l2"><a href="#s5">例題：会議室の予約</a></li><li class="l2"><a href="#s6">失敗の割合を見積もる</a></li><li class="l2"><a href="#s7">間違えやすい点</a></li><li class="l3"><a href="#s8">めったに使わない機能を、試さないままにする</a></li><li class="l3"><a href="#s9">古い記録を使う</a></li><li class="l3"><a href="#s10">不具合を直しながら、数え続ける</a></li><li class="l2"><a href="#s11">練習</a></li><li class="l2"><a href="#s12">よくある質問</a></li><li class="l3"><a href="#s13">性能テストで使う割合と、同じものですか</a></li><li class="l3"><a href="#s14">サンプリングテストとは、違いますか</a></li><li class="l2"><a href="#s15">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">言葉の説明</a></li><li class="l2"><a href="#s3">どんなときに使うか</a></li><li class="l2"><a href="#s4">手順</a></li><li class="l2"><a href="#s5">例題：会議室の予約</a></li><li class="l2"><a href="#s6">失敗の割合を見積もる</a></li><li class="l2"><a href="#s7">操作して試す</a></li><li class="l2"><a href="#s8">間違えやすい点</a></li><li class="l3"><a href="#s9">めったに使わない機能を、試さないままにする</a></li><li class="l3"><a href="#s10">古い記録を使う</a></li><li class="l3"><a href="#s11">不具合を直しながら、数え続ける</a></li><li class="l2"><a href="#s12">練習</a></li><li class="l2"><a href="#s13">よくある質問</a></li><li class="l3"><a href="#s14">性能テストで使う割合と、同じものですか</a></li><li class="l3"><a href="#s15">サンプリングテストとは、違いますか</a></li><li class="l2"><a href="#s16">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

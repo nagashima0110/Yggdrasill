@@ -82,34 +82,37 @@ for i, name in enumerate(names):
 <h2 id="s11">どれを使えばよいか</h2>
 <div class="table"><table><thead><tr><th scope="col">知りたいこと</th><th scope="col">使う網羅</th><th scope="col">主に使う人</th></tr></thead><tbody><tr><td>頼まれたことを、全部試したか</td><td>要求カバレッジ</td><td>テストの担当者、管理者</td></tr><tr><td>設定の組み合わせに、偏りがないか</td><td>組み合わせカバレッジ</td><td>テストの担当者</td></tr><tr><td>操作の順番による問題はないか</td><td>Nスイッチカバレッジ</td><td>テストの担当者</td></tr><tr><td>複雑な条件の、1つずつが働いているか</td><td>MC/DCカバレッジ</td><td>開発担当、単体テストの担当者</td></tr></tbody></table></div>
 <p>最初に要るのは要求カバレッジです。ほかの3つは、心配な機能にだけ使います。</p>
-<h2 id="s12">間違えやすい点</h2>
-<h3 id="s13">100%なら、不具合がないと思う</h3>
+<h2 id="s12">操作して試す</h2>
+<section class="try" data-trial="advanced-coverage" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s13">間違えやすい点</h2>
+<h3 id="s14">100%なら、不具合がないと思う</h3>
 <p>網羅は「通った」ことを示すだけです。書かれていない処理（作り忘れ）は、プログラムの網羅では見つかりません。要求の網羅と一緒に使います。</p>
-<h2 id="s14">練習</h2>
+<h2 id="s15">練習</h2>
 <p>条件が「管理者 または 予約した本人」のとき、MC/DCを満たす最も少ないテストを書いてください。</p>
 <details><summary>答えを見る</summary><p>3件です。（管理者、本人）＝（真、偽）、（偽、真）、（偽、偽）。</p>
 <p>1件目と3件目で管理者の効き目、2件目と3件目で本人の効き目を示せます。</p></details>
-<h2 id="s15">もう1問</h2>
+<h2 id="s16">もう1問</h2>
 <p>次の状態の動きについて、0スイッチと1スイッチを全部挙げてください。</p>
 <blockquote><p>経費申請：下書き → 申請中（申請する）、申請中 → 下書き（差し戻す）、申請中 → 承認済み（承認する）</p></blockquote>
 <details><summary>答えを見る</summary><p><strong>0スイッチ</strong>：3つ（申請する、差し戻す、承認する）</p>
 <p><strong>1スイッチ</strong>：3つ</p>
 <ul><li>申請する → 差し戻す</li><li>申請する → 承認する</li><li>差し戻す → 申請する（直して、もう一度申請する）</li></ul>
 <p>「承認する」の後には何も続きません。3つ目は、差し戻したときのコメントや、古い金額が残っていないかを確かめる、よいテストになります。</p></details>
-<h2 id="s16">よくある質問</h2>
-<h3 id="s17">100%を目指すべきですか</h3>
+<h2 id="s17">よくある質問</h2>
+<h3 id="s18">100%を目指すべきですか</h3>
 <p>要求カバレッジは、原則として100%を目指します。確かめない要求があるなら、関係者と決めて記録します。ほかの網羅は、費用と心配の大きさで決めます。</p>
-<h3 id="s18">数字は、高いほど品質が良いのですか</h3>
+<h3 id="s19">数字は、高いほど品質が良いのですか</h3>
 <p>そうとは限りません。数字は「どこまで試したか」で、「どれだけ良いか」ではありません。低いときは、確かめていない所があると分かります。高いときに分かるのは、「この数え方では、残りが少ない」ことだけです。</p>
-<h2 id="s19">次に学ぶこと</h2>
+<h2 id="s20">次に学ぶこと</h2>
 <ul><li>基本の網羅から学ぶ：<a href="branch-coverage.html">ブランチカバレッジ</a></li><li>他の基準と比べる：<a href="whitebox-coverage.html">ホワイトボックステストの網羅基準</a></li><li>状態の図を作る：<a href="state-transition-testing.html">状態遷移テスト</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="cause-effect-graph.html">原因結果グラフとCFD法</a></li><li><a href="fl-4-2-4.html">FL 4.2.4 状態遷移テスト</a></li><li><a href="fl-4-3.html">FL 4.3 ホワイトボックステスト技法</a></li><li><a href="au-4-2-1.html">AuT 4.2.1 MC/DCのテストを作る</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="whitebox-coverage.html"><span>前へ</span>ホワイトボックステストの網羅基準</a><a class="next" href="event-synchronization-graph.html"><span>次へ</span>事象同期グラフ</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">4つの「網羅」</a></li><li class="l2"><a href="#s3">要求カバレッジ</a></li><li class="l3"><a href="#s4">表で確かめる</a></li><li class="l2"><a href="#s5">組み合わせカバレッジ</a></li><li class="l3"><a href="#s6">残りの組を探す</a></li><li class="l2"><a href="#s7">Nスイッチカバレッジ</a></li><li class="l3"><a href="#s8">1スイッチの作り方</a></li><li class="l3"><a href="#s9">なぜ、1つずつでは見つからないのか</a></li><li class="l2"><a href="#s10">MC/DCカバレッジ</a></li><li class="l2"><a href="#s11">どれを使えばよいか</a></li><li class="l2"><a href="#s12">間違えやすい点</a></li><li class="l3"><a href="#s13">100%なら、不具合がないと思う</a></li><li class="l2"><a href="#s14">練習</a></li><li class="l2"><a href="#s15">もう1問</a></li><li class="l2"><a href="#s16">よくある質問</a></li><li class="l3"><a href="#s17">100%を目指すべきですか</a></li><li class="l3"><a href="#s18">数字は、高いほど品質が良いのですか</a></li><li class="l2"><a href="#s19">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">4つの「網羅」</a></li><li class="l2"><a href="#s3">要求カバレッジ</a></li><li class="l3"><a href="#s4">表で確かめる</a></li><li class="l2"><a href="#s5">組み合わせカバレッジ</a></li><li class="l3"><a href="#s6">残りの組を探す</a></li><li class="l2"><a href="#s7">Nスイッチカバレッジ</a></li><li class="l3"><a href="#s8">1スイッチの作り方</a></li><li class="l3"><a href="#s9">なぜ、1つずつでは見つからないのか</a></li><li class="l2"><a href="#s10">MC/DCカバレッジ</a></li><li class="l2"><a href="#s11">どれを使えばよいか</a></li><li class="l2"><a href="#s12">操作して試す</a></li><li class="l2"><a href="#s13">間違えやすい点</a></li><li class="l3"><a href="#s14">100%なら、不具合がないと思う</a></li><li class="l2"><a href="#s15">練習</a></li><li class="l2"><a href="#s16">もう1問</a></li><li class="l2"><a href="#s17">よくある質問</a></li><li class="l3"><a href="#s18">100%を目指すべきですか</a></li><li class="l3"><a href="#s19">数字は、高いほど品質が良いのですか</a></li><li class="l2"><a href="#s20">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

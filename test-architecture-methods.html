@@ -71,33 +71,36 @@
 <h2 id="s12">使い分け</h2>
 <div class="table"><table><thead><tr><th scope="col">状況</th><th scope="col">向く方法</th></tr></thead><tbody><tr><td>いろいろな種類のテストを、1つの全体にまとめたい</td><td>VSTeP</td></tr><tr><td>機能の一覧があり、何人かで分担して分析する</td><td>ゆもつよメソッド</td></tr></tbody></table></div>
 <p>小さな改修なら、どちらも使わず、観点の一覧だけで十分です。</p>
-<h2 id="s13">間違えやすい点</h2>
-<h3 id="s14">前の案件のカテゴリをそのまま使う</h3>
+<h2 id="s13">操作して試す</h2>
+<section class="try" data-trial="test-architecture-methods" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s14">間違えやすい点</h2>
+<h3 id="s15">前の案件のカテゴリをそのまま使う</h3>
 <p>見つけたい問題が違えば、カテゴリも違います。名前を借りても、意味を合わせる話し合いは省きません。</p>
-<h2 id="s15">練習</h2>
+<h2 id="s16">練習</h2>
 <p>上の表で、「予約する」と「他への反映」のマスに、もう1つ項目を足してください。</p>
 <details><summary>答えを見る</summary><p>例：確認メールが送られる。利用料の集計に入る。同じ時間を見ている他の人の画面で、選べなくなる。</p></details>
-<h2 id="s16">もう1問</h2>
+<h2 id="s17">もう1問</h2>
 <p>「小さな例」の8つの観点に、「⑨古い版からデータを移した後も、前の予約が見える」が加わりました。どの箱に入れ、どの順番にしますか。理由も書いてください。</p>
 <details><summary>答えの例を見る</summary><p>新しい箱「データの移行」を作ります。環境（古い版のデータ）と、行う時期がほかと違うためです。</p>
 <p>順番は、1つの機能の後、業務の流れの前がよいでしょう。機能が正しくないと、移したデータのせいか、機能のせいかが分かりません。また、移したデータを使って業務の流れを試せば、一度に両方を確かめられます。</p>
 <p>理由が通っていれば、ほかの答えでも正解です。</p></details>
-<h2 id="s17">よくある質問</h2>
-<h3 id="s18">テストレベルやテストタイプと、箱は同じものですか</h3>
+<h2 id="s18">よくある質問</h2>
+<h3 id="s19">テストレベルやテストタイプと、箱は同じものですか</h3>
 <p>重なることが多いですが、同じではありません。箱は、その案件で<strong>管理しやすい単位</strong>です。「業務の流れ」と「いろいろな端末」が、どちらもシステムテストの中の箱、ということもあります。</p>
-<h3 id="s19">小さな案件でも、図を描きますか</h3>
+<h3 id="s20">小さな案件でも、図を描きますか</h3>
 <p>A4の紙に、箱を3つ並べるだけで十分です。「何を先に行い、何を行わないか」を関係者と話すきっかけになります。</p>
-<h3 id="s20">どちらの方法も、詳しく学ぶにはどうすればよいですか</h3>
+<h3 id="s21">どちらの方法も、詳しく学ぶにはどうすればよいですか</h3>
 <p>考えた人たちが、資料や講演を公開しています。まず自分の案件の1つの機能で小さく試し、困ったことを持って資料を読むと、理解が早く進みます。</p>
-<h2 id="s21">次に学ぶこと</h2>
+<h2 id="s22">次に学ぶこと</h2>
 <ul><li>観点を広げる：<a href="viewpoint-modeling.html">テスト観点を図と表で整理する</a></li><li>テストの全体の流れ：<a href="test-process.html">テストプロセス</a></li><li>参考資料：<a class="external" href="https://www.jasst.jp/symposium/jasst20kansai/pdf/S5.pdf" target="_blank" rel="noopener noreferrer">ゆもつよメソッドによるテスト分析（JaSST&#x27;20 Kansai）</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="viewpoint-modeling.html">テスト観点を図と表で整理する</a></li><li><a href="fl-4-1.html">FL 4.1 テスト技法の概要</a></li><li><a href="tm-1-4-1.html">TM 1.4 テストアプローチを選ぶ</a></li><li><a href="ta-3-5-1.html">TA 3.5.1 テスト技法を選ぶ</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="viewpoint-modeling.html"><span>前へ</span>テスト観点を図と表で整理する</a><a class="next" href="model-checking.html"><span>次へ</span>モデル検査</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">なぜ組み立てるか</a></li><li class="l2"><a href="#s3">VSTeP</a></li><li class="l3"><a href="#s4">テストコンテナ</a></li><li class="l3"><a href="#s5">小さな例で、箱に入れてみる</a></li><li class="l3"><a href="#s6">テストフレーム</a></li><li class="l3"><a href="#s7">フレームに値を入れる</a></li><li class="l2"><a href="#s8">ゆもつよメソッド</a></li><li class="l3"><a href="#s9">論理的機能構造からカテゴリを決める</a></li><li class="l3"><a href="#s10">表にする</a></li><li class="l3"><a href="#s11">1つのマスを、話しながら埋める</a></li><li class="l2"><a href="#s12">使い分け</a></li><li class="l2"><a href="#s13">間違えやすい点</a></li><li class="l3"><a href="#s14">前の案件のカテゴリをそのまま使う</a></li><li class="l2"><a href="#s15">練習</a></li><li class="l2"><a href="#s16">もう1問</a></li><li class="l2"><a href="#s17">よくある質問</a></li><li class="l3"><a href="#s18">テストレベルやテストタイプと、箱は同じものですか</a></li><li class="l3"><a href="#s19">小さな案件でも、図を描きますか</a></li><li class="l3"><a href="#s20">どちらの方法も、詳しく学ぶにはどうすればよいですか</a></li><li class="l2"><a href="#s21">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">なぜ組み立てるか</a></li><li class="l2"><a href="#s3">VSTeP</a></li><li class="l3"><a href="#s4">テストコンテナ</a></li><li class="l3"><a href="#s5">小さな例で、箱に入れてみる</a></li><li class="l3"><a href="#s6">テストフレーム</a></li><li class="l3"><a href="#s7">フレームに値を入れる</a></li><li class="l2"><a href="#s8">ゆもつよメソッド</a></li><li class="l3"><a href="#s9">論理的機能構造からカテゴリを決める</a></li><li class="l3"><a href="#s10">表にする</a></li><li class="l3"><a href="#s11">1つのマスを、話しながら埋める</a></li><li class="l2"><a href="#s12">使い分け</a></li><li class="l2"><a href="#s13">操作して試す</a></li><li class="l2"><a href="#s14">間違えやすい点</a></li><li class="l3"><a href="#s15">前の案件のカテゴリをそのまま使う</a></li><li class="l2"><a href="#s16">練習</a></li><li class="l2"><a href="#s17">もう1問</a></li><li class="l2"><a href="#s18">よくある質問</a></li><li class="l3"><a href="#s19">テストレベルやテストタイプと、箱は同じものですか</a></li><li class="l3"><a href="#s20">小さな案件でも、図を描きますか</a></li><li class="l3"><a href="#s21">どちらの方法も、詳しく学ぶにはどうすればよいですか</a></li><li class="l2"><a href="#s22">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

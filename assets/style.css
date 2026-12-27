@@ -75,3 +75,23 @@ blockquote { margin:1.25rem 0; padding:.6rem 1.25rem; background:var(--panel); b
 .bar { display:flex; align-items:center; gap:.7rem; font-size:.93rem; } .bar i { display:block; height:1.5rem; background:#cfe3ee; border-radius:0 3px 3px 0; } .bar span { white-space:nowrap; }
 @media (max-width:50rem) { .frame:has(#main > .home, .page:not([hidden]) > .home) { display:block; } .home h1 { font-size:1.75rem; } .rows > div, .hours li { grid-template-columns:1fr; gap:.1rem; } .hours small { grid-column:1; } .line.wide { display:none; } .line.narrow { display:block; } }
 @media (prefers-reduced-motion:reduce) { .mark { animation:none; } }
+
+/* 操作して試す（trials.js） */
+.try { margin:1rem 0 1.5rem; padding:1.15rem 1.25rem; border:2px solid var(--accent); border-radius:6px; }
+.try p { margin:0; } .try .try-task { margin-bottom:1rem; }
+.try-form, .try-buttons { display:flex; flex-wrap:wrap; align-items:end; gap:.6rem .9rem; margin:0 0 .75rem; } .try-buttons { gap:.5rem; }
+.try-form label { min-width:0; max-width:100%; font-size:.88rem; font-weight:700; }
+.try input, .try select { display:block; box-sizing:border-box; height:2.75rem; max-width:100%; margin-top:.2rem; padding:.45rem .6rem; font:inherit; font-size:1rem; font-weight:400; color:var(--ink); background:#fff; border:1px solid #7b8894; border-radius:4px; } .try input[type=number] { width:6.5rem; } .try input[type=text] { width:15rem; }
+.try button { padding:.5rem .95rem; font:inherit; font-size:.95rem; color:var(--accent); background:#fff; border:1px solid var(--accent); border-radius:4px; cursor:pointer; } .try button:hover { background:var(--accent-bg); } .try button:disabled { color:var(--sub); border-color:var(--line); background:var(--panel); cursor:default; }
+.try-form button, .try button[aria-pressed=true] { color:#fff; background:var(--accent); font-weight:700; } .try-form button:hover, .try button[aria-pressed=true]:hover { background:#094a70; }
+.try .try-say { min-height:4.6em; margin:.25rem 0 .75rem; padding:.6rem .8rem; background:var(--panel); border-radius:4px; font-size:.97rem; } .try-say.ok { background:var(--accent-bg); } .try-say.bug { background:var(--warn-bg); } .try-say.bug b { color:var(--warn); }
+.try-view { display:flex; flex-wrap:wrap; gap:.5rem 1.75rem; margin:0 0 .9rem; } .try-view dt { font-size:.85rem; color:var(--sub); } .try-view dd { margin:0; font-weight:700; }
+.try .try-goal-title { font-size:.95rem; font-weight:700; } .try-goals { list-style:none; display:flex; flex-wrap:wrap; gap:.15rem 1.25rem; margin:.25rem 0 .75rem; padding:0; font-size:.92rem; } .try-goals li { margin:0; color:var(--sub); } .try-goals li::before { content:"□ "; } .try-goals .got { color:var(--ink); } .try-goals .got::before { content:"☑ "; color:var(--accent); }
+.try .try-win { margin:0 0 .75rem; padding:.7rem .9rem; color:#fff; background:var(--accent); border-radius:4px; } .try .try-win:empty { display:none; }
+.try .table { margin:0 0 .75rem; font-size:.9rem; } .try td.bad { color:var(--warn); background:var(--warn-bg); font-weight:700; }
+.try .try-code { padding:.6rem 0; white-space:pre-wrap; } .try-code span { display:block; padding:0 .9rem; } .try-code .hit { background:#cfe3ee; }
+.try-sort { list-style:none; margin:0 0 .75rem; padding:0; } .try-sort li { margin:0; padding:.55rem 0; border-top:1px solid var(--line); } .try-sort label { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.3rem 1rem; } .try-sort select { margin:0; } .try-note { font-size:.9rem; color:var(--sub); } .try-sort .ng .try-note { color:var(--warn); }
+.try .try-words { margin-bottom:.9rem; font-size:1.08rem; line-height:2.5; } .try-words button { line-height:1.5; margin:0 .15rem; padding:.15rem .5rem; font-size:inherit; } .try-words .ok { background:var(--accent-bg); font-weight:700; } .try-words .ng { color:var(--sub); border-color:var(--line); }
+.try-bars { display:flex; align-items:end; gap:4px; height:7rem; max-width:22rem; margin:0 0 .9rem; border-bottom:2px solid #7b8894; } .try-bars i { flex:1; background:#7fb3d1; border-radius:2px 2px 0 0; }
+.try .try-reset { font-size:.88rem; }
+@media print { .try { display:none; } }

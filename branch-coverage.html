@@ -71,15 +71,17 @@ coverage run --branch -m pytest
 coverage report -m
 coverage html</code></pre>
 <p>2行目の <code>--branch</code> を付けないと、ステートメントカバレッジしか測りません。3行目で割合と、通っていない行の番号が出ます。4行目で、通っていない行に色の付いたページができます。初めは、数字よりもこの<strong>色の付いたページ</strong>を見てください。</p>
-<h2 id="s11">間違えやすい点</h2>
-<h3 id="s12">100%なら不具合がないと考える</h3>
+<h2 id="s11">操作して試す</h2>
+<section class="try" data-trial="branch-coverage" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s12">間違えやすい点</h2>
+<h3 id="s13">100%なら不具合がないと考える</h3>
 <p>例題の <code>hours &gt; 3</code> が、仕様では「3時間以上」だったとします。上の2つのテストでは100%でも、この誤りは見つかりません。3時間ちょうどを試す<a href="boundary-value-analysis.html">境界値分析</a>が必要です。</p>
 <p>作り忘れた処理も、カバレッジには表れません。</p>
-<h3 id="s13">数字を上げることが目的になる</h3>
+<h3 id="s14">数字を上げることが目的になる</h3>
 <p>期待結果を確かめないテストでも、通りさえすれば数字は上がります。目標の数字だけを決めず、通っていない箇所の理由を見ます。</p>
-<h3 id="s14">組み合わせまで試したと思う</h3>
+<h3 id="s15">組み合わせまで試したと思う</h3>
 <p>例題の2つのテストでは「4時間、会員でない」を試していません。分かれ道の組み合わせが大切なら、<a href="decision-table-testing.html">デシジョンテーブルテスト</a>で整理します。</p>
-<h2 id="s15">練習</h2>
+<h2 id="s16">練習</h2>
 <p>次の処理に、人数が1人と6人のテストを行いました。ブランチカバレッジは何%ですか。100%にするには、何を足しますか。</p>
 <pre><code>def check(people):
     if people &lt; 2:
@@ -90,7 +92,7 @@ coverage html</code></pre>
 <details><summary>答えを見る</summary><p>分かれ道は、2つの if に2本ずつで4本です。</p>
 <ul><li>1人：「2人より少ない」を通る</li><li>6人：「2人以上」と「12人以下」を通る</li></ul>
 <p>通ったのは3本なので、75%です。13人のテストを足すと「12人より多い」を通り、100%になります。ただし、境目を確かめるには2人と12人も必要です。</p></details>
-<h2 id="s16">もう1問</h2>
+<h2 id="s17">もう1問</h2>
 <p>次の処理に、「6,000円、離島でない」のテストを1つ行いました。ブランチカバレッジは何%ですか。100%にするには、何を足しますか。</p>
 <pre><code>def shipping(total, island):
     if island:
@@ -102,22 +104,23 @@ coverage html</code></pre>
 <p>足すテストは2件です。</p>
 <ul><li>離島（金額はいくらでもよい）：1,000円。「離島である」を通る</li><li>4,000円、離島でない：500円。「5,000円未満」を通る</li></ul>
 <p>1件では足りません。離島にすると、最初の <code>if</code> で終わってしまい、次の判定まで進まないためです。</p></details>
-<h2 id="s17">よくある質問</h2>
-<h3 id="s18">何%を目標にすればよいですか</h3>
+<h2 id="s18">よくある質問</h2>
+<h3 id="s19">何%を目標にすればよいですか</h3>
 <p>決まった正解はありません。新しく書いた所で80%前後を目安にし、料金や権限のように大事な所は100%を目指す、と分けるチームが多くあります。大切なのは、残りの部分を<strong>なぜ通さないのか</strong>を言えることです。</p>
-<h3 id="s19">テスト担当者も、プログラムを読めないといけませんか</h3>
+<h3 id="s20">テスト担当者も、プログラムを読めないといけませんか</h3>
 <p>全部を読める必要はありません。色の付いたページで「通っていない行」を見つけ、「この行は、どんなときに動きますか」と開発担当に聞けば、足りないテストを仕様の言葉で考えられます。</p>
-<h3 id="s20">画面から行うテストでも測れますか</h3>
+<h3 id="s21">画面から行うテストでも測れますか</h3>
 <p>仕組みを入れれば測れます。ただし、1回の操作で多くの処理を通るので、数字は上がりやすくなります。「通ったが、結果は見ていない」所が増える点に注意します。</p>
-<h2 id="s21">次に学ぶこと</h2>
+<h2 id="s22">次に学ぶこと</h2>
 <ul><li>他の基準と比べる：<a href="whitebox-coverage.html">ホワイトボックステストの網羅基準</a></li><li>境目の誤りを見つける：<a href="boundary-value-analysis.html">境界値分析</a></li><li>仕様の側から抜けを探す：<a href="traceability-matrix.html">トレーサビリティマトリクス</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="glossary.html">用語集</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="technique-map.html">テスト技法の地図</a></li><li><a href="basis-path-testing.html">基本パステスト</a></li><li><a href="whitebox-coverage.html">ホワイトボックステストの網羅基準</a></li><li><a href="advanced-coverage.html">高い網羅基準（MC/DC、Nスイッチ）</a></li><li><a href="data-flow-testing.html">データフローテスト</a></li><li><a href="branch-strategy.html">ブランチ戦略</a></li><li><a href="junit.html">JUnit</a></li><li><a href="junit-writing.html">JUnit で単体テストを書く</a></li><li><a href="fl-4-3.html">FL 4.3 ホワイトボックステスト技法</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="defect-hypothesis.html"><span>前へ</span>欠陥仮説法とピンポイントテスト</a><a class="next" href="basis-path-testing.html"><span>次へ</span>基本パステスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">このページで使う言葉</a></li><li class="l2"><a href="#s3">どんなときに使うか</a></li><li class="l2"><a href="#s4">2つの測り方</a></li><li class="l2"><a href="#s5">例題：会議室の料金</a></li><li class="l2"><a href="#s6">考え方を順に見る</a></li><li class="l3"><a href="#s7">見えない道に気づく</a></li><li class="l3"><a href="#s8">通っていない道から、テストを考える</a></li><li class="l2"><a href="#s9">手順</a></li><li class="l3"><a href="#s10">ツールで測る</a></li><li class="l2"><a href="#s11">間違えやすい点</a></li><li class="l3"><a href="#s12">100%なら不具合がないと考える</a></li><li class="l3"><a href="#s13">数字を上げることが目的になる</a></li><li class="l3"><a href="#s14">組み合わせまで試したと思う</a></li><li class="l2"><a href="#s15">練習</a></li><li class="l2"><a href="#s16">もう1問</a></li><li class="l2"><a href="#s17">よくある質問</a></li><li class="l3"><a href="#s18">何%を目標にすればよいですか</a></li><li class="l3"><a href="#s19">テスト担当者も、プログラムを読めないといけませんか</a></li><li class="l3"><a href="#s20">画面から行うテストでも測れますか</a></li><li class="l2"><a href="#s21">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">このページで使う言葉</a></li><li class="l2"><a href="#s3">どんなときに使うか</a></li><li class="l2"><a href="#s4">2つの測り方</a></li><li class="l2"><a href="#s5">例題：会議室の料金</a></li><li class="l2"><a href="#s6">考え方を順に見る</a></li><li class="l3"><a href="#s7">見えない道に気づく</a></li><li class="l3"><a href="#s8">通っていない道から、テストを考える</a></li><li class="l2"><a href="#s9">手順</a></li><li class="l3"><a href="#s10">ツールで測る</a></li><li class="l2"><a href="#s11">操作して試す</a></li><li class="l2"><a href="#s12">間違えやすい点</a></li><li class="l3"><a href="#s13">100%なら不具合がないと考える</a></li><li class="l3"><a href="#s14">数字を上げることが目的になる</a></li><li class="l3"><a href="#s15">組み合わせまで試したと思う</a></li><li class="l2"><a href="#s16">練習</a></li><li class="l2"><a href="#s17">もう1問</a></li><li class="l2"><a href="#s18">よくある質問</a></li><li class="l3"><a href="#s19">何%を目標にすればよいですか</a></li><li class="l3"><a href="#s20">テスト担当者も、プログラムを読めないといけませんか</a></li><li class="l3"><a href="#s21">画面から行うテストでも測れますか</a></li><li class="l2"><a href="#s22">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

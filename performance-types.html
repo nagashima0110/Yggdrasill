@@ -69,40 +69,43 @@
 <h2 id="s11">進め方</h2>
 <ol><li>心配なことを挙げ、種類を選ぶ。</li><li>目標を数字で決める。</li><li>環境、データ、止める条件を決め、管理者の許可を得る。</li><li><strong>少ない人数で1回測り、基準の値を残す。</strong></li><li>種類ごとに実行し、サーバーの状態も同時に記録する。</li><li>1つだけ変えて、測り直す。2つ同時に変えると、どちらの効果か分からない。</li><li>結果、限界、原因の見立て、提案を報告する。</li></ol>
 <p>ツールは<a href="jmeter.html">JMeter</a>や<a href="loadrunner.html">LoadRunner</a>を使います。</p>
-<h2 id="s12">間違えやすい点</h2>
-<h3 id="s13">検証環境の結果を、そのまま本番に当てはめる</h3>
+<h2 id="s12">操作して試す</h2>
+<section class="try" data-trial="performance-types" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s13">間違えやすい点</h2>
+<h3 id="s14">検証環境の結果を、そのまま本番に当てはめる</h3>
 <p>サーバーが半分の性能でも、本番が2倍速いとは限りません。違いを書いたうえで、参考の値として扱います。</p>
-<h3 id="s14">1回の結果で決める</h3>
+<h3 id="s15">1回の結果で決める</h3>
 <p>同じ条件で3回は測ります。大きくばらつくなら、他の処理が動いていないかを調べます。</p>
-<h3 id="s15">測る側の限界に気づかない</h3>
+<h3 id="s16">測る側の限界に気づかない</h3>
 <p>負荷をかけるPCのCPUが100%なら、測っているのは自分のPCの限界です。両方の状態を記録します。</p>
-<h3 id="s16">空のデータベースで測る</h3>
+<h3 id="s17">空のデータベースで測る</h3>
 <p>10件しかないデータでは、何でも速く見えます。本番と同じ量を用意します。個人情報を含む本番のデータを、そのまま使ってはいけません。</p>
-<h2 id="s17">練習</h2>
+<h2 id="s18">練習</h2>
 <p>1秒に8件を処理し、応答が2秒、考える時間が18秒のとき、同時に使っている人数は何人ですか。また、応答だけが7秒に遅くなり、人数が同じままなら、1秒の処理量はいくつになりますか。</p>
 <details><summary>答えを見る</summary><p>人数は 8×（2＋18）＝<strong>160人</strong>です。</p>
 <p>応答が7秒になると、1人が1回に使う時間は 7＋18＝25秒です。160÷25＝<strong>6.4件</strong>に下がります。</p>
 <p>遅くなると処理量も減ることが分かります。「処理量が目標より低い」ときは、かける人数が足りないのか、応答が遅いのかを分けて考えます。</p></details>
-<h2 id="s18">もう1問</h2>
+<h2 id="s19">もう1問</h2>
 <p>次の心配ごとに合う種類を選び、負荷のかけ方を1行で書いてください。</p>
 <ol><li>給与明細の公開日に、全社員3,000人が朝から順に見に来る</li><li>工場の端末につながるシステムで、半年に一度しか止められない</li><li>5年分の履歴を残すことになった</li></ol>
 <details><summary>答えの例を見る</summary><ol><li>負荷テスト。朝の1時間に来る人数を見積もり、その人数まで少しずつ増やして保つ。「公開の時刻ちょうどに集まる」なら、スパイクテストも行う。</li><li>耐久テスト。普段の量を、少なくとも数日続け、メモリやディスクの増え方を見る。増え方から、半年後の値を計算する。</li><li>容量のテスト。5年分のデータを入れ、人数は普段どおりで、検索や一覧の速さを測る。</li></ol></details>
-<h2 id="s19">よくある質問</h2>
-<h3 id="s20">「負荷テスト」と「ストレステスト」を、同じ意味で使う人がいます</h3>
+<h2 id="s20">よくある質問</h2>
+<h3 id="s21">「負荷テスト」と「ストレステスト」を、同じ意味で使う人がいます</h3>
 <p>現場ではよくあります。名前で議論するより、「<strong>何人まで増やして、何を確かめるか</strong>」を書いて合わせるのが確実です。</p>
-<h3 id="s21">全部の種類を行う時間がありません</h3>
+<h3 id="s22">全部の種類を行う時間がありません</h3>
 <p>まず負荷テストを行います。次に、起きたら最も困る心配ごとを1つ選びます。1回の負荷テストを少し長く続けてメモリの増え方を見たり、最後に人数を増やしてみたりすると、耐久やストレスの手がかりも得られます。</p>
-<h3 id="s22">結果が毎回違います</h3>
+<h3 id="s23">結果が毎回違います</h3>
 <p>サーバーの中では、ほかの処理も動いています。同じ条件で3回測り、真ん中の値を使います。1回目だけ遅いときは、起動した直後の準備の時間が含まれていることが多いので、少し動かしてから測り始めます。</p>
-<h2 id="s23">次に学ぶこと</h2>
+<h2 id="s24">次に学ぶこと</h2>
 <ul><li>目標と人数の決め方：<a href="load-testing.html">負荷テスト</a></li><li>データの量を増やす：<a href="volume-testing.html">大量データのテスト</a></li><li>ツールを使う：<a href="jmeter.html">JMeter</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="glossary.html">用語集</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="web-app-testing.html">Webアプリのテスト観点</a></li><li><a href="test-type-list.html">テストの種類の一覧</a></li><li><a href="reliability-testing.html">信頼性と回復のテスト</a></li><li><a href="volume-testing.html">大量データのテスト</a></li><li><a href="perf-planning.html">性能テストを計画する</a></li><li><a href="perf-capstone.html">性能テストの総合演習</a></li><li><a href="fl-2-2b.html">FL 2.2 テストタイプ、確認テスト、リグレッションテスト</a></li><li><a href="tm-1-4-3.html">TM 1.4.3 スマートの法則でテスト目的を決める</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="load-testing.html"><span>前へ</span>負荷テスト</a><a class="next" href="concurrency-testing.html"><span>次へ</span>同時実行のテスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">種類と目的</a></li><li class="l2"><a href="#s3">どれを行うかを決める</a></li><li class="l3"><a href="#s4">例：心配ごとから計画を立てる</a></li><li class="l2"><a href="#s5">3つの測定値</a></li><li class="l3"><a href="#s6">平均だけを見ない</a></li><li class="l3"><a href="#s7">パーセンタイルという言葉</a></li><li class="l2"><a href="#s8">スパイクテストの見方</a></li><li class="l2"><a href="#s9">例題：ストレステストの結果を読む</a></li><li class="l2"><a href="#s10">例題：耐久テストの結果を読む</a></li><li class="l2"><a href="#s11">進め方</a></li><li class="l2"><a href="#s12">間違えやすい点</a></li><li class="l3"><a href="#s13">検証環境の結果を、そのまま本番に当てはめる</a></li><li class="l3"><a href="#s14">1回の結果で決める</a></li><li class="l3"><a href="#s15">測る側の限界に気づかない</a></li><li class="l3"><a href="#s16">空のデータベースで測る</a></li><li class="l2"><a href="#s17">練習</a></li><li class="l2"><a href="#s18">もう1問</a></li><li class="l2"><a href="#s19">よくある質問</a></li><li class="l3"><a href="#s20">「負荷テスト」と「ストレステスト」を、同じ意味で使う人がいます</a></li><li class="l3"><a href="#s21">全部の種類を行う時間がありません</a></li><li class="l3"><a href="#s22">結果が毎回違います</a></li><li class="l2"><a href="#s23">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">種類と目的</a></li><li class="l2"><a href="#s3">どれを行うかを決める</a></li><li class="l3"><a href="#s4">例：心配ごとから計画を立てる</a></li><li class="l2"><a href="#s5">3つの測定値</a></li><li class="l3"><a href="#s6">平均だけを見ない</a></li><li class="l3"><a href="#s7">パーセンタイルという言葉</a></li><li class="l2"><a href="#s8">スパイクテストの見方</a></li><li class="l2"><a href="#s9">例題：ストレステストの結果を読む</a></li><li class="l2"><a href="#s10">例題：耐久テストの結果を読む</a></li><li class="l2"><a href="#s11">進め方</a></li><li class="l2"><a href="#s12">操作して試す</a></li><li class="l2"><a href="#s13">間違えやすい点</a></li><li class="l3"><a href="#s14">検証環境の結果を、そのまま本番に当てはめる</a></li><li class="l3"><a href="#s15">1回の結果で決める</a></li><li class="l3"><a href="#s16">測る側の限界に気づかない</a></li><li class="l3"><a href="#s17">空のデータベースで測る</a></li><li class="l2"><a href="#s18">練習</a></li><li class="l2"><a href="#s19">もう1問</a></li><li class="l2"><a href="#s20">よくある質問</a></li><li class="l3"><a href="#s21">「負荷テスト」と「ストレステスト」を、同じ意味で使う人がいます</a></li><li class="l3"><a href="#s22">全部の種類を行う時間がありません</a></li><li class="l3"><a href="#s23">結果が毎回違います</a></li><li class="l2"><a href="#s24">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

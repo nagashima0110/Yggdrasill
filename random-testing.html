@@ -70,28 +70,31 @@ print(fee(285), fee(300))              # 4750 4500</code></pre>
 <p>境目のような<strong>狭い所には、なかなか当たりません</strong>。480通りの値のうち1つだけで起きる問題を、無作為に1,000回試して見つける確率を計算します。</p>
 <pre><code>print(round(1 - (1 - 1 / 480) ** 1000, 2))     # 0.88</code></pre>
 <p>1,000回試しても、12%は見逃します。<a href="boundary-value-analysis.html">境界値分析</a>なら、最初から狙って1回で当てられます。<strong>代わりではなく、追加</strong>として使います。</p>
-<h2 id="s8">間違えやすい点</h2>
-<h3 id="s9">「1万件流したので十分」と考える</h3>
+<h2 id="s8">操作して試す</h2>
+<section class="try" data-trial="random-testing" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s9">間違えやすい点</h2>
+<h3 id="s10">「1万件流したので十分」と考える</h3>
 <p>件数は、触れた範囲を示しません。同じような値を何度も試していることもあります。</p>
-<h3 id="s10">「落ちなかったので合格」と考える</h3>
+<h3 id="s11">「落ちなかったので合格」と考える</h3>
 <p>モンキーテストは、画面の金額が間違っていても気づきません。分かるのは「落ちなかった」ことだけです。</p>
-<h2 id="s11">練習</h2>
+<h2 id="s12">練習</h2>
 <ol><li>例題に、3つ目の決まりを1つ足してください。</li><li>夜の間にモンキーテストを動かしたら、朝、アプリが落ちていました。報告に書くことを3つ挙げてください。</li></ol>
 <details><summary>答えの例を見る</summary><ol><li>「2回に分けて借りた料金の合計は、続けて借りた料金より安くならない」「同じ時間なら、いつも同じ料金」など。</li><li>種の値、落ちる前の操作の記録、アプリの版と機種。落ちた時刻と、そのときの記録（ログ）もあると、原因を探しやすくなります。</li></ol></details>
-<h2 id="s12">よくある質問</h2>
-<h3 id="s13">探索的テストとは、何が違いますか</h3>
+<h2 id="s13">よくある質問</h2>
+<h3 id="s14">探索的テストとは、何が違いますか</h3>
 <p><strong>誰が次の操作を決めるか</strong>が違います。ランダムテストはくじ、探索的テストは人の考えです。詳しい比べ方は<a href="exploratory-testing.html">探索的テスト</a>にあります。</p>
-<h3 id="s14">ファジングとは、違うのですか</h3>
+<h3 id="s15">ファジングとは、違うのですか</h3>
 <p>ファジングは、<strong>壊れたデータや変な形のデータ</strong>を大量に送り、弱点を探す方法です。無作為に作ることも多いので、仲間と考えてかまいません。詳しくは<a href="vulnerability-fuzzing.html">脆弱性診断とファジング</a>にあります。</p>
-<h2 id="s15">次に学ぶこと</h2>
+<h2 id="s16">次に学ぶこと</h2>
 <ul><li>使われ方の割合に合わせる：<a href="statistical-testing.html">統計的テスト</a></li><li>決まりで正しさを判断する：<a href="ai-system-testing.html">AIを使ったシステムのテスト</a></li><li>試験の範囲として学ぶ：<a href="ta-3-1-3.html">TA 3.1.3 ランダムテスト</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="test-type-list.html">テストの種類の一覧</a></li><li><a href="technique-map.html">テスト技法の地図</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="statistical-testing.html">統計的テスト</a></li><li><a href="ta-3-1-3.html">TA 3.1.3 ランダムテスト</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="volume-testing.html"><span>前へ</span>大量データのテスト</a><a class="next" href="statistical-testing.html"><span>次へ</span>統計的テスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">例題：料金の計算</a></li><li class="l3"><a href="#s4">種（シード）を必ず記録する</a></li><li class="l2"><a href="#s5">くじの引き方を決める</a></li><li class="l2"><a href="#s6">モンキーテストの2種類</a></li><li class="l2"><a href="#s7">限界を知る</a></li><li class="l2"><a href="#s8">間違えやすい点</a></li><li class="l3"><a href="#s9">「1万件流したので十分」と考える</a></li><li class="l3"><a href="#s10">「落ちなかったので合格」と考える</a></li><li class="l2"><a href="#s11">練習</a></li><li class="l2"><a href="#s12">よくある質問</a></li><li class="l3"><a href="#s13">探索的テストとは、何が違いますか</a></li><li class="l3"><a href="#s14">ファジングとは、違うのですか</a></li><li class="l2"><a href="#s15">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">例題：料金の計算</a></li><li class="l3"><a href="#s4">種（シード）を必ず記録する</a></li><li class="l2"><a href="#s5">くじの引き方を決める</a></li><li class="l2"><a href="#s6">モンキーテストの2種類</a></li><li class="l2"><a href="#s7">限界を知る</a></li><li class="l2"><a href="#s8">操作して試す</a></li><li class="l2"><a href="#s9">間違えやすい点</a></li><li class="l3"><a href="#s10">「1万件流したので十分」と考える</a></li><li class="l3"><a href="#s11">「落ちなかったので合格」と考える</a></li><li class="l2"><a href="#s12">練習</a></li><li class="l2"><a href="#s13">よくある質問</a></li><li class="l3"><a href="#s14">探索的テストとは、何が違いますか</a></li><li class="l3"><a href="#s15">ファジングとは、違うのですか</a></li><li class="l2"><a href="#s16">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

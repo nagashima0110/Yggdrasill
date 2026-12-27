@@ -130,35 +130,38 @@ print(checked, &quot;件を確かめた&quot;)
 <p>Python では、Hypothesis というツールの「状態を持つテスト」が、この考え方を使っています。失敗した長い手順を、自動で短くしてくれます。</p>
 <h2 id="s11">向く場合、向かない場合</h2>
 <div class="table"><table><thead><tr><th scope="col">向く</th><th scope="col">向かない</th></tr></thead><tbody><tr><td>状態と操作が多い（注文、契約、機器）</td><td>計算が中心</td></tr><tr><td>仕様がよく変わる</td><td>一度しか試さない</td></tr><tr><td>自動で動かせる</td><td>見た目、使いやすさ</td></tr></tbody></table></div>
-<h2 id="s12">間違えやすい点</h2>
-<h3 id="s13">モデルを細かくしすぎる</h3>
+<h2 id="s12">操作して試す</h2>
+<section class="try" data-trial="model-based-testing" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s13">間違えやすい点</h2>
+<h3 id="s14">モデルを細かくしすぎる</h3>
 <p>実際のプログラムと同じ細かさになると、作る手間も間違いも倍になります。確かめたいことだけを表します。</p>
-<h3 id="s14">プログラムを見て、モデルを作る</h3>
+<h3 id="s15">プログラムを見て、モデルを作る</h3>
 <p>同じ間違いを写します。仕様から作ります。</p>
-<h2 id="s15">練習</h2>
+<h2 id="s16">練習</h2>
 <p>上のモデルに、「取り消し済みの予約を、元に戻す」操作を足すと、できる手順はどう変わりますか。先に質問すべきことも挙げてください。</p>
 <details><summary>答えの例を見る</summary><p>「予約 → 取り消し → 元に戻す」が加わり、「予約 → 取り消し」はその中に含まれます。手順の数は4つのままです。</p>
 <p>質問：取り消した間に、別の人が同じ時間を予約していたら。何分以内なら戻せるか。</p></details>
-<h2 id="s16">もう1問</h2>
+<h2 id="s17">もう1問</h2>
 <p>例題の状態と操作の表に、「予約済みのまま開始時刻を30分過ぎると、自動で取り消し済みになる」を足します。表に足す行と、増える「できない操作」の考え方を書いてください。</p>
 <details><summary>答えの例を見る</summary><p>足す行：予約済み ／ 30分過ぎる ／ 取り消し済み</p>
 <p>操作の列に「30分過ぎる」が1つ増えるので、マスは5つ増えます。1つは上の遷移、残りの4つは「何も起きない」が正しい動きです。特に、<strong>利用中のまま30分過ぎても、取り消されない</strong>ことは大切です。会議の途中で予約が消えると困ります。</p></details>
-<h2 id="s17">よくある質問</h2>
-<h3 id="s18">プログラムが書けないと、使えませんか</h3>
+<h2 id="s18">よくある質問</h2>
+<h3 id="s19">プログラムが書けないと、使えませんか</h3>
 <p>図を描くと手順を作ってくれるツールもあります。ツールがなくても、状態と操作の表を作り、「手で行うとどうなるか」の1〜5をまねれば、同じ考え方で手順を作れます。</p>
-<h3 id="s19">モデルが間違っていたら、どうなりますか</h3>
+<h3 id="s20">モデルが間違っていたら、どうなりますか</h3>
 <p>正しいシステムを「間違い」と判定します。実際には、最初に見つかる問題の多くはモデルの間違いか、仕様の読み違いです。モデルができたら、動かす前に仕様の担当者に見てもらいます。</p>
-<h3 id="s20">全部のテストを、これで作れますか</h3>
+<h3 id="s21">全部のテストを、これで作れますか</h3>
 <p>作れません。モデルに書いた動きしか確かめられないからです。画面の見やすさ、計算の境目、文の誤りなどは、ほかの技法で確かめます。</p>
-<h2 id="s21">次に学ぶこと</h2>
+<h2 id="s22">次に学ぶこと</h2>
 <ul><li>モデルそのものを、全部調べる：<a href="model-checking.html">モデル検査</a></li><li>状態の表の作り方：<a href="state-transition-testing.html">状態遷移テスト</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="test-type-list.html">テストの種類の一覧</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="functional-diagram.html">機能図式</a></li><li><a href="model-checking.html">モデル検査</a></li><li><a href="automation-tool-types.html">自動化ツールの種類と選び方</a></li><li><a href="fl-4-2-4.html">FL 4.2.4 状態遷移テスト</a></li><li><a href="ta-1-3-4.html">TA 1.3.4 テストオラクル問題</a></li><li><a href="ta-3-2-2.html">TA 3.2.2 状態遷移テスト</a></li><li><a href="ta-3-5-2.html">TA 3.5.2 テスト設計を自動化する</a></li><li><a href="au-3-2-1.html">AuT 3.2.1 MiL：モデルで設計を試す</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="static-review.html"><span>前へ</span>静的テストとレビューの種類</a><a class="next" href="viewpoint-modeling.html"><span>次へ</span>テスト観点を図と表で整理する</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">このページで使う言葉</a></li><li class="l2"><a href="#s3">考え方</a></li><li class="l3"><a href="#s4">状態遷移テストとの関係</a></li><li class="l2"><a href="#s5">例題：予約の状態</a></li><li class="l3"><a href="#s6">プログラムがしていること</a></li><li class="l3"><a href="#s7">できない操作も作る</a></li><li class="l2"><a href="#s8">実際のシステムにつなぐ</a></li><li class="l2"><a href="#s9">例題2：わざと間違えたシステムを、モデルで見つける</a></li><li class="l2"><a href="#s10">でたらめに歩かせる</a></li><li class="l2"><a href="#s11">向く場合、向かない場合</a></li><li class="l2"><a href="#s12">間違えやすい点</a></li><li class="l3"><a href="#s13">モデルを細かくしすぎる</a></li><li class="l3"><a href="#s14">プログラムを見て、モデルを作る</a></li><li class="l2"><a href="#s15">練習</a></li><li class="l2"><a href="#s16">もう1問</a></li><li class="l2"><a href="#s17">よくある質問</a></li><li class="l3"><a href="#s18">プログラムが書けないと、使えませんか</a></li><li class="l3"><a href="#s19">モデルが間違っていたら、どうなりますか</a></li><li class="l3"><a href="#s20">全部のテストを、これで作れますか</a></li><li class="l2"><a href="#s21">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">このページで使う言葉</a></li><li class="l2"><a href="#s3">考え方</a></li><li class="l3"><a href="#s4">状態遷移テストとの関係</a></li><li class="l2"><a href="#s5">例題：予約の状態</a></li><li class="l3"><a href="#s6">プログラムがしていること</a></li><li class="l3"><a href="#s7">できない操作も作る</a></li><li class="l2"><a href="#s8">実際のシステムにつなぐ</a></li><li class="l2"><a href="#s9">例題2：わざと間違えたシステムを、モデルで見つける</a></li><li class="l2"><a href="#s10">でたらめに歩かせる</a></li><li class="l2"><a href="#s11">向く場合、向かない場合</a></li><li class="l2"><a href="#s12">操作して試す</a></li><li class="l2"><a href="#s13">間違えやすい点</a></li><li class="l3"><a href="#s14">モデルを細かくしすぎる</a></li><li class="l3"><a href="#s15">プログラムを見て、モデルを作る</a></li><li class="l2"><a href="#s16">練習</a></li><li class="l2"><a href="#s17">もう1問</a></li><li class="l2"><a href="#s18">よくある質問</a></li><li class="l3"><a href="#s19">プログラムが書けないと、使えませんか</a></li><li class="l3"><a href="#s20">モデルが間違っていたら、どうなりますか</a></li><li class="l3"><a href="#s21">全部のテストを、これで作れますか</a></li><li class="l2"><a href="#s22">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

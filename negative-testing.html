@@ -62,35 +62,38 @@
 <h2 id="s12">どこまで試すか</h2>
 <p>すべての欄に、すべての値は多すぎます。</p>
 <ol><li>共通の部品で確かめている欄は、代表の1つだけ全部試す。</li><li>間違うと影響の大きい欄（金額、日付、宛先）は、全部試す。</li><li>残りは空と上限＋1だけ。</li></ol>
-<h2 id="s13">間違えやすい点</h2>
-<h3 id="s14">エラーが出たので、不具合と報告する</h3>
+<h2 id="s13">操作して試す</h2>
+<section class="try" data-trial="negative-testing" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s14">間違えやすい点</h2>
+<h3 id="s15">エラーが出たので、不具合と報告する</h3>
 <p>正しく断れば合格です。仕様と比べます。</p>
-<h3 id="s15">画面が防いでいるので、十分とする</h3>
+<h3 id="s16">画面が防いでいるので、十分とする</h3>
 <p>APIに直接送ると通ることがあります（<a href="api-test-design.html">APIテストの設計</a>）。</p>
-<h2 id="s16">練習</h2>
+<h2 id="s17">練習</h2>
 <p>予約の画面で「予約する」を押した瞬間に、ログインの期限が切れていました。望ましい動きを書いてください。</p>
 <details><summary>答えの例を見る</summary><ul><li>予約はされない</li><li>「時間がたったため、もう一度ログインしてください」と示す</li><li>ログインした後、<strong>入力した内容が残った予約の画面</strong>に戻る</li><li>別の人がログインしたときは、前の人の入力を見せない</li></ul>
 <p>最後の1つは、見落としやすい点です。</p></details>
-<h2 id="s17">もう1問</h2>
+<h2 id="s18">もう1問</h2>
 <p>「社員の一覧をファイルから取り込む」機能で、「うまくいかない場面」を、5つの種類から1つずつ挙げてください。</p>
 <details><summary>答えの例を見る</summary><div class="table"><table><thead><tr><th scope="col">種類</th><th scope="col">例</th></tr></thead><tbody><tr><td>入力が間違っている</td><td>列が1つ足りない。3行目の社員番号が空</td></tr><tr><td>状態が合っていない</td><td>同じ社員番号が、すでに登録されている</td></tr><tr><td>許されていない</td><td>権限のない人が、取り込みの画面のURLを直接開く</td></tr><tr><td>周りが失敗する</td><td>途中でデータベースとの接続が切れる</td></tr><tr><td>途中でやめる</td><td>取り込みの途中で画面を閉じる</td></tr></tbody></table></div>
 <p>どの場面でも「<strong>100行のうち50行だけ入った</strong>」とならないかを確かめます。途中まで入れる仕様なら、どの行が入り、どの行が入らなかったかを利用者に示す必要があります。</p></details>
-<h2 id="s18">よくある質問</h2>
-<h3 id="s19">正常系と異常系は、どちらを先に行いますか</h3>
+<h2 id="s19">よくある質問</h2>
+<h3 id="s20">正常系と異常系は、どちらを先に行いますか</h3>
 <p>正常系が先です。普通の流れが動かなければ、断ったことが正しいのか、単に動いていないのかを区別できません。</p>
-<h3 id="s20">異常系の件数は、どのくらいになりますか</h3>
+<h3 id="s21">異常系の件数は、どのくらいになりますか</h3>
 <p>正常系より多くなるのが普通です。うまくいく道は1つでも、うまくいかない理由はたくさんあるためです。「どこまで試すか」の決め方で絞ります。</p>
-<h3 id="s21">仕様書に「エラーを表示する」としか書かれていません</h3>
+<h3 id="s22">仕様書に「エラーを表示する」としか書かれていません</h3>
 <p>どんな言葉で、どこに出て、入力した内容がどうなるかを質問します。答えがすぐに出ないときは、同じ製品のほかの画面にそろえる案を出すと、話が進みます。</p>
-<h2 id="s22">次に学ぶこと</h2>
+<h2 id="s23">次に学ぶこと</h2>
 <ul><li>経験から探す：<a href="error-guessing.html">エラー推測</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="learning-paths.html">役割別の学習順</a></li><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="test-type-list.html">テストの種類の一覧</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="use-case-testing.html"><span>前へ</span>ユースケーステスト</a><a class="next" href="cause-effect-graph.html"><span>次へ</span>原因結果グラフとCFD法</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">似た言葉</a></li><li class="l2"><a href="#s3">なぜ大切か</a></li><li class="l2"><a href="#s4">挙げ方：5つの「うまくいかない」</a></li><li class="l2"><a href="#s5">入力の一覧</a></li><li class="l2"><a href="#s6">考え方を順に見る：1つの欄から始める</a></li><li class="l2"><a href="#s7">1つずつ間違える</a></li><li class="l2"><a href="#s8">断った後を見る</a></li><li class="l3"><a href="#s9">1件を最後まで確かめる例</a></li><li class="l2"><a href="#s10">良いエラーの表示</a></li><li class="l2"><a href="#s11">失敗を起こす</a></li><li class="l2"><a href="#s12">どこまで試すか</a></li><li class="l2"><a href="#s13">間違えやすい点</a></li><li class="l3"><a href="#s14">エラーが出たので、不具合と報告する</a></li><li class="l3"><a href="#s15">画面が防いでいるので、十分とする</a></li><li class="l2"><a href="#s16">練習</a></li><li class="l2"><a href="#s17">もう1問</a></li><li class="l2"><a href="#s18">よくある質問</a></li><li class="l3"><a href="#s19">正常系と異常系は、どちらを先に行いますか</a></li><li class="l3"><a href="#s20">異常系の件数は、どのくらいになりますか</a></li><li class="l3"><a href="#s21">仕様書に「エラーを表示する」としか書かれていません</a></li><li class="l2"><a href="#s22">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">似た言葉</a></li><li class="l2"><a href="#s3">なぜ大切か</a></li><li class="l2"><a href="#s4">挙げ方：5つの「うまくいかない」</a></li><li class="l2"><a href="#s5">入力の一覧</a></li><li class="l2"><a href="#s6">考え方を順に見る：1つの欄から始める</a></li><li class="l2"><a href="#s7">1つずつ間違える</a></li><li class="l2"><a href="#s8">断った後を見る</a></li><li class="l3"><a href="#s9">1件を最後まで確かめる例</a></li><li class="l2"><a href="#s10">良いエラーの表示</a></li><li class="l2"><a href="#s11">失敗を起こす</a></li><li class="l2"><a href="#s12">どこまで試すか</a></li><li class="l2"><a href="#s13">操作して試す</a></li><li class="l2"><a href="#s14">間違えやすい点</a></li><li class="l3"><a href="#s15">エラーが出たので、不具合と報告する</a></li><li class="l3"><a href="#s16">画面が防いでいるので、十分とする</a></li><li class="l2"><a href="#s17">練習</a></li><li class="l2"><a href="#s18">もう1問</a></li><li class="l2"><a href="#s19">よくある質問</a></li><li class="l3"><a href="#s20">正常系と異常系は、どちらを先に行いますか</a></li><li class="l3"><a href="#s21">異常系の件数は、どのくらいになりますか</a></li><li class="l3"><a href="#s22">仕様書に「エラーを表示する」としか書かれていません</a></li><li class="l2"><a href="#s23">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

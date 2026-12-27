@@ -70,40 +70,43 @@
 <p>できない操作で最も大事なのは、「<strong>ロック中に、正しいパスワードを入れても入れない</strong>」です。ここが通ると、ロックの意味がありません。</p>
 <h2 id="s12">手順</h2>
 <ol><li>仕様から状態を書き出す。</li><li>状態を変える操作や出来事を書き出す。時間の経過も含める。</li><li>状態遷移図を描き、状態と操作の表を埋める。</li><li>埋められない欄は仕様の担当者に確認する。</li><li>できる操作とできない操作のそれぞれにテストを作る。</li></ol>
-<h2 id="s13">間違えやすい点</h2>
-<h3 id="s14">画面と状態を混同する</h3>
+<h2 id="s13">操作して試す</h2>
+<section class="try" data-trial="state-transition-testing" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s14">間違えやすい点</h2>
+<h3 id="s15">画面と状態を混同する</h3>
 <p>同じ画面でも、仮予約と確定では、できる操作が違います。画面の数ではなく、操作の結果が変わるかどうかで状態を分けます。</p>
-<h3 id="s15">時間による変化を忘れる</h3>
+<h3 id="s16">時間による変化を忘れる</h3>
 <p>「利用日を過ぎた予約」のように、誰も操作しなくても変わる状態があります。例題の仕様には書かれていないので、確認が必要な点です。</p>
-<h2 id="s16">練習</h2>
+<h2 id="s17">練習</h2>
 <p>次の仕様について、すべての矢印を通るテストと、できない操作の数を答えてください。操作は「申請する」「承認する」「差し戻す」の3つです。</p>
 <blockquote><p>経費申請は「下書き」から始まる。申請すると「申請中」になる。申請中は、承認すると「承認済み」、差し戻すと「下書き」になる。承認済みは変更できない。</p></blockquote>
 <details><summary>答えを見る</summary><div class="table"><table><thead><tr><th scope="col">いまの状態</th><th scope="col">申請する</th><th scope="col">承認する</th><th scope="col">差し戻す</th></tr></thead><tbody><tr><td>下書き</td><td>申請中になる</td><td>できない</td><td>できない</td></tr><tr><td>申請中</td><td>できない</td><td>承認済みになる</td><td>下書きになる</td></tr><tr><td>承認済み</td><td>できない</td><td>できない</td><td>できない</td></tr></tbody></table></div>
 <ul><li>すべての矢印を通るテスト：申請する → 差し戻す → 申請する → 承認する（1本で足りる）</li><li>できない操作：6つ</li></ul></details>
-<h2 id="s17">もう1問</h2>
+<h2 id="s18">もう1問</h2>
 <p>次の仕様で、状態遷移表を作り、全部の矢印を通る手順を1本書いてください。操作は「借りる」「返す」「予約する」の3つです。</p>
 <blockquote><p>本は「貸出可」から始まる。借りると「貸出中」になり、返すと「貸出可」に戻る。貸出中の本を予約すると「予約あり」になる。予約ありの本を返すと「取り置き中」になる。取り置き中の本を借りると「貸出中」になる。</p></blockquote>
 <details><summary>答えを見る</summary><div class="table"><table><thead><tr><th scope="col">いまの状態</th><th scope="col">借りる</th><th scope="col">返す</th><th scope="col">予約する</th></tr></thead><tbody><tr><td>貸出可</td><td>貸出中</td><td>できない</td><td>できない</td></tr><tr><td>貸出中</td><td>できない</td><td>貸出可</td><td>予約あり</td></tr><tr><td>予約あり</td><td>できない</td><td>取り置き中</td><td>できない</td></tr><tr><td>取り置き中</td><td>貸出中</td><td>できない</td><td>できない</td></tr></tbody></table></div>
 <ul><li>矢印は5本。できない操作は 12−5＝7つ</li><li>手順：借りる → 返す → 借りる → 予約する → 返す → 借りる</li></ul>
 <p>「予約ありの本に、2人目が予約したら」「取り置き中の本を、予約していない人が借りようとしたら」は、仕様にありません。質問できたら満点です。</p></details>
-<h2 id="s18">よくある質問</h2>
-<h3 id="s19">状態が多すぎて、表に収まりません</h3>
+<h2 id="s19">よくある質問</h2>
+<h3 id="s20">状態が多すぎて、表に収まりません</h3>
 <p>まとめすぎも細かすぎもよくありません。確かめたい目的に関係する違いだけを残します。例えば承認の流れを見たいなら、会議名や人数の違いは状態にしません。流れが2つあるとき（予約の状態と支払いの状態など）は、表も2つに分けます。</p>
-<h3 id="s20">「状態」と「条件」は、何が違いますか</h3>
+<h3 id="s21">「状態」と「条件」は、何が違いますか</h3>
 <p>条件は、操作するその場で決まるものです（人数、金額）。状態は、<strong>前に起きたことの結果</strong>として残っているものです。前に何をしたかで結果が変わるなら、状態として扱います。</p>
-<h3 id="s21">状態は、どこを見れば分かりますか</h3>
+<h3 id="s22">状態は、どこを見れば分かりますか</h3>
 <p>画面の表示、押せるボタン、データベースの「状態」の列、送られるメールなどです。画面だけでは見えない状態もあるので、確かめる場所を開発担当に聞いておきます。</p>
-<h2 id="s22">次に学ぶこと</h2>
+<h2 id="s23">次に学ぶこと</h2>
 <ul><li>図から手順を自動で作る：<a href="model-based-testing.html">モデルベースドテスト</a></li><li>条件の組み合わせで結果が変わるとき：<a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li>操作の流れをテストケースにする：<a href="test-case.html">テストケースの作成</a></li></ul>
-<h2 id="s23">社外の参考資料</h2>
+<h2 id="s24">社外の参考資料</h2>
 <ul><li><a class="external" href="https://www.guru99.com/ja/state-transition-testing.html" target="_blank" rel="noopener noreferrer">Guru99 日本語版：状態遷移テスト</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="career.html">テスト技術者の仕事と資格</a></li><li><a href="learning-paths.html">役割別の学習順</a></li><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="quiz-basics.html">理解度チェック：テストの基礎と技法</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="test-process.html">テストプロセス</a></li><li><a href="embedded-iot.html">組み込みとIoTのテスト</a></li><li><a href="technique-map.html">テスト技法の地図</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="use-case-testing.html">ユースケーステスト</a></li><li><a href="functional-diagram.html">機能図式</a></li><li><a href="advanced-coverage.html">高い網羅基準（MC/DC、Nスイッチ）</a></li><li><a href="event-synchronization-graph.html">事象同期グラフ</a></li><li><a href="statistical-testing.html">統計的テスト</a></li><li><a href="model-based-testing.html">モデルベースドテスト</a></li><li><a href="model-checking.html">モデル検査</a></li><li><a href="manual-capstone.html">手動テストの総合演習</a></li><li><a href="test-plan-document.html">テスト計画書の作り方</a></li><li><a href="api-test-design.html">APIテストの設計</a></li><li><a href="biz-ec.html">ECサイトのテスト</a></li><li><a href="fl-4-2-4.html">FL 4.2.4 状態遷移テスト</a></li><li><a href="ta-3-2-2.html">TA 3.2.2 状態遷移テスト</a></li><li><a href="ta-5-2-1.html">TA 5.2.1 モデルで仕様の欠陥を見つける</a></li><li><a href="au-3-1-3.html">AuT 3.1.3 クローズドループとオープンループ</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="decision-table-testing.html"><span>前へ</span>デシジョンテーブルテスト</a><a class="next" href="use-case-testing.html"><span>次へ</span>ユースケーステスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">このページで使う言葉</a></li><li class="l2"><a href="#s3">どんなときに使うか</a></li><li class="l2"><a href="#s4">例題：会議室の予約の状態</a></li><li class="l3"><a href="#s5">図と表の両方を作る理由</a></li><li class="l3"><a href="#s6">表の埋め方</a></li><li class="l2"><a href="#s7">テストの作り方</a></li><li class="l3"><a href="#s8">できる操作を確かめる</a></li><li class="l3"><a href="#s9">できない操作を確かめる</a></li><li class="l3"><a href="#s10">どこまで試すかの段階</a></li><li class="l2"><a href="#s11">例題2：ログインの失敗とロック</a></li><li class="l2"><a href="#s12">手順</a></li><li class="l2"><a href="#s13">間違えやすい点</a></li><li class="l3"><a href="#s14">画面と状態を混同する</a></li><li class="l3"><a href="#s15">時間による変化を忘れる</a></li><li class="l2"><a href="#s16">練習</a></li><li class="l2"><a href="#s17">もう1問</a></li><li class="l2"><a href="#s18">よくある質問</a></li><li class="l3"><a href="#s19">状態が多すぎて、表に収まりません</a></li><li class="l3"><a href="#s20">「状態」と「条件」は、何が違いますか</a></li><li class="l3"><a href="#s21">状態は、どこを見れば分かりますか</a></li><li class="l2"><a href="#s22">次に学ぶこと</a></li><li class="l2"><a href="#s23">社外の参考資料</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">このページで使う言葉</a></li><li class="l2"><a href="#s3">どんなときに使うか</a></li><li class="l2"><a href="#s4">例題：会議室の予約の状態</a></li><li class="l3"><a href="#s5">図と表の両方を作る理由</a></li><li class="l3"><a href="#s6">表の埋め方</a></li><li class="l2"><a href="#s7">テストの作り方</a></li><li class="l3"><a href="#s8">できる操作を確かめる</a></li><li class="l3"><a href="#s9">できない操作を確かめる</a></li><li class="l3"><a href="#s10">どこまで試すかの段階</a></li><li class="l2"><a href="#s11">例題2：ログインの失敗とロック</a></li><li class="l2"><a href="#s12">手順</a></li><li class="l2"><a href="#s13">操作して試す</a></li><li class="l2"><a href="#s14">間違えやすい点</a></li><li class="l3"><a href="#s15">画面と状態を混同する</a></li><li class="l3"><a href="#s16">時間による変化を忘れる</a></li><li class="l2"><a href="#s17">練習</a></li><li class="l2"><a href="#s18">もう1問</a></li><li class="l2"><a href="#s19">よくある質問</a></li><li class="l3"><a href="#s20">状態が多すぎて、表に収まりません</a></li><li class="l3"><a href="#s21">「状態」と「条件」は、何が違いますか</a></li><li class="l3"><a href="#s22">状態は、どこを見れば分かりますか</a></li><li class="l2"><a href="#s23">次に学ぶこと</a></li><li class="l2"><a href="#s24">社外の参考資料</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

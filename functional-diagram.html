@@ -49,32 +49,35 @@
 <p>8つの列を、3つの流れで全部通りました。P5やP7は「貸し出し中」でしか試せないので、<strong>必ず P1 から始める</strong>必要があります。条件の表だけを見ていると、この準備を忘れます。</p>
 <h2 id="s7">手順</h2>
 <ol><li>仕様の文を、「順番の話」と「条件の話」に色分けする。</li><li>状態の図を描く。矢印には、細かい条件を書かない。</li><li>状態ごとに、条件の表を作る。最後の行に「次の状態」を書く。</li><li>表の列に、通し番号を付ける。</li><li>全部の番号を1回は通る流れを作る。</li></ol>
-<h2 id="s8">間違えやすい点</h2>
-<h3 id="s9">条件の違いを、状態にしてしまう</h3>
+<h2 id="s8">操作して試す</h2>
+<section class="try" data-trial="functional-diagram" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s9">間違えやすい点</h2>
+<h3 id="s10">条件の違いを、状態にしてしまう</h3>
 <p>「期限の前の貸し出し中」「期限の後の貸し出し中」「予約のある貸し出し中」と状態を増やすと、図がすぐに込み入ります。<strong>できる操作が変わるなら状態、答えだけが変わるなら条件</strong>、と考えると分けやすくなります。</p>
-<h3 id="s10">「次の状態」が変わらない列を省く</h3>
+<h3 id="s11">「次の状態」が変わらない列を省く</h3>
 <p>P7の「断って、貸し出し中のまま」も確かめます。断ったのに期限だけ延びていた、という不具合があるからです。</p>
-<h2 id="s11">練習</h2>
+<h2 id="s12">練習</h2>
 <p>表1で、「1人が借りられるのは2つまで」という決まりが増えました。条件の行を1つ足し、増える列を書いてください。</p>
 <details><summary>答えの例を見る</summary><p>条件「今、借りているのは1つ以下」を足します。</p>
 <div class="table"><table><thead><tr><th scope="col"></th><th scope="col">P1</th><th scope="col">P2</th><th scope="col">P3</th><th scope="col">P9</th></tr></thead><tbody><tr><td>社員証が有効</td><td>Y</td><td>N</td><td>Y</td><td>Y</td></tr><tr><td>今、借りているのは1つ以下</td><td>Y</td><td>－</td><td>Y</td><td>N</td></tr><tr><td>在庫がある</td><td>Y</td><td>－</td><td>N</td><td>－</td></tr><tr><td><strong>出力</strong></td><td>備品を出す</td><td>使えない社員証</td><td>在庫なし</td><td>「2つまでです」</td></tr><tr><td><strong>次の状態</strong></td><td>貸し出し中</td><td>待機</td><td>待機</td><td>待機</td></tr></tbody></table></div>
 <p>「2つ借りている人が、在庫のない備品を借りようとしたら、どちらの文が出るか」は仕様にありません。質問します。</p></details>
-<h2 id="s12">よくある質問</h2>
-<h3 id="s13">専用のツールが要りますか</h3>
+<h2 id="s13">よくある質問</h2>
+<h3 id="s14">専用のツールが要りますか</h3>
 <p>要りません。状態の図は紙に、条件の表は表計算ソフトに書けば足ります。</p>
-<h3 id="s14">状態遷移テストの表と、何が違いますか</h3>
+<h3 id="s15">状態遷移テストの表と、何が違いますか</h3>
 <p>状態遷移表は、「状態 × 出来事」で1つのマスに1つの答えを書きます。条件によって答えが分かれるマスがあるとき、そのマスだけを<strong>別の表に広げたもの</strong>が、機能図式の表だと考えると分かりやすくなります。</p>
-<h2 id="s15">次に学ぶこと</h2>
+<h2 id="s16">次に学ぶこと</h2>
 <ul><li>図から、自動でテストを作る：<a href="model-based-testing.html">モデルベースドテスト</a></li><li>長い流れを、業務で考える：<a href="business-flow-testing.html">業務フローのテスト</a></li></ul>
-<h2 id="s16">社外の参考資料</h2>
+<h2 id="s17">社外の参考資料</h2>
 <ul><li><a class="external" href="http://softest.cocolog-nifty.com/blog/2008/12/post-a6b3.html" target="_blank" rel="noopener noreferrer">状態遷移表と論理決定表で機能図式（ソフトウェアテストの勉強室）</a>：メールの一覧を例にした説明</li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="technique-map.html">テスト技法の地図</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="special-value-analysis.html"><span>前へ</span>異常値・特異値分析</a><a class="next" href="business-flow-testing.html"><span>次へ</span>業務フローのテスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">例題：備品の貸し出し機</a></li><li class="l3"><a href="#s4">1. 状態の図を描く</a></li><li class="l3"><a href="#s5">2. 状態ごとに、条件の表を作る</a></li><li class="l3"><a href="#s6">3. つないで、テストの流れを作る</a></li><li class="l2"><a href="#s7">手順</a></li><li class="l2"><a href="#s8">間違えやすい点</a></li><li class="l3"><a href="#s9">条件の違いを、状態にしてしまう</a></li><li class="l3"><a href="#s10">「次の状態」が変わらない列を省く</a></li><li class="l2"><a href="#s11">練習</a></li><li class="l2"><a href="#s12">よくある質問</a></li><li class="l3"><a href="#s13">専用のツールが要りますか</a></li><li class="l3"><a href="#s14">状態遷移テストの表と、何が違いますか</a></li><li class="l2"><a href="#s15">次に学ぶこと</a></li><li class="l2"><a href="#s16">社外の参考資料</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">例題：備品の貸し出し機</a></li><li class="l3"><a href="#s4">1. 状態の図を描く</a></li><li class="l3"><a href="#s5">2. 状態ごとに、条件の表を作る</a></li><li class="l3"><a href="#s6">3. つないで、テストの流れを作る</a></li><li class="l2"><a href="#s7">手順</a></li><li class="l2"><a href="#s8">操作して試す</a></li><li class="l2"><a href="#s9">間違えやすい点</a></li><li class="l3"><a href="#s10">条件の違いを、状態にしてしまう</a></li><li class="l3"><a href="#s11">「次の状態」が変わらない列を省く</a></li><li class="l2"><a href="#s12">練習</a></li><li class="l2"><a href="#s13">よくある質問</a></li><li class="l3"><a href="#s14">専用のツールが要りますか</a></li><li class="l3"><a href="#s15">状態遷移テストの表と、何が違いますか</a></li><li class="l2"><a href="#s16">次に学ぶこと</a></li><li class="l2"><a href="#s17">社外の参考資料</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

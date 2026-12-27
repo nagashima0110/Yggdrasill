@@ -81,14 +81,16 @@
 <p>目安は提唱した McCabe の「10まで」という考えをもとに、広く使われているものです。絶対の基準ではありません。</p>
 <ul><li>変更が多く、複雑度も高い処理から、テストを増やす（<a href="risk-based-testing.html">リスクベースドテスト</a>）</li><li>直す前と後を比べ、分かりやすくなったかを見る</li><li>パイプラインで、新しく書いた処理が上限を超えたら知らせる</li></ul>
 <p>Python では radon、Java や C# などでは SonarQube といったツールで測れます。</p>
-<h2 id="s15">間違えやすい点</h2>
-<h3 id="s16">数を下げるために、意味なく分ける</h3>
+<h2 id="s15">操作して試す</h2>
+<section class="try" data-trial="basis-path-testing" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s16">間違えやすい点</h2>
+<h3 id="s17">数を下げるために、意味なく分ける</h3>
 <p>処理を10個に分ければ、1つずつの数は下がります。しかし、全体を追いにくくなれば逆効果です。意味のあるまとまりで分けます。</p>
-<h3 id="s17">複雑度と同じ数のテストで十分と考える</h3>
+<h3 id="s18">複雑度と同じ数のテストで十分と考える</h3>
 <p>最低限の数です。境目の値や、誤った値の分は、別に足します。</p>
-<h3 id="s18">通れない道筋を探し続ける</h3>
+<h3 id="s19">通れない道筋を探し続ける</h3>
 <p>「10時間より長く、かつ1時間より短い」のように、条件が矛盾する道筋もあります。通れない理由を書いて、次へ進みます。</p>
-<h2 id="s19">練習</h2>
+<h2 id="s20">練習</h2>
 <p>次の処理の複雑度と、独立したパスを求めてください。</p>
 <pre><code>def notify(status, has_mail):
     if status == &quot;取消&quot;:
@@ -99,7 +101,7 @@
 <details><summary>答えを見る</summary><p>判定が2つなので、2＋1＝<strong>3</strong>です。</p>
 <div class="table"><table><thead><tr><th scope="col">番号</th><th scope="col">状態</th><th scope="col">メール</th><th scope="col">期待結果</th></tr></thead><tbody><tr><td>1</td><td>予約</td><td>あり</td><td>メール</td></tr><tr><td>2</td><td>取消</td><td>あり</td><td>通知しない</td></tr><tr><td>3</td><td>予約</td><td>なし</td><td>画面のお知らせ</td></tr></tbody></table></div>
 <p>この処理には途中の合流がないので、すべての道筋もちょうど3本です。</p></details>
-<h2 id="s20">もう1問：くり返しのある処理</h2>
+<h2 id="s21">もう1問：くり返しのある処理</h2>
 <p>次の処理の複雑度を求め、独立したパスを通るテストを作ってください。</p>
 <pre><code>def total(prices, has_coupon):
     s = 0
@@ -111,22 +113,23 @@
 <details><summary>答えを見る</summary><p><code>for</code> も判定の1つと数えます。判定は <code>for</code> と <code>if</code> の2つなので、2＋1＝<strong>3</strong>です。</p>
 <div class="table"><table><thead><tr><th scope="col">番号</th><th scope="col">商品の金額</th><th scope="col">クーポン</th><th scope="col">プログラムの結果</th><th scope="col">通る道</th></tr></thead><tbody><tr><td>1</td><td>なし（0個）</td><td>なし</td><td>0</td><td>くり返しに入らない</td></tr><tr><td>2</td><td>500</td><td>なし</td><td>500</td><td>くり返しに入る</td></tr><tr><td>3</td><td>なし（0個）</td><td>あり</td><td><strong>−100</strong></td><td>クーポンの道</td></tr></tbody></table></div>
 <p>3番で、合計がマイナスになります。仕様は「0円より下げない」のはずなので、不具合の候補です。道筋を順に通すだけでも、こうした場面に気づけます。</p></details>
-<h2 id="s21">よくある質問</h2>
-<h3 id="s22">ブランチカバレッジ100%と、何が違いますか</h3>
+<h2 id="s22">よくある質問</h2>
+<h3 id="s23">ブランチカバレッジ100%と、何が違いますか</h3>
 <p>基本パスを全部通せば、ブランチカバレッジも100%になります。逆は言えません。例題では「人数エラー」「4時間以上で会員」「2時間で会員でない」の3件で、全部の分かれ道を通れます。基本パスは4件で、<strong>1つずつ変えて確かめる</strong>分だけ多くなります。</p>
-<h3 id="s23">複雑度は、テスト担当者にも役に立ちますか</h3>
+<h3 id="s24">複雑度は、テスト担当者にも役に立ちますか</h3>
 <p>役に立ちます。ツールで測った一覧をもらい、数の大きい順に並べると、「どの機能を厚くテストするか」を決める材料になります。変更の回数と組み合わせると、さらに当たりやすくなります。</p>
-<h3 id="s24">図を毎回描く必要がありますか</h3>
+<h3 id="s25">図を毎回描く必要がありますか</h3>
 <p>慣れれば、判定の数を数えて1を足すだけで足ります。道筋に迷ったときや、判定が10個を超えるようなときに描きます。</p>
-<h2 id="s25">次に学ぶこと</h2>
+<h2 id="s26">次に学ぶこと</h2>
 <ul><li>通った割合を測る：<a href="branch-coverage.html">ブランチカバレッジ</a></li><li>コードを分かりやすくする：<a href="refactoring-tests.html">テストコードのリファクタリング</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="test-type-list.html">テストの種類の一覧</a></li><li><a href="whitebox-coverage.html">ホワイトボックステストの網羅基準</a></li><li><a href="event-synchronization-graph.html">事象同期グラフ</a></li><li><a href="data-flow-testing.html">データフローテスト</a></li><li><a href="static-review.html">静的テストとレビューの種類</a></li><li><a href="fl-4-3.html">FL 4.3 ホワイトボックステスト技法</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="branch-coverage.html"><span>前へ</span>ブランチカバレッジ</a><a class="next" href="whitebox-coverage.html"><span>次へ</span>ホワイトボックステストの網羅基準</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">用語</a></li><li class="l2"><a href="#s4">例題：予約の判定</a></li><li class="l3"><a href="#s5">1. 点と矢印にする</a></li><li class="l3"><a href="#s6">図の描き方</a></li><li class="l3"><a href="#s7">2. 複雑度を計算する</a></li><li class="l3"><a href="#s8">3つ目の方法を、図で確かめる</a></li><li class="l3"><a href="#s9">3. 独立したパスを決める</a></li><li class="l3"><a href="#s10">「独立した」とは</a></li><li class="l3"><a href="#s11">4. 値と期待結果を決める</a></li><li class="l3"><a href="#s12">期待結果の計算</a></li><li class="l2"><a href="#s13">4件で足りるか</a></li><li class="l2"><a href="#s14">複雑度の使い方</a></li><li class="l2"><a href="#s15">間違えやすい点</a></li><li class="l3"><a href="#s16">数を下げるために、意味なく分ける</a></li><li class="l3"><a href="#s17">複雑度と同じ数のテストで十分と考える</a></li><li class="l3"><a href="#s18">通れない道筋を探し続ける</a></li><li class="l2"><a href="#s19">練習</a></li><li class="l2"><a href="#s20">もう1問：くり返しのある処理</a></li><li class="l2"><a href="#s21">よくある質問</a></li><li class="l3"><a href="#s22">ブランチカバレッジ100%と、何が違いますか</a></li><li class="l3"><a href="#s23">複雑度は、テスト担当者にも役に立ちますか</a></li><li class="l3"><a href="#s24">図を毎回描く必要がありますか</a></li><li class="l2"><a href="#s25">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">用語</a></li><li class="l2"><a href="#s4">例題：予約の判定</a></li><li class="l3"><a href="#s5">1. 点と矢印にする</a></li><li class="l3"><a href="#s6">図の描き方</a></li><li class="l3"><a href="#s7">2. 複雑度を計算する</a></li><li class="l3"><a href="#s8">3つ目の方法を、図で確かめる</a></li><li class="l3"><a href="#s9">3. 独立したパスを決める</a></li><li class="l3"><a href="#s10">「独立した」とは</a></li><li class="l3"><a href="#s11">4. 値と期待結果を決める</a></li><li class="l3"><a href="#s12">期待結果の計算</a></li><li class="l2"><a href="#s13">4件で足りるか</a></li><li class="l2"><a href="#s14">複雑度の使い方</a></li><li class="l2"><a href="#s15">操作して試す</a></li><li class="l2"><a href="#s16">間違えやすい点</a></li><li class="l3"><a href="#s17">数を下げるために、意味なく分ける</a></li><li class="l3"><a href="#s18">複雑度と同じ数のテストで十分と考える</a></li><li class="l3"><a href="#s19">通れない道筋を探し続ける</a></li><li class="l2"><a href="#s20">練習</a></li><li class="l2"><a href="#s21">もう1問：くり返しのある処理</a></li><li class="l2"><a href="#s22">よくある質問</a></li><li class="l3"><a href="#s23">ブランチカバレッジ100%と、何が違いますか</a></li><li class="l3"><a href="#s24">複雑度は、テスト担当者にも役に立ちますか</a></li><li class="l3"><a href="#s25">図を毎回描く必要がありますか</a></li><li class="l2"><a href="#s26">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

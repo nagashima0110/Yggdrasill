@@ -118,14 +118,16 @@
 <h2 id="s24">使い分け</h2>
 <div class="table"><table><thead><tr><th scope="col">仕様の形</th><th scope="col">向く方法</th></tr></thead><tbody><tr><td>条件が少ない（3つくらい）</td><td><a href="decision-table-testing.html">デシジョンテーブルテスト</a>を直接書く</td></tr><tr><td>「かつ」「または」が入り組む</td><td>原因結果グラフ</td></tr><tr><td>順番に調べ、途中で終わる</td><td>CFD法</td></tr></tbody></table></div>
 <div class="table"><table><thead><tr><th scope="col"></th><th scope="col">原因結果グラフ</th><th scope="col">CFD法</th></tr></thead><tbody><tr><td>図にするもの</td><td>論理のつながり</td><td>判定の順番</td></tr><tr><td>条件の書き方</td><td>真か偽かの1つずつ</td><td>値の全体を分けた、グループと補集合</td></tr><tr><td>ありえない組み合わせ</td><td>制約（ONEなど）で除く</td><td>流れ線がないので、出てこない</td></tr><tr><td>作りの情報</td><td>なくてもできる</td><td>判定の順番が要る</td></tr><tr><td>得意なこと</td><td>複雑な論理を、正確に表す</td><td>「それ以外」の漏れに気づく。表にするのが簡単</td></tr><tr><td>苦手なこと</td><td>覚える記号が多く、図が込み入る</td><td>順番のない、入り組んだ論理</td></tr></tbody></table></div>
-<h2 id="s25">間違えやすい点</h2>
-<h3 id="s26">補集合を書き忘れる</h3>
+<h2 id="s25">操作して試す</h2>
+<section class="try" data-trial="cause-effect-graph" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s26">間違えやすい点</h2>
+<h3 id="s27">補集合を書き忘れる</h3>
 <p>「A会員は10%、B会員は5%」とだけ書いてあるとき、「どちらでもない人」が補集合です。書くと、仕様の抜けが見つかります。</p>
-<h3 id="s27">CFD法で、普通の流れ図を描いてしまう</h3>
+<h3 id="s28">CFD法で、普通の流れ図を描いてしまう</h3>
 <p>「人数は2〜12人か」というひし形にすると、答えは「はい」と「いいえ」だけになり、2〜4人と5〜12人の違いが消えます。値の全体を四角に描き、中を分けるところから始めます。</p>
-<h3 id="s28">制約を付けすぎる</h3>
+<h3 id="s29">制約を付けすぎる</h3>
 <p>「普通はしない」と「できない」は違います。画面で両方を選べるなら、EXCL や ONE は付けません。<strong>選べてしまうこと自体を試す</strong>必要があるからです。制約は、仕様や作りで本当に起こらないと確かめたものだけに付けます。</p>
-<h2 id="s29">練習</h2>
+<h2 id="s30">練習</h2>
 <ol><li>次のそれぞれに合う制約を答えてください。</li><li>例題3で、判定の順番が「ログイン → 空き → 人数」に変わりました。テストの件数と、期待結果が変わる入力を答えてください。</li></ol>
 <blockquote><p>（ア）席の種類は、禁煙席か喫煙席のどちらか。必ず選ぶ。</p>
 <p>（イ）学生割引と早割は、一緒に使えない。使わなくてもよい。</p>
@@ -136,7 +138,7 @@
 <p><strong>2</strong></p>
 <p>件数は同じ5件です（有効系 1×1×2＝2件、無効系 3件）。</p>
 <p>変わるのは、人数が範囲の外で、しかも時間が空いていない場合です。前は「人数のエラー」、今度は「満室のエラー」になります。</p></details>
-<h2 id="s30">もう1問</h2>
+<h2 id="s31">もう1問</h2>
 <p>次の仕様で原因結果グラフを考え、必要なテストを4つ選んでください。</p>
 <blockquote><p>ログインしていて、かつ、（管理者 または 予約した本人）なら、予約を変更できる。</p></blockquote>
 <details><summary>答えを見る</summary><p>中間ノード：変更の権限 ＝ 管理者 ∨ 本人　結果：変更できる ＝ ログイン ∧ 変更の権限</p>
@@ -144,24 +146,25 @@
 <ul><li>1：管理者だけの理由で、変更できる</li><li>2：本人だけの理由で、変更できる</li><li>3：権限がないので、変更できない</li><li>4：ログインだけが理由で、変更できない</li></ul>
 <p>管理者と本人に制約は要りません。管理者が自分で予約することもあるので、両方が真になりえます。</p>
 <p>実際には、ログインしていない人が管理者かどうかは分かりません。4は「ログインの期限が切れた管理者」として試します。</p></details>
-<h2 id="s31">よくある質問</h2>
-<h3 id="s32">デシジョンテーブルで十分ではありませんか</h3>
+<h2 id="s32">よくある質問</h2>
+<h3 id="s33">デシジョンテーブルで十分ではありませんか</h3>
 <p>条件が3つくらいなら、十分です。条件が5つを超えたり、「かつ」と「または」が混ざったりしたら、図を描くほうが早くなります。どちらの図からもデシジョンテーブルを作るので、どれか1つを選ぶものではありません。</p>
-<h3 id="s33">2つの技法の、どちらから覚えればよいですか</h3>
+<h3 id="s34">2つの技法の、どちらから覚えればよいですか</h3>
 <p>CFD法のほうが、入りやすいと感じる人が多いでしょう。覚える記号が少なく、線をたどるだけで表になります。画面の入力チェックのように、「間違いがあれば、そこで止まる」仕様によく合います。</p>
-<h3 id="s34">ツールは必要ですか</h3>
+<h3 id="s35">ツールは必要ですか</h3>
 <p>紙とペンで始められます。原因結果グラフは、条件が増えると列を選ぶ作業が大変になるので、ツールを使います。CEGTest や NeoCEG は原因結果グラフ、GIHOZ はCFD法の図から、デシジョンテーブルを作れます。会社の決まりで使えるかを、先に確かめてください。</p>
-<h2 id="s35">次に学ぶこと</h2>
+<h2 id="s36">次に学ぶこと</h2>
 <ul><li>表の書き方を練習する：<a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li>グループの分け方を練習する：<a href="equivalence-partitioning.html">同値分割</a></li><li>条件の効き方を網羅する：<a href="advanced-coverage.html">高い網羅基準（MC/DC、Nスイッチ）</a></li></ul>
-<h2 id="s36">社外の参考資料</h2>
+<h2 id="s37">社外の参考資料</h2>
 <ul><li><a class="external" href="https://www.jasst.jp/archives/jasst10t/pdf/s2.pdf" target="_blank" rel="noopener noreferrer">原因結果グラフ技法を学んでみよう！使ってみよう！（JaSST&#x27;10 四国）</a>：制約のベン図と、演習がある</li><li><a class="external" href="https://www.jasst.jp/symposium/jasst22hokkaido/pdf/S3B.pdf" target="_blank" rel="noopener noreferrer">CFD技法の説明（JaSST&#x27;22 北海道）</a>：図の描き方と、難しさの違うお題がある</li><li><a class="external" href="https://www.veriserve.co.jp/helloqualityworld/media/20250122001/" target="_blank" rel="noopener noreferrer">「CFD法」テスト技法解説（ベリサーブ HQW!）</a>：GIHOZ を使った手順がある</li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="technique-map.html">テスト技法の地図</a></li><li><a href="functional-diagram.html">機能図式</a></li><li><a href="classification-tree.html">クラシフィケーションツリーとラルフチャート</a></li><li><a href="fl-4-2-3.html">FL 4.2.3 デシジョンテーブルテスト</a></li><li><a href="ta-3-3-1.html">TA 3.3.1 デシジョンテーブルテスト</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="negative-testing.html"><span>前へ</span>異常系のテスト</a><a class="next" href="special-value-analysis.html"><span>次へ</span>異常値・特異値分析</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">なぜ図にするか</a></li><li class="l2"><a href="#s3">原因結果グラフ</a></li><li class="l3"><a href="#s4">図で使う記号</a></li><li class="l3"><a href="#s5">例題1：割引</a></li><li class="l3"><a href="#s6">図の描き方</a></li><li class="l2"><a href="#s7">制約：起こらない組み合わせを書く</a></li><li class="l3"><a href="#s8">図への描き方</a></li><li class="l3"><a href="#s9">5つの違いを、表で比べる</a></li><li class="l3"><a href="#s10">例題2：否定と制約のある仕様</a></li><li class="l2"><a href="#s11">グラフからテストを選ぶ</a></li><li class="l3"><a href="#s12">選び方の決まり</a></li><li class="l3"><a href="#s13">例題1のデシジョンテーブル</a></li><li class="l3"><a href="#s14">漏れがないかを確かめる（カバレッジ表）</a></li><li class="l3"><a href="#s15">例題2のデシジョンテーブル</a></li><li class="l3"><a href="#s16">テストケースにする</a></li><li class="l2"><a href="#s17">CFD法</a></li><li class="l3"><a href="#s18">図で使う部品</a></li><li class="l3"><a href="#s19">例題3：会議室の予約</a></li><li class="l3"><a href="#s20">図の描き方</a></li><li class="l3"><a href="#s21">流れ線をたどって、表にする</a></li><li class="l3"><a href="#s22">なぜ5件で済むのか</a></li><li class="l3"><a href="#s23">使ってよい条件</a></li><li class="l2"><a href="#s24">使い分け</a></li><li class="l2"><a href="#s25">間違えやすい点</a></li><li class="l3"><a href="#s26">補集合を書き忘れる</a></li><li class="l3"><a href="#s27">CFD法で、普通の流れ図を描いてしまう</a></li><li class="l3"><a href="#s28">制約を付けすぎる</a></li><li class="l2"><a href="#s29">練習</a></li><li class="l2"><a href="#s30">もう1問</a></li><li class="l2"><a href="#s31">よくある質問</a></li><li class="l3"><a href="#s32">デシジョンテーブルで十分ではありませんか</a></li><li class="l3"><a href="#s33">2つの技法の、どちらから覚えればよいですか</a></li><li class="l3"><a href="#s34">ツールは必要ですか</a></li><li class="l2"><a href="#s35">次に学ぶこと</a></li><li class="l2"><a href="#s36">社外の参考資料</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">なぜ図にするか</a></li><li class="l2"><a href="#s3">原因結果グラフ</a></li><li class="l3"><a href="#s4">図で使う記号</a></li><li class="l3"><a href="#s5">例題1：割引</a></li><li class="l3"><a href="#s6">図の描き方</a></li><li class="l2"><a href="#s7">制約：起こらない組み合わせを書く</a></li><li class="l3"><a href="#s8">図への描き方</a></li><li class="l3"><a href="#s9">5つの違いを、表で比べる</a></li><li class="l3"><a href="#s10">例題2：否定と制約のある仕様</a></li><li class="l2"><a href="#s11">グラフからテストを選ぶ</a></li><li class="l3"><a href="#s12">選び方の決まり</a></li><li class="l3"><a href="#s13">例題1のデシジョンテーブル</a></li><li class="l3"><a href="#s14">漏れがないかを確かめる（カバレッジ表）</a></li><li class="l3"><a href="#s15">例題2のデシジョンテーブル</a></li><li class="l3"><a href="#s16">テストケースにする</a></li><li class="l2"><a href="#s17">CFD法</a></li><li class="l3"><a href="#s18">図で使う部品</a></li><li class="l3"><a href="#s19">例題3：会議室の予約</a></li><li class="l3"><a href="#s20">図の描き方</a></li><li class="l3"><a href="#s21">流れ線をたどって、表にする</a></li><li class="l3"><a href="#s22">なぜ5件で済むのか</a></li><li class="l3"><a href="#s23">使ってよい条件</a></li><li class="l2"><a href="#s24">使い分け</a></li><li class="l2"><a href="#s25">操作して試す</a></li><li class="l2"><a href="#s26">間違えやすい点</a></li><li class="l3"><a href="#s27">補集合を書き忘れる</a></li><li class="l3"><a href="#s28">CFD法で、普通の流れ図を描いてしまう</a></li><li class="l3"><a href="#s29">制約を付けすぎる</a></li><li class="l2"><a href="#s30">練習</a></li><li class="l2"><a href="#s31">もう1問</a></li><li class="l2"><a href="#s32">よくある質問</a></li><li class="l3"><a href="#s33">デシジョンテーブルで十分ではありませんか</a></li><li class="l3"><a href="#s34">2つの技法の、どちらから覚えればよいですか</a></li><li class="l3"><a href="#s35">ツールは必要ですか</a></li><li class="l2"><a href="#s36">次に学ぶこと</a></li><li class="l2"><a href="#s37">社外の参考資料</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

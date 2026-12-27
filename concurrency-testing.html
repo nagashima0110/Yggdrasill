@@ -93,40 +93,43 @@ print(run_two(Stock(1, lock=threading.Lock())))         # 1：正しい</code></
 <p>1回で合格とせず、何度も繰り返します。</p>
 <h2 id="s11">起きた後の調べ方</h2>
 <ul><li>記録の時刻を、ミリ秒まで並べる</li><li>同じ番号のデータへの操作を、1本の時間の線に書く</li><li>「この2つが重なったら、この結果になる」という説明を作り、待ちを入れて確かめる</li></ul>
-<h2 id="s12">間違えやすい点</h2>
-<h3 id="s13">100回試して起きなかったので、直ったとする</h3>
+<h2 id="s12">操作して試す</h2>
+<section class="try" data-trial="concurrency-testing" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s13">間違えやすい点</h2>
+<h3 id="s14">100回試して起きなかったので、直ったとする</h3>
 <p>1,000回に1回のものは、100回では約90%の確率で起きません。必ず重なる形のテストで確かめます。</p>
-<h3 id="s14">待ちを入れたら起きなくなったので、直ったとする</h3>
+<h3 id="s15">待ちを入れたら起きなくなったので、直ったとする</h3>
 <p>ずれて、見えにくくなっただけです。</p>
-<h2 id="s15">練習</h2>
+<h2 id="s16">練習</h2>
 <p>1,000回に1回起きる不具合を、95%の確率で1回以上見るには、何回試す必要がありますか。</p>
 <details><summary>答えを見る</summary><p>1−0.999のn乗 が0.95以上になる n を求めます。</p>
 <pre><code>from math import ceil, log
 print(ceil(log(0.05) / log(0.999)))   # 2995</code></pre>
 <p>約3,000回です。「確率の逆数の約3倍」と覚えると便利です。</p></details>
-<h2 id="s16">もう1問</h2>
+<h2 id="s17">もう1問</h2>
 <p>次の2つの操作が重なったとき、何が起きるかを1つ書き、確かめ方を書いてください。</p>
 <blockquote><p>Aさんが会議室1の予約を取り消す。同じ時に、Bさんがその予約の人数を変更する。</p></blockquote>
 <details><summary>答えの例を見る</summary><p><strong>起きうること</strong>：Aさんが取り消した後に、Bさんの変更が保存され、取り消したはずの予約が復活する。</p>
 <p><strong>確かめ方</strong></p>
 <ol><li>2人とも、同じ予約の画面を開く。</li><li>Aさんが取り消す。</li><li>Bさんが、開いたままの画面で人数を変えて保存する。</li><li>期待結果：Bさんに「この予約は取り消されました」と出る。予約は取り消し済みのまま。空き検索で、会議室1が選べる。</li></ol>
 <p>逆の順番（Bさんが先に変更し、Aさんが後で取り消す）も試します。</p></details>
-<h2 id="s17">よくある質問</h2>
-<h3 id="s18">負荷テストで、一緒に見つかりませんか</h3>
+<h2 id="s18">よくある質問</h2>
+<h3 id="s19">負荷テストで、一緒に見つかりませんか</h3>
 <p>見つかることもありますが、当てにはできません。<a href="load-testing.html">負荷テスト</a>は速さを見るのが目的で、データの食い違いを数えていないことが多いためです。終わった後に「成功した数と、残った件数が合うか」を必ず確かめるようにすると、手がかりになります。</p>
-<h3 id="s19">不具合が1回だけ起きて、二度と起きません。報告してよいですか</h3>
+<h3 id="s20">不具合が1回だけ起きて、二度と起きません。報告してよいですか</h3>
 <p>報告してください。時刻、行った操作、ほかに動いていた処理（別の人、夜の集計など）を書きます。「再現しない」のは、間違いがないからではなく、重なる条件がそろっていないだけかもしれません。</p>
-<h3 id="s20">どの機能から調べればよいですか</h3>
+<h3 id="s21">どの機能から調べればよいですか</h3>
 <p>数に限りがあるもの（在庫、席、部屋）、番号を順に付けるもの（申請番号）、合計を持っているもの（残高、ポイント）の順に疑います。</p>
-<h2 id="s21">次に学ぶこと</h2>
+<h2 id="s22">次に学ぶこと</h2>
 <ul><li>タスクの間のやり取りを図にする：<a href="event-synchronization-graph.html">事象同期グラフ</a></li><li>APIで同時に送る：<a href="api-python.html">Python でAPIテストを自動化する</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="learning-paths.html">役割別の学習順</a></li><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="quiz-basics.html">理解度チェック：テストの基礎と技法</a></li><li><a href="test-type-list.html">テストの種類の一覧</a></li><li><a href="technique-map.html">テスト技法の地図</a></li><li><a href="event-synchronization-graph.html">事象同期グラフ</a></li><li><a href="timing-testing.html">タイミングテストと割り込みテスト</a></li><li><a href="model-checking.html">モデル検査</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="performance-types.html"><span>前へ</span>性能テストの種類</a><a class="next" href="volume-testing.html"><span>次へ</span>大量データのテスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">このページで使う言葉</a></li><li class="l2"><a href="#s3">なぜ見つけにくいか</a></li><li class="l2"><a href="#s4">重なりを考える手順</a></li><li class="l2"><a href="#s5">問題の種類と見え方</a></li><li class="l2"><a href="#s6">わざと重ねて再現する</a></li><li class="l2"><a href="#s7">手で試す</a></li><li class="l3"><a href="#s8">1人でもできる、確実な試し方</a></li><li class="l3"><a href="#s9">正しい動きは1つではない</a></li><li class="l2"><a href="#s10">件数を増やして試す</a></li><li class="l2"><a href="#s11">起きた後の調べ方</a></li><li class="l2"><a href="#s12">間違えやすい点</a></li><li class="l3"><a href="#s13">100回試して起きなかったので、直ったとする</a></li><li class="l3"><a href="#s14">待ちを入れたら起きなくなったので、直ったとする</a></li><li class="l2"><a href="#s15">練習</a></li><li class="l2"><a href="#s16">もう1問</a></li><li class="l2"><a href="#s17">よくある質問</a></li><li class="l3"><a href="#s18">負荷テストで、一緒に見つかりませんか</a></li><li class="l3"><a href="#s19">不具合が1回だけ起きて、二度と起きません。報告してよいですか</a></li><li class="l3"><a href="#s20">どの機能から調べればよいですか</a></li><li class="l2"><a href="#s21">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">このページで使う言葉</a></li><li class="l2"><a href="#s3">なぜ見つけにくいか</a></li><li class="l2"><a href="#s4">重なりを考える手順</a></li><li class="l2"><a href="#s5">問題の種類と見え方</a></li><li class="l2"><a href="#s6">わざと重ねて再現する</a></li><li class="l2"><a href="#s7">手で試す</a></li><li class="l3"><a href="#s8">1人でもできる、確実な試し方</a></li><li class="l3"><a href="#s9">正しい動きは1つではない</a></li><li class="l2"><a href="#s10">件数を増やして試す</a></li><li class="l2"><a href="#s11">起きた後の調べ方</a></li><li class="l2"><a href="#s12">操作して試す</a></li><li class="l2"><a href="#s13">間違えやすい点</a></li><li class="l3"><a href="#s14">100回試して起きなかったので、直ったとする</a></li><li class="l3"><a href="#s15">待ちを入れたら起きなくなったので、直ったとする</a></li><li class="l2"><a href="#s16">練習</a></li><li class="l2"><a href="#s17">もう1問</a></li><li class="l2"><a href="#s18">よくある質問</a></li><li class="l3"><a href="#s19">負荷テストで、一緒に見つかりませんか</a></li><li class="l3"><a href="#s20">不具合が1回だけ起きて、二度と起きません。報告してよいですか</a></li><li class="l3"><a href="#s21">どの機能から調べればよいですか</a></li><li class="l2"><a href="#s22">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

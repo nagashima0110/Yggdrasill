@@ -46,31 +46,34 @@
 <p>本当に1か月待つことはできません。環境の準備で、先に決めておきます。</p>
 <ul><li>日付を変えられるテスト環境を使う</li><li>締めの処理を、手で始められるようにしてもらう</li><li>過去の日付のデータを用意する</li></ul>
 <p>どれを使ったかを記録します。「手で始めた」なら、決まった時刻に自動で始まることは<strong>別に</strong>確かめます。</p>
-<h2 id="s9">間違えやすい点</h2>
-<h3 id="s10">1つの機能の細かい確認を、流れの中でする</h3>
+<h2 id="s9">操作して試す</h2>
+<section class="try" data-trial="business-flow-testing" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s10">間違えやすい点</h2>
+<h3 id="s11">1つの機能の細かい確認を、流れの中でする</h3>
 <p>長い流れは、1回に時間がかかります。入力の細かいエラーは、先に1つの機能のテストで終えます（<a href="function-list-testing.html">機能一覧にもとづく単機能の確認</a>）。</p>
-<h3 id="s11">全部を、管理者のIDで通す</h3>
+<h3 id="s12">全部を、管理者のIDで通す</h3>
 <p>役割ごとのIDでログインし直します。「総務の人には、確定のボタンが見えない」という問題は、管理者では見つかりません。</p>
-<h3 id="s12">普通の流れだけで終わる</h3>
+<h3 id="s13">普通の流れだけで終わる</h3>
 <p>業務で困るのは、訂正、取り消し、締めの後の変更です。業務の担当者に、「一番面倒なのは、どんなときですか」と聞きます。</p>
-<h2 id="s13">練習</h2>
+<h2 id="s14">練習</h2>
 <p>「備品を買う」という仕事で、受け渡しを3つ挙げ、心配を1つずつ書いてください。</p>
 <blockquote><p>社員が申請する → 上司が承認する → 総務が発注する → 届いた物を社員が受け取る → 経理が支払う</p></blockquote>
 <details><summary>答えの例を見る</summary><div class="table"><table><thead><tr><th scope="col">受け渡し</th><th scope="col">心配</th></tr></thead><tbody><tr><td>申請 → 承認</td><td>上司が休みのとき、誰が承認するか。止まったままにならないか</td></tr><tr><td>発注 → 受け取り</td><td>3個頼んで、2個だけ届いたとき、残りの1個を記録できるか</td></tr><tr><td>受け取り → 支払い</td><td>受け取っていない物に、支払ってしまわないか</td></tr></tbody></table></div></details>
-<h2 id="s14">よくある質問</h2>
-<h3 id="s15">業務の流れの資料がないときは、どうしますか</h3>
+<h2 id="s15">よくある質問</h2>
+<h3 id="s16">業務の流れの資料がないときは、どうしますか</h3>
 <p>担当者に、「先月の仕事を、順番に話してください」と頼み、表に書きながら聞きます。書いた表を見せると、「その前に、電話で確認している」のように、抜けていたことが出てきます。</p>
-<h3 id="s16">何本くらい必要ですか</h3>
+<h3 id="s17">何本くらい必要ですか</h3>
 <p>普通の流れを1本、受け渡しの心配から3〜6本が目安です。<a href="risk-based-testing.html">リスクベースドテスト</a>の考え方で、止まると困る仕事から選びます。</p>
-<h2 id="s17">次に学ぶこと</h2>
+<h2 id="s18">次に学ぶこと</h2>
 <ul><li>1人の操作の流れを試す：<a href="use-case-testing.html">ユースケーステスト</a></li><li>業務を図でつかむ：<a href="business-context.html">業務とシステムの全体をつかむ図</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="technique-map.html">テスト技法の地図</a></li><li><a href="functional-diagram.html">機能図式</a></li><li><a href="function-list-testing.html">機能一覧にもとづく単機能の確認</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="functional-diagram.html"><span>前へ</span>機能図式</a><a class="next" href="function-list-testing.html"><span>次へ</span>機能一覧にもとづく単機能の確認</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">例題：会議室の利用料を、部署に請求する</a></li><li class="l3"><a href="#s4">1. 流れを、担当ごとの表にする</a></li><li class="l3"><a href="#s5">2. 受け渡しごとに、心配を書く</a></li><li class="l3"><a href="#s6">3. 流れを選ぶ</a></li><li class="l3"><a href="#s7">4. 途中と最後で、照らし合わせる</a></li><li class="l2"><a href="#s8">日付を進める方法</a></li><li class="l2"><a href="#s9">間違えやすい点</a></li><li class="l3"><a href="#s10">1つの機能の細かい確認を、流れの中でする</a></li><li class="l3"><a href="#s11">全部を、管理者のIDで通す</a></li><li class="l3"><a href="#s12">普通の流れだけで終わる</a></li><li class="l2"><a href="#s13">練習</a></li><li class="l2"><a href="#s14">よくある質問</a></li><li class="l3"><a href="#s15">業務の流れの資料がないときは、どうしますか</a></li><li class="l3"><a href="#s16">何本くらい必要ですか</a></li><li class="l2"><a href="#s17">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">例題：会議室の利用料を、部署に請求する</a></li><li class="l3"><a href="#s4">1. 流れを、担当ごとの表にする</a></li><li class="l3"><a href="#s5">2. 受け渡しごとに、心配を書く</a></li><li class="l3"><a href="#s6">3. 流れを選ぶ</a></li><li class="l3"><a href="#s7">4. 途中と最後で、照らし合わせる</a></li><li class="l2"><a href="#s8">日付を進める方法</a></li><li class="l2"><a href="#s9">操作して試す</a></li><li class="l2"><a href="#s10">間違えやすい点</a></li><li class="l3"><a href="#s11">1つの機能の細かい確認を、流れの中でする</a></li><li class="l3"><a href="#s12">全部を、管理者のIDで通す</a></li><li class="l3"><a href="#s13">普通の流れだけで終わる</a></li><li class="l2"><a href="#s14">練習</a></li><li class="l2"><a href="#s15">よくある質問</a></li><li class="l3"><a href="#s16">業務の流れの資料がないときは、どうしますか</a></li><li class="l3"><a href="#s17">何本くらい必要ですか</a></li><li class="l2"><a href="#s18">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

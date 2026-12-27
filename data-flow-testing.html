@@ -59,12 +59,14 @@
 <p>全使用は、分岐を全部通すことより厳しくなります。全部の道筋を通すより、ずっと少なくて済みます。大切な計算だけに使うのが現実的です。</p>
 <h2 id="s9">手順</h2>
 <ol><li>追いかける変数を1つ選ぶ。計算の結果を左右するものから選ぶ。</li><li>定義と使用に、番号を付ける。</li><li>途中で上書きされずに届く組を、線で結ぶ。</li><li>組ごとに、そこを通る入力と、期待結果を決める。</li><li>通れない組があれば、理由を書く。いらないコードのこともある。</li></ol>
-<h2 id="s10">間違えやすい点</h2>
-<h3 id="s11">途中の上書きを見落とす</h3>
+<h2 id="s10">操作して試す</h2>
+<section class="try" data-trial="data-flow-testing" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s11">間違えやすい点</h2>
+<h3 id="s12">途中の上書きを見落とす</h3>
 <p>会員のとき、定義1の値は定義2で上書きされます。「会員」の入力では、定義1から先へは届きません。</p>
-<h3 id="s12">関数の中だけを見る</h3>
+<h3 id="s13">関数の中だけを見る</h3>
 <p>引数で渡した値、データベースに書いた値にも、同じ考えが使えます。「登録の画面で作った値を、使う画面は全部でいくつあるか」と考えると、結合テストの抜けが見つかります。</p>
-<h2 id="s13">練習</h2>
+<h2 id="s14">練習</h2>
 <p>次のプログラムで、<code>point</code> の「定義と使用の組」を全部挙げてください。</p>
 <pre><code>def points(price, birthday):
     point = price // 100            # 定義1
@@ -73,20 +75,21 @@
     return point                    # 使用B</code></pre>
 <details><summary>答えを見る</summary><ul><li>定義1 → 使用A（誕生日のとき）</li><li>定義1 → 使用B（誕生日でないとき）</li><li>定義2 → 使用B（誕生日のとき）</li></ul>
 <p>3つの組ですが、テストは2件（誕生日、誕生日でない）で足ります。誕生日の1件が、2つの組を通るからです。</p></details>
-<h2 id="s14">よくある質問</h2>
-<h3 id="s15">プログラムを読めないテスト担当者にも、役に立ちますか</h3>
+<h2 id="s15">よくある質問</h2>
+<h3 id="s16">プログラムを読めないテスト担当者にも、役に立ちますか</h3>
 <p>考え方は役に立ちます。「登録した電話番号は、どの画面とメールで使われるか」を全部挙げ、1つずつ確かめるのは、画面で行うデータフローテストです。</p>
-<h3 id="s16">脅威モデリングのデータフロー図と、同じものですか</h3>
+<h3 id="s17">脅威モデリングのデータフロー図と、同じものですか</h3>
 <p>別のものです。<a href="threat-modeling.html">脅威モデリングで弱い所を先に考える</a>の図は、システムの間のデータの流れを描きます。このページは、プログラムの中の変数を追います。</p>
-<h2 id="s17">次に学ぶこと</h2>
+<h2 id="s18">次に学ぶこと</h2>
 <ul><li>ほかの基準と比べる：<a href="whitebox-coverage.html">ホワイトボックステストの網羅基準</a></li><li>道筋を選ぶ：<a href="basis-path-testing.html">基本パステスト</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="technique-map.html">テスト技法の地図</a></li><li><a href="whitebox-coverage.html">ホワイトボックステストの網羅基準</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="event-synchronization-graph.html"><span>前へ</span>事象同期グラフ</a><a class="next" href="load-testing.html"><span>次へ</span>負荷テスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">このページで使う言葉</a></li><li class="l2"><a href="#s3">どんなときに使うか</a></li><li class="l2"><a href="#s4">並び方で、怪しい所を見つける</a></li><li class="l2"><a href="#s5">例題：会議室の料金</a></li><li class="l3"><a href="#s6">分岐を全部通すと</a></li><li class="l3"><a href="#s7">定義と使用の組で考えると</a></li><li class="l2"><a href="#s8">どこまで通すか</a></li><li class="l2"><a href="#s9">手順</a></li><li class="l2"><a href="#s10">間違えやすい点</a></li><li class="l3"><a href="#s11">途中の上書きを見落とす</a></li><li class="l3"><a href="#s12">関数の中だけを見る</a></li><li class="l2"><a href="#s13">練習</a></li><li class="l2"><a href="#s14">よくある質問</a></li><li class="l3"><a href="#s15">プログラムを読めないテスト担当者にも、役に立ちますか</a></li><li class="l3"><a href="#s16">脅威モデリングのデータフロー図と、同じものですか</a></li><li class="l2"><a href="#s17">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">このページで使う言葉</a></li><li class="l2"><a href="#s3">どんなときに使うか</a></li><li class="l2"><a href="#s4">並び方で、怪しい所を見つける</a></li><li class="l2"><a href="#s5">例題：会議室の料金</a></li><li class="l3"><a href="#s6">分岐を全部通すと</a></li><li class="l3"><a href="#s7">定義と使用の組で考えると</a></li><li class="l2"><a href="#s8">どこまで通すか</a></li><li class="l2"><a href="#s9">手順</a></li><li class="l2"><a href="#s10">操作して試す</a></li><li class="l2"><a href="#s11">間違えやすい点</a></li><li class="l3"><a href="#s12">途中の上書きを見落とす</a></li><li class="l3"><a href="#s13">関数の中だけを見る</a></li><li class="l2"><a href="#s14">練習</a></li><li class="l2"><a href="#s15">よくある質問</a></li><li class="l3"><a href="#s16">プログラムを読めないテスト担当者にも、役に立ちますか</a></li><li class="l3"><a href="#s17">脅威モデリングのデータフロー図と、同じものですか</a></li><li class="l2"><a href="#s18">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

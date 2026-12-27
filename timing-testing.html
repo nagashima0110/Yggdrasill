@@ -71,28 +71,31 @@ for at in range(5):
 <p>待ち合わせ：b1 は a1 の後。a2 は b3 の後。</p></blockquote>
 <p>待ち合わせがなければ、3つずつの出来事の並べ方は20通りです。待ち合わせを入れると、a1 → b1 → b2 → b3 → a2 → a3 の<strong>1通り</strong>だけになります。</p>
 <p>ここに「利用者が画面を閉じる」という出来事を足すと、入る場所は7か所です。中でも、<strong>b2（登録）の後で a2（返事）の前</strong>が危険です。登録は終わったのに、利用者は「失敗した」と思い、もう一度申し込みます。</p>
-<h2 id="s7">間違えやすい点</h2>
-<h3 id="s8">1回試して、問題がなかったと書く</h3>
+<h2 id="s7">操作して試す</h2>
+<section class="try" data-trial="timing-testing" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s8">間違えやすい点</h2>
+<h3 id="s9">1回試して、問題がなかったと書く</h3>
 <p>どの瞬間に入ったかが分からなければ、試したことになりません。記録の時刻で、<strong>狙った場所に入ったか</strong>を確かめます。</p>
-<h3 id="s9">元に戻った後を見ない</h3>
+<h3 id="s10">元に戻った後を見ない</h3>
 <p>割り込みの間は正しくても、戻った後に入力が消えていることがあります。続きの操作を最後まで行います。</p>
-<h2 id="s10">練習</h2>
+<h2 id="s11">練習</h2>
 <p>動画を録画しているときに、電話の着信が来ます。割り込みを入れる瞬間を4つ挙げ、それぞれ何を見るかを書いてください。</p>
 <details><summary>答えの例を見る</summary><div class="table"><table><thead><tr><th scope="col">瞬間</th><th scope="col">見ること</th></tr></thead><tbody><tr><td>録画を始めた直後</td><td>録画が始まっているのか、いないのか、画面で分かる</td></tr><tr><td>録画の途中</td><td>着信の前までの動画が残る</td></tr><tr><td>止めるボタンを押した直後（保存中）</td><td>動画が壊れていない</td></tr><tr><td>空き容量が足りない、という警告が出ている間</td><td>警告が消えずに残る。電話の後に続けられる</td></tr></tbody></table></div></details>
-<h2 id="s11">よくある質問</h2>
-<h3 id="s12">スマートフォンの割り込みは、どこに詳しくありますか</h3>
+<h2 id="s12">よくある質問</h2>
+<h3 id="s13">スマートフォンの割り込みは、どこに詳しくありますか</h3>
 <p>着信、通知、画面の切り替えなどの確かめ方は、<a href="mobile-checks.html">スマートフォンならではの確認</a>にあります。</p>
-<h3 id="s13">何回くらい、繰り返せばよいですか</h3>
+<h3 id="s14">何回くらい、繰り返せばよいですか</h3>
 <p>瞬間を作れるなら、場所ごとに1〜2回で十分です。作れないなら、回数は確率で決めます。計算の方法は<a href="concurrency-testing.html">同時実行のテスト</a>の練習にあります。</p>
-<h2 id="s14">次に学ぶこと</h2>
+<h2 id="s15">次に学ぶこと</h2>
 <ul><li>タスクの間のやり取りを、漏れなく通す：<a href="event-synchronization-graph.html">事象同期グラフ</a></li><li>データの取り合いを見る：<a href="concurrency-testing.html">同時実行のテスト</a></li><li>全部の順番を、道具で調べる：<a href="model-checking.html">モデル検査</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="technique-map.html">テスト技法の地図</a></li><li><a href="event-synchronization-graph.html">事象同期グラフ</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="statistical-testing.html"><span>前へ</span>統計的テスト</a><a class="next" href="static-review.html"><span>次へ</span>静的テストとレビューの種類</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">きわどい瞬間の見つけ方</a></li><li class="l2"><a href="#s4">例題：保存の途中に、取り消しが来る</a></li><li class="l2"><a href="#s5">わざと瞬間を作る</a></li><li class="l2"><a href="#s6">出来事の順番を図にする</a></li><li class="l2"><a href="#s7">間違えやすい点</a></li><li class="l3"><a href="#s8">1回試して、問題がなかったと書く</a></li><li class="l3"><a href="#s9">元に戻った後を見ない</a></li><li class="l2"><a href="#s10">練習</a></li><li class="l2"><a href="#s11">よくある質問</a></li><li class="l3"><a href="#s12">スマートフォンの割り込みは、どこに詳しくありますか</a></li><li class="l3"><a href="#s13">何回くらい、繰り返せばよいですか</a></li><li class="l2"><a href="#s14">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">きわどい瞬間の見つけ方</a></li><li class="l2"><a href="#s4">例題：保存の途中に、取り消しが来る</a></li><li class="l2"><a href="#s5">わざと瞬間を作る</a></li><li class="l2"><a href="#s6">出来事の順番を図にする</a></li><li class="l2"><a href="#s7">操作して試す</a></li><li class="l2"><a href="#s8">間違えやすい点</a></li><li class="l3"><a href="#s9">1回試して、問題がなかったと書く</a></li><li class="l3"><a href="#s10">元に戻った後を見ない</a></li><li class="l2"><a href="#s11">練習</a></li><li class="l2"><a href="#s12">よくある質問</a></li><li class="l3"><a href="#s13">スマートフォンの割り込みは、どこに詳しくありますか</a></li><li class="l3"><a href="#s14">何回くらい、繰り返せばよいですか</a></li><li class="l2"><a href="#s15">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

@@ -57,39 +57,42 @@
 <p>相互作用網羅だけなら1件で済みますが、「知らせが要らない」道を通りません。<strong>3つを合わせて使います</strong>。</p>
 <h2 id="s10">手順</h2>
 <ol><li>タスクを挙げる。</li><li>タスクごとに、やり取りに関わる所だけを残して、流れを描く。</li><li>やり取りを点線で結び、同期、通信、待ちのどれかを書く。</li><li>タスクごとに道筋を挙げる。輪は0回と1回にする。</li><li>やり取りの回数が合う組を選ぶ。</li><li>その組が、<strong>本当に実行できるか</strong>を確かめる。</li><li>入力と期待結果を決める。</li></ol>
-<h2 id="s11">間違えやすい点</h2>
-<h3 id="s12">回数が合えば、実行できると考える</h3>
+<h2 id="s11">操作して試す</h2>
+<section class="try" data-trial="event-synchronization-graph" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s12">間違えやすい点</h2>
+<h3 id="s13">回数が合えば、実行できると考える</h3>
 <p>回数が合っても、<strong>順番</strong>が合わなければ進めません。</p>
 <blockquote><p>タスクA：Xを渡す → Yを渡す　タスクB：Yを受け取る → Xを受け取る（どちらも同期）</p></blockquote>
 <p>XもYも1回ずつで、回数は合っています。しかし、AはXを受け取ってもらうのを待ち、BはYを待つので、2つとも待ち続けます。手順の6で、順番に指でたどって確かめます。</p>
-<h3 id="s13">1回通れば、いつも正しいと考える</h3>
+<h3 id="s14">1回通れば、いつも正しいと考える</h3>
 <p>協調パスは、「どのやり取りを通すか」を決めます。並んで動くプログラムは、同じ入力でも、進む順番が毎回変わることがあります。<strong>どの順番でも正しいか</strong>は、<a href="timing-testing.html">タイミングテストと割り込みテスト</a>で瞬間を作るか、<a href="model-checking.html">モデル検査</a>で全部の順番をたどって調べます。</p>
-<h3 id="s14">受け渡しのないタスクまで描く</h3>
+<h3 id="s15">受け渡しのないタスクまで描く</h3>
 <p>やり取りのないタスクは、別々に単体テストをすれば足ります。</p>
-<h2 id="s15">似た技法との違い</h2>
+<h2 id="s16">似た技法との違い</h2>
 <div class="table"><table><thead><tr><th scope="col">技法</th><th scope="col">図に描くもの</th><th scope="col">分かること</th></tr></thead><tbody><tr><td>事象同期グラフ</td><td>タスクごとの流れと、やり取り</td><td>どのやり取りを、どの組で通せばよいか</td></tr><tr><td><a href="model-checking.html">並行状態グラフ</a></td><td>全部のタスクの、状態の組</td><td>行ける状態の全部。行き止まりがあるか</td></tr><tr><td><a href="state-transition-testing.html">状態遷移テスト</a></td><td>1つのものの、状態の移り変わり</td><td>操作の順番ごとの正しさ</td></tr><tr><td><a href="basis-path-testing.html">基本パステスト</a></td><td>1つのプログラムの、分かれ道</td><td>1本の処理の中で通す道筋</td></tr></tbody></table></div>
 <p>並行状態グラフは、タスクが増えると状態の数が掛け算で増えます。事象同期グラフは、タスクごとの図を並べて線で結ぶので、図の大きさは足し算で済みます。その代わり、順番の全部は分かりません。</p>
-<h2 id="s16">練習</h2>
+<h2 id="s17">練習</h2>
 <ol><li>例題で、輪を「0回、1回、2回」まで広げます。登録タスクも、1度に2件まで登録できるとします（知らせが要る件数は0〜2件）。協調パスはいくつですか。</li><li>通知タスクに間違いがあり、知らせを1通送ると、待つ所へ戻らずに終了してしまいます。どちらの協調パスで見つかり、何が起きますか。</li></ol>
 <details><summary>答えを見る</summary><ol><li><strong>3つ</strong>です。「頼む」の回数と「受ける」の回数が同じ組だけが残るので、0回と0回、1回と1回、2回と2回になります。</li><li><strong>R1 と N1</strong> で見つかります。知らせは1通届きますが、「終わりを伝える」を受け取る相手がいないので、登録タスクが終了せずに待ち続けます。知らせが届いたことだけを見ていると、見逃します。</li></ol></details>
-<h2 id="s17">よくある質問</h2>
-<h3 id="s18">プログラムを読めないと、使えませんか</h3>
+<h2 id="s18">よくある質問</h2>
+<h3 id="s19">プログラムを読めないと、使えませんか</h3>
 <p>本来は、プログラムから図を描く技法です。設計書に「どのタスクが、いつ、何を渡すか」が書いてあれば、そこから描くこともできます。描いた図を開発担当に見せて、抜けがないかを確かめてください。</p>
-<h3 id="s19">自動で作れますか</h3>
+<h3 id="s20">自動で作れますか</h3>
 <p>研究では、Ada というプログラミング言語のプログラムから、協調パスを自動で作るツール（TCgen）が作られています。ただし、作った協調パスが実行できるかは、別に確かめる必要があるとされています。今の仕事では、大事なやり取りに絞って、手で描くのが現実的です。</p>
-<h3 id="s20">どの機能から始めればよいですか</h3>
+<h3 id="s21">どの機能から始めればよいですか</h3>
 <p>「止まると、ほかの全部が止まる」やり取りからです。終了の合図、順番待ちの列（キュー）への出し入れ、鍵の受け渡しが候補になります。</p>
-<h2 id="s21">次に学ぶこと</h2>
+<h2 id="s22">次に学ぶこと</h2>
 <ul><li>きわどい瞬間を狙う：<a href="timing-testing.html">タイミングテストと割り込みテスト</a></li><li>データの取り合いを試す：<a href="concurrency-testing.html">同時実行のテスト</a></li><li>全部の順番を調べる：<a href="model-checking.html">モデル検査</a></li></ul>
-<h2 id="s22">社外の参考資料</h2>
+<h2 id="s23">社外の参考資料</h2>
 <ul><li><a class="external" href="https://earth.cs.miyazaki-u.ac.jp/~kat/papers/pdf/apsec98.pdf" target="_blank" rel="noopener noreferrer">Design and Implementation of Test-case Generation for Concurrent Programs（片山徹郎氏ほか、1998年、英語）</a>：EIAG、協調パス、3つの網羅基準の定義がある</li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="technique-map.html">テスト技法の地図</a></li><li><a href="concurrency-testing.html">同時実行のテスト</a></li><li><a href="timing-testing.html">タイミングテストと割り込みテスト</a></li><li><a href="model-checking.html">モデル検査</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="advanced-coverage.html"><span>前へ</span>高い網羅基準（MC/DC、Nスイッチ）</a><a class="next" href="data-flow-testing.html"><span>次へ</span>データフローテスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">このページで使う言葉</a></li><li class="l2"><a href="#s3">どんなときに使うか</a></li><li class="l2"><a href="#s4">図の部品</a></li><li class="l2"><a href="#s5">例題：予約の登録と、知らせ</a></li><li class="l3"><a href="#s6">1. タスクごとに、道筋を挙げる</a></li><li class="l3"><a href="#s7">2. 回数の合う組を選ぶ</a></li><li class="l3"><a href="#s8">3. 実際のテストケースにする</a></li><li class="l2"><a href="#s9">どこまで通すか</a></li><li class="l2"><a href="#s10">手順</a></li><li class="l2"><a href="#s11">間違えやすい点</a></li><li class="l3"><a href="#s12">回数が合えば、実行できると考える</a></li><li class="l3"><a href="#s13">1回通れば、いつも正しいと考える</a></li><li class="l3"><a href="#s14">受け渡しのないタスクまで描く</a></li><li class="l2"><a href="#s15">似た技法との違い</a></li><li class="l2"><a href="#s16">練習</a></li><li class="l2"><a href="#s17">よくある質問</a></li><li class="l3"><a href="#s18">プログラムを読めないと、使えませんか</a></li><li class="l3"><a href="#s19">自動で作れますか</a></li><li class="l3"><a href="#s20">どの機能から始めればよいですか</a></li><li class="l2"><a href="#s21">次に学ぶこと</a></li><li class="l2"><a href="#s22">社外の参考資料</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">このページで使う言葉</a></li><li class="l2"><a href="#s3">どんなときに使うか</a></li><li class="l2"><a href="#s4">図の部品</a></li><li class="l2"><a href="#s5">例題：予約の登録と、知らせ</a></li><li class="l3"><a href="#s6">1. タスクごとに、道筋を挙げる</a></li><li class="l3"><a href="#s7">2. 回数の合う組を選ぶ</a></li><li class="l3"><a href="#s8">3. 実際のテストケースにする</a></li><li class="l2"><a href="#s9">どこまで通すか</a></li><li class="l2"><a href="#s10">手順</a></li><li class="l2"><a href="#s11">操作して試す</a></li><li class="l2"><a href="#s12">間違えやすい点</a></li><li class="l3"><a href="#s13">回数が合えば、実行できると考える</a></li><li class="l3"><a href="#s14">1回通れば、いつも正しいと考える</a></li><li class="l3"><a href="#s15">受け渡しのないタスクまで描く</a></li><li class="l2"><a href="#s16">似た技法との違い</a></li><li class="l2"><a href="#s17">練習</a></li><li class="l2"><a href="#s18">よくある質問</a></li><li class="l3"><a href="#s19">プログラムを読めないと、使えませんか</a></li><li class="l3"><a href="#s20">自動で作れますか</a></li><li class="l3"><a href="#s21">どの機能から始めればよいですか</a></li><li class="l2"><a href="#s22">次に学ぶこと</a></li><li class="l2"><a href="#s23">社外の参考資料</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

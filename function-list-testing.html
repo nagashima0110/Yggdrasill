@@ -47,29 +47,32 @@
 <h2 id="s7">テストの順番の中での位置</h2>
 <ol><li><strong><a href="smoke-sanity.html">スモークテスト</a></strong>：テストを始められるか、数分で見る</li><li><strong>単機能の確認</strong>：1つずつ動くか ← このページ</li><li><strong>組み合わせ</strong>：機能や条件を合わせても動くか（<a href="pairwise-testing.html">ペアワイズ法</a>など）</li><li><strong>流れ</strong>：仕事として通るか（<a href="business-flow-testing.html">業務フローのテスト</a>）</li></ol>
 <p>2を飛ばして3に進むと、失敗したときに「組み合わせのせいか、もともと動かないのか」が分かりません。</p>
-<h2 id="s8">間違えやすい点</h2>
-<h3 id="s9">機能の大きさが、そろっていない</h3>
+<h2 id="s8">操作して試す</h2>
+<section class="try" data-trial="function-list-testing" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s9">間違えやすい点</h2>
+<h3 id="s10">機能の大きさが、そろっていない</h3>
 <p>「予約の管理」と「会議名の文字数の表示」が同じ1行だと、1行を終える時間が何十倍も違い、進み具合を行数で数えられません。「1つの操作で、1つの結果」を目安にそろえます。</p>
-<h3 id="s10">単機能が全部合格したので、終わりとする</h3>
+<h3 id="s11">単機能が全部合格したので、終わりとする</h3>
 <p>「取り消した予約の変更」や「変更と知らせの組み合わせ」は、まだ試していません。土台ができただけです。</p>
-<h2 id="s11">練習</h2>
+<h2 id="s12">練習</h2>
 <p>「ログイン」に関わる機能を、5つ以上挙げてください。画面のボタンにないものも考えます。</p>
 <details><summary>答えの例を見る</summary><ul><li>利用者が、IDとパスワードでログインする</li><li>利用者が、ログアウトする</li><li>利用者が、パスワードを忘れたとき、作り直す</li><li>利用者が、パスワードを変える</li><li>システムが、続けて間違えたIDをロックする</li><li>管理者が、ロックを外す</li><li>システムが、使っていない時間が続いたら、ログアウトさせる</li></ul>
 <p>最後の3つは、ログイン画面を見ただけでは気づきにくいものです。</p></details>
-<h2 id="s12">よくある質問</h2>
-<h3 id="s13">開発者の単体テストとは、違うのですか</h3>
+<h2 id="s13">よくある質問</h2>
+<h3 id="s14">開発者の単体テストとは、違うのですか</h3>
 <p>違います。単体テストは、プログラムの<strong>部品</strong>（関数など）を試します。このページの「単機能」は、利用者から見た<strong>1つの機能</strong>です。画面から試すのが普通です。</p>
-<h3 id="s14">要求の一覧があれば、機能一覧は要りませんか</h3>
+<h3 id="s15">要求の一覧があれば、機能一覧は要りませんか</h3>
 <p>要求には、「使いやすいこと」のように、機能でないものも入っています。要求と機能の対応を付けておくと、両方の抜けが見えます（<a href="traceability-matrix.html">トレーサビリティマトリクス</a>）。</p>
-<h2 id="s15">次に学ぶこと</h2>
+<h2 id="s16">次に学ぶこと</h2>
 <ul><li>入れる値を選ぶ：<a href="equivalence-partitioning.html">同値分割</a></li><li>要求とのつながりを示す：<a href="traceability-matrix.html">トレーサビリティマトリクス</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="technique-map.html">テスト技法の地図</a></li><li><a href="business-flow-testing.html">業務フローのテスト</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="business-flow-testing.html"><span>前へ</span>業務フローのテスト</a><a class="next" href="factor-level-table.html"><span>次へ</span>因子水準表（FL表）</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">機能一覧の作り方</a></li><li class="l3"><a href="#s4">例：会議室の予約</a></li><li class="l2"><a href="#s5">1つの機能で、何を確かめるか</a></li><li class="l3"><a href="#s6">できた表</a></li><li class="l2"><a href="#s7">テストの順番の中での位置</a></li><li class="l2"><a href="#s8">間違えやすい点</a></li><li class="l3"><a href="#s9">機能の大きさが、そろっていない</a></li><li class="l3"><a href="#s10">単機能が全部合格したので、終わりとする</a></li><li class="l2"><a href="#s11">練習</a></li><li class="l2"><a href="#s12">よくある質問</a></li><li class="l3"><a href="#s13">開発者の単体テストとは、違うのですか</a></li><li class="l3"><a href="#s14">要求の一覧があれば、機能一覧は要りませんか</a></li><li class="l2"><a href="#s15">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">機能一覧の作り方</a></li><li class="l3"><a href="#s4">例：会議室の予約</a></li><li class="l2"><a href="#s5">1つの機能で、何を確かめるか</a></li><li class="l3"><a href="#s6">できた表</a></li><li class="l2"><a href="#s7">テストの順番の中での位置</a></li><li class="l2"><a href="#s8">操作して試す</a></li><li class="l2"><a href="#s9">間違えやすい点</a></li><li class="l3"><a href="#s10">機能の大きさが、そろっていない</a></li><li class="l3"><a href="#s11">単機能が全部合格したので、終わりとする</a></li><li class="l2"><a href="#s12">練習</a></li><li class="l2"><a href="#s13">よくある質問</a></li><li class="l3"><a href="#s14">開発者の単体テストとは、違うのですか</a></li><li class="l3"><a href="#s15">要求の一覧があれば、機能一覧は要りませんか</a></li><li class="l2"><a href="#s16">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

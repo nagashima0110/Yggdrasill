@@ -48,29 +48,32 @@
 <p>さらに一歩進めると、「日付も変わるはず」と予測できます。朝8:00の予約は、9時間ずれると<strong>前の日の23:00</strong>です。日付で絞り込む検索も怪しくなります。</p>
 <h2 id="s8">手順</h2>
 <ol><li>手がかりを集める。</li><li>仮説と予測を書く。</li><li>影響の大きさと、当たりそうな度合いで並べる。</li><li>上から順に、仮説1つに1〜3件のテストで確かめる。</li><li>当たったら、同じ原因の仲間を探す。外れたら、理由を書いて次へ進む。</li></ol>
-<h2 id="s9">間違えやすい点</h2>
-<h3 id="s10">仮説を確かめて、テストが終わったと考える</h3>
+<h2 id="s9">操作して試す</h2>
+<section class="try" data-trial="defect-hypothesis" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s10">間違えやすい点</h2>
+<h3 id="s11">仮説を確かめて、テストが終わったと考える</h3>
 <p>分かるのは、仮説を立てた所だけです。仕様を順番に確かめるテストと組み合わせます。</p>
-<h3 id="s11">当たるまで、同じ仮説にこだわる</h3>
+<h3 id="s12">当たるまで、同じ仮説にこだわる</h3>
 <p>3件試して起きなければ、いったん離れます。自分の考えに合う結果だけを探し始めたら、危険なしるしです。</p>
-<h2 id="s12">練習</h2>
+<h2 id="s13">練習</h2>
 <p>次の手がかりから、仮説、予測、確かめるテストを1つずつ書いてください。</p>
 <blockquote><p>予約の「人数」の上限を、12人から20人に変えた。変えたのは予約の画面だけ、と記録にある。</p></blockquote>
 <details><summary>答えの例を見る</summary><ul><li><strong>仮説</strong>：変更の画面、CSVの取り込み、APIは、上限が12人のまま</li><li><strong>予測</strong>：15人で予約はできるが、その予約を変更しようとすると、人数のエラーになる</li><li><strong>テスト</strong>：15人で予約し、会議名だけを変えて保存する</li></ul></details>
-<h2 id="s13">よくある質問</h2>
-<h3 id="s14">エラー推測とは、違うのですか</h3>
+<h2 id="s14">よくある質問</h2>
+<h3 id="s15">エラー推測とは、違うのですか</h3>
 <p>重なる部分が多く、厳密に分ける必要はありません。<a href="error-guessing.html">エラー推測</a>は「よくある間違いの一覧」を使って広く試します。欠陥仮説法は、<strong>今の製品の手がかり</strong>から、1つの仮説を深く確かめます。</p>
-<h3 id="s15">リスクベースドテストとは、違うのですか</h3>
+<h3 id="s16">リスクベースドテストとは、違うのですか</h3>
 <p><a href="risk-based-testing.html">リスクベースドテスト</a>は、どこに<strong>どれだけ力を入れるか</strong>を決めます。欠陥仮説法は、力を入れると決めた所で、<strong>何を試すか</strong>を決めます。</p>
-<h2 id="s16">次に学ぶこと</h2>
+<h2 id="s17">次に学ぶこと</h2>
 <ul><li>よくある間違いを知る：<a href="error-guessing.html">エラー推測</a></li><li>ツールの点検を知る：<a href="static-review.html">静的テストとレビューの種類</a></li><li>原因を掘り下げる：<a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="technique-map.html">テスト技法の地図</a></li><li><a href="special-value-analysis.html">異常値・特異値分析</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="experience-attacks.html"><span>前へ</span>テストツアーとフォールト攻撃</a><a class="next" href="branch-coverage.html"><span>次へ</span>ブランチカバレッジ</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">良い仮説の形</a></li><li class="l2"><a href="#s4">手がかりの集め方</a></li><li class="l3"><a href="#s5">ツールの点検結果（静的解析）を使う</a></li><li class="l3"><a href="#s6">記録を使う</a></li><li class="l2"><a href="#s7">例題：1つの不具合から広げる</a></li><li class="l2"><a href="#s8">手順</a></li><li class="l2"><a href="#s9">間違えやすい点</a></li><li class="l3"><a href="#s10">仮説を確かめて、テストが終わったと考える</a></li><li class="l3"><a href="#s11">当たるまで、同じ仮説にこだわる</a></li><li class="l2"><a href="#s12">練習</a></li><li class="l2"><a href="#s13">よくある質問</a></li><li class="l3"><a href="#s14">エラー推測とは、違うのですか</a></li><li class="l3"><a href="#s15">リスクベースドテストとは、違うのですか</a></li><li class="l2"><a href="#s16">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">良い仮説の形</a></li><li class="l2"><a href="#s4">手がかりの集め方</a></li><li class="l3"><a href="#s5">ツールの点検結果（静的解析）を使う</a></li><li class="l3"><a href="#s6">記録を使う</a></li><li class="l2"><a href="#s7">例題：1つの不具合から広げる</a></li><li class="l2"><a href="#s8">手順</a></li><li class="l2"><a href="#s9">操作して試す</a></li><li class="l2"><a href="#s10">間違えやすい点</a></li><li class="l3"><a href="#s11">仮説を確かめて、テストが終わったと考える</a></li><li class="l3"><a href="#s12">当たるまで、同じ仮説にこだわる</a></li><li class="l2"><a href="#s13">練習</a></li><li class="l2"><a href="#s14">よくある質問</a></li><li class="l3"><a href="#s15">エラー推測とは、違うのですか</a></li><li class="l3"><a href="#s16">リスクベースドテストとは、違うのですか</a></li><li class="l2"><a href="#s17">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

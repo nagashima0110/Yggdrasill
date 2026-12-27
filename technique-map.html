@@ -42,32 +42,35 @@
 <ol><li>今のテスト計画で使う技法に、印を付ける。</li><li>印のない行と列を見る。</li><li>「そこに問題があったら、誰が困るか」を考える。</li><li>困る人がいるなら、技法を1つ足す。いないなら、「試さない」と理由を書く。</li></ol>
 <h3 id="s6">例：会議室の予約</h3>
 <div class="table"><table><thead><tr><th scope="col">見つけた偏り</th><th scope="col">考えたこと</th><th scope="col">決めたこと</th></tr></thead><tbody><tr><td>「網羅」の列に集まっている</td><td>仕様どおりかは分かる。仕様の抜けは分からない</td><td><a href="exploratory-testing.html">探索的テスト</a>を2時間足す</td></tr><tr><td>「並行」の行に印がない</td><td>朝9時に予約が集中する。二重予約は大きな問題</td><td><a href="concurrency-testing.html">同時実行のテスト</a>を足す</td></tr><tr><td>「統計的テスト」に印がない</td><td>使われ方の記録がまだない</td><td>今回は試さない。公開の3か月後に考える</td></tr></tbody></table></div>
-<h2 id="s7">間違えやすい点</h2>
-<h3 id="s8">全部のマスを埋めようとする</h3>
+<h2 id="s7">操作して試す</h2>
+<section class="try" data-trial="technique-map" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s8">間違えやすい点</h2>
+<h3 id="s9">全部のマスを埋めようとする</h3>
 <p>地図は、全部を回るためのものではありません。<strong>行かない所を、分かったうえで決める</strong>ために使います。</p>
-<h3 id="s9">技法の数で、テストの良さを測る</h3>
+<h3 id="s10">技法の数で、テストの良さを測る</h3>
 <p>10種類を少しずつ使うより、大事な3種類をきちんと使うほうが、多くの問題を見つけます。</p>
-<h2 id="s10">練習</h2>
+<h2 id="s11">練習</h2>
 <p>次のテスト計画の偏りを1つ挙げ、足す技法を1つ選んでください。</p>
 <blockquote><p>注文の画面。同値分割、境界値分析、デシジョンテーブルで120件を作った。注文は「受付、支払い済み、発送済み、取り消し」と変わっていく。</p></blockquote>
 <details><summary>答えの例を見る</summary><p>「状態と順番」の行に印がありません。注文は状態が変わるので、「発送済みの注文を取り消す」のような操作が抜けているおそれがあります。<a href="state-transition-testing.html">状態遷移テスト</a>を足します。</p>
 <p>「狙い撃ち」の列が少ないことを挙げ、<a href="error-guessing.html">エラー推測</a>を足すのも良い答えです。</p></details>
-<h2 id="s11">よくある質問</h2>
-<h3 id="s12">初心者は、どこから学べばよいですか</h3>
+<h2 id="s12">よくある質問</h2>
+<h3 id="s13">初心者は、どこから学べばよいですか</h3>
 <p>「1つの機能」と「論理の関係」の、網羅の列からです。<a href="equivalence-partitioning.html">同値分割</a>、<a href="boundary-value-analysis.html">境界値分析</a>、<a href="decision-table-testing.html">デシジョンテーブルテスト</a>の3つで、多くの仕事に対応できます。</p>
-<h3 id="s13">アドホックテストが地図にないのは、なぜですか</h3>
+<h3 id="s14">アドホックテストが地図にないのは、なぜですか</h3>
 <p>試す範囲も狙いも決めないので、どちらの軸にも置けないからです。もとのマップでも、枠の外に描かれています。違いは<a href="exploratory-testing.html">探索的テスト</a>で説明しています。</p>
-<h2 id="s14">次に学ぶこと</h2>
+<h2 id="s15">次に学ぶこと</h2>
 <ul><li>名前から探す：<a href="technique-index.html">技法の名前から探す</a></li><li>どこに力を入れるかを決める：<a href="risk-based-testing.html">リスクベースドテスト</a></li></ul>
-<h2 id="s15">社外の参考資料</h2>
+<h2 id="s16">社外の参考資料</h2>
 <ul><li><a class="external" href="https://note.com/akiyama924/n/n072e24135964" target="_blank" rel="noopener noreferrer">テスト技法ポジショニングマップ（秋山浩一さんの記事）</a>：もとになった2枚のマップ</li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="technique-index.html">技法の名前から探す</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="game-testing.html"><span>前へ</span>ゲームのテスト</a><a class="next" href="equivalence-partitioning.html"><span>次へ</span>同値分割</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">横の軸：狙い撃ちか、網羅か</a></li><li class="l2"><a href="#s3">縦の軸：何を見るか</a></li><li class="l2"><a href="#s4">地図</a></li><li class="l2"><a href="#s5">使い方</a></li><li class="l3"><a href="#s6">例：会議室の予約</a></li><li class="l2"><a href="#s7">間違えやすい点</a></li><li class="l3"><a href="#s8">全部のマスを埋めようとする</a></li><li class="l3"><a href="#s9">技法の数で、テストの良さを測る</a></li><li class="l2"><a href="#s10">練習</a></li><li class="l2"><a href="#s11">よくある質問</a></li><li class="l3"><a href="#s12">初心者は、どこから学べばよいですか</a></li><li class="l3"><a href="#s13">アドホックテストが地図にないのは、なぜですか</a></li><li class="l2"><a href="#s14">次に学ぶこと</a></li><li class="l2"><a href="#s15">社外の参考資料</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">横の軸：狙い撃ちか、網羅か</a></li><li class="l2"><a href="#s3">縦の軸：何を見るか</a></li><li class="l2"><a href="#s4">地図</a></li><li class="l2"><a href="#s5">使い方</a></li><li class="l3"><a href="#s6">例：会議室の予約</a></li><li class="l2"><a href="#s7">操作して試す</a></li><li class="l2"><a href="#s8">間違えやすい点</a></li><li class="l3"><a href="#s9">全部のマスを埋めようとする</a></li><li class="l3"><a href="#s10">技法の数で、テストの良さを測る</a></li><li class="l2"><a href="#s11">練習</a></li><li class="l2"><a href="#s12">よくある質問</a></li><li class="l3"><a href="#s13">初心者は、どこから学べばよいですか</a></li><li class="l3"><a href="#s14">アドホックテストが地図にないのは、なぜですか</a></li><li class="l2"><a href="#s15">次に学ぶこと</a></li><li class="l2"><a href="#s16">社外の参考資料</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

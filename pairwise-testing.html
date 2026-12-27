@@ -62,52 +62,55 @@ IF [ブラウザ] = &quot;Safari&quot; THEN [通知] &lt;&gt; &quot;なし&quot;
 <p>ツールが出すのは、条件の組み合わせだけです。例えば3番（Chrome、一般、英語、通知なし）には、自分で期待結果を書きます。</p>
 <blockquote><p>予約が登録される。画面の文は英語で表示される。メールは届かない。管理者だけのボタンは表示されない。</p></blockquote>
 <p>因子ごとに「これを選んだら、どこがどう変わるはずか」を先に書いておくと、組み合わせるだけで期待結果になります。</p>
-<h2 id="s10">間違えやすい点</h2>
-<h3 id="s11">結果が組み合わせで決まる条件に使う</h3>
+<h2 id="s10">操作して試す</h2>
+<section class="try" data-trial="pairwise-testing" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s11">間違えやすい点</h2>
+<h3 id="s12">結果が組み合わせで決まる条件に使う</h3>
 <p>「役員会議室で、利用者が役員でなければ断る」のように、組み合わせで結果が決まる仕様は、<a href="decision-table-testing.html">デシジョンテーブルテスト</a>で漏れなく確かめます。ペアワイズ法は、<strong>互いに関係しないはずの条件</strong>が、思わぬ影響を与えないかを確かめるために使います。</p>
-<h3 id="s12">禁則を後から消す</h3>
+<h3 id="s13">禁則を後から消す</h3>
 <p>作った表から、ありえない行を消すと、その行だけにあった他の組み合わせも消えます。禁則は組み合わせを作る前にツールへ設定します。</p>
-<h3 id="s13">3つの組み合わせも試したと思い込む</h3>
+<h3 id="s14">3つの組み合わせも試したと思い込む</h3>
 <p>例題の表に、Edge・一般・英語という組み合わせはありません。3つ以上の条件で起きる不具合は、見逃すことがあります。影響の大きい箇所では、次の方法で3つの組み合わせまで広げます。</p>
-<h2 id="s14">3つ以上に広げる（k-way）</h2>
+<h2 id="s15">3つ以上に広げる（k-way）</h2>
 <p>ペアワイズ法は、「どの2つの因子を選んでも、全部の組が入っている」表です。この「2つ」を k 個に広げたものを、<strong>k-way（k因子網羅）</strong>と呼びます。ペアワイズ法は 2-way に当たります。</p>
 <p>因子が4つで、選択肢が3つずつのとき、件数は次のように変わります。</p>
 <div class="table"><table><thead><tr><th scope="col">網羅の強さ</th><th scope="col">入っているもの</th><th scope="col">必要な件数</th></tr></thead><tbody><tr><td>1-way</td><td>どの選択肢も1回は出る</td><td>3</td></tr><tr><td>2-way（ペアワイズ）</td><td>どの2つの組も出る</td><td>9</td></tr><tr><td>3-way</td><td>どの3つの組も出る</td><td>27</td></tr><tr><td>4-way（全数）</td><td>全部の組み合わせ</td><td>81</td></tr></tbody></table></div>
 <p>1つ強くするたびに、件数が約3倍になります。そこで、次のように使い分けます。</p>
 <ul><li><strong>全体は 2-way</strong>、問題が起きると困る3つの因子だけを 3-way にする</li><li>因子が少なく、全部でも数十件なら、<strong>全数テスト</strong>（全部の組み合わせを試すこと）にする。選ぶ手間も、漏れの心配もない</li><li>入力の全部の値を試す意味での全数テストは、ふつうはできない（<a href="fl-1-3.html">FL 1.3 テストの原則</a>）</li></ul>
 <p>PICT では、<code>/o:3</code> を付けると 3-way になります。</p>
-<h3 id="s15">後から行を消すと、何を失うか</h3>
+<h3 id="s16">後から行を消すと、何を失うか</h3>
 <p>上で「禁則を後から消す」のは危ないと書きました。例題の表で確かめます。「Safariで通知なしは、ありえない」と後から分かり、5番（Safari、管理者、日本語、なし）を消したとします。すると、次のペアも一緒に消えます。</p>
 <ul><li>Safari×管理者</li><li>Safari×日本語</li><li>日本語×通知なし</li></ul>
 <p>3つとも、実際に起こる組み合わせです。それが、一度も試されなくなります。<strong>禁則は、表を作る前に渡してください。</strong></p>
-<h2 id="s16">練習</h2>
+<h2 id="s17">練習</h2>
 <p>次の因子で、2つの条件の組み合わせがすべて出るように、4通りの表を作ってください。</p>
 <blockquote><p>OS：Windows、Mac。用紙：A4、A3。色：カラー、白黒。</p></blockquote>
 <details><summary>答えの例を見る</summary><div class="table"><table><thead><tr><th scope="col">番号</th><th scope="col">OS</th><th scope="col">用紙</th><th scope="col">色</th></tr></thead><tbody><tr><td>1</td><td>Windows</td><td>A4</td><td>カラー</td></tr><tr><td>2</td><td>Windows</td><td>A3</td><td>白黒</td></tr><tr><td>3</td><td>Mac</td><td>A4</td><td>白黒</td></tr><tr><td>4</td><td>Mac</td><td>A3</td><td>カラー</td></tr></tbody></table></div>
 <p>すべて組み合わせると8通りなので、半分になりました。答えは他にもあります。どの2列を選んでも4通りの組み合わせがそろっていれば正解です。</p></details>
-<h2 id="s17">もう1問</h2>
+<h2 id="s18">もう1問</h2>
 <p>次の4行の表には、足りないペアがあります。見つけて、1行だけ直して、全部のペアがそろうようにしてください。</p>
 <div class="table"><table><thead><tr><th scope="col">番号</th><th scope="col">OS</th><th scope="col">用紙</th><th scope="col">色</th></tr></thead><tbody><tr><td>1</td><td>Windows</td><td>A4</td><td>カラー</td></tr><tr><td>2</td><td>Windows</td><td>A3</td><td>白黒</td></tr><tr><td>3</td><td>Mac</td><td>A4</td><td>白黒</td></tr><tr><td>4</td><td>Mac</td><td>A3</td><td>白黒</td></tr></tbody></table></div>
 <details><summary>答えを見る</summary><p>足りないのは「Mac×カラー」と「A3×カラー」の2つです。</p>
 <p>4番の色を「カラー」に変えると、両方がそろいます。「Mac×白黒」は3番に、「A3×白黒」は2番にあるので、変えても失うペアはありません。</p></details>
-<h2 id="s18">よくある質問</h2>
-<h3 id="s19">出来上がった表は、いつも同じになりますか</h3>
+<h2 id="s19">よくある質問</h2>
+<h3 id="s20">出来上がった表は、いつも同じになりますか</h3>
 <p>なりません。条件を満たす表はいくつもあり、ツールや設定によって違う表が出ます。テストをやり直すときに困らないよう、使った表は保存しておきます。</p>
-<h3 id="s20">件数は、どのくらいになりますか</h3>
+<h3 id="s21">件数は、どのくらいになりますか</h3>
 <p>最も少なくても「水準の数が多い2つの因子の、水準の数を掛けた数」です。5つの水準と4つの水準があれば、20件以上になります。件数を減らしたいときは、因子を減らすより、<strong>水準の多い因子の水準を減らす</strong>ほうが効きます。</p>
-<h3 id="s21">どんな因子に使うと、効果がありますか</h3>
+<h3 id="s22">どんな因子に使うと、効果がありますか</h3>
 <p>動作環境（OS、ブラウザ、端末）、表示の設定（言語、並び順、テーマ）、付ける・付けないを選べる機能など、「組み合わせても、互いに影響しないはず」のものです。影響しないはずのものが、実は影響していた、という不具合を見つけます。</p>
-<h2 id="s22">次に学ぶこと</h2>
+<h2 id="s23">次に学ぶこと</h2>
 <ul><li>直交表で選ぶ：<a href="orthogonal-domain.html">直交表とドメイン分析テスト</a></li><li>組み合わせで結果が決まる仕様：<a href="decision-table-testing.html">デシジョンテーブルテスト</a></li></ul>
-<h2 id="s23">社外の参考資料</h2>
+<h2 id="s24">社外の参考資料</h2>
 <ul><li><a class="external" href="https://github.com/microsoft/pict" target="_blank" rel="noopener noreferrer">PICT（Microsoft、英語）</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="learning-paths.html">役割別の学習順</a></li><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="quiz-basics.html">理解度チェック：テストの基礎と技法</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="mobile-testing.html">モバイルテスト</a></li><li><a href="compatibility-testing.html">互換性と構成のテスト</a></li><li><a href="technique-map.html">テスト技法の地図</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="function-list-testing.html">機能一覧にもとづく単機能の確認</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="orthogonal-domain.html">直交表とドメイン分析テスト</a></li><li><a href="classification-tree.html">クラシフィケーションツリーとラルフチャート</a></li><li><a href="advanced-coverage.html">高い網羅基準（MC/DC、Nスイッチ）</a></li><li><a href="automation-architecture.html">自動テストの構造（gTAA）</a></li><li><a href="biz-insurance.html">保険システムのテスト</a></li><li><a href="fl-4-2-1.html">FL 4.2.1 同値分割法</a></li><li><a href="ta-3-1-2.html">TA 3.1.2 組み合わせテスト</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="factor-level-table.html"><span>前へ</span>因子水準表（FL表）</a><a class="next" href="orthogonal-domain.html"><span>次へ</span>直交表とドメイン分析テスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">用語</a></li><li class="l2"><a href="#s4">例題：予約画面の動作環境</a></li><li class="l3"><a href="#s5">本当に全部のペアが入っているかを数える</a></li><li class="l3"><a href="#s6">手で作ってみる</a></li><li class="l2"><a href="#s7">手順</a></li><li class="l3"><a href="#s8">ツール（PICT）に渡す書き方</a></li><li class="l3"><a href="#s9">期待結果はツールが作ってくれない</a></li><li class="l2"><a href="#s10">間違えやすい点</a></li><li class="l3"><a href="#s11">結果が組み合わせで決まる条件に使う</a></li><li class="l3"><a href="#s12">禁則を後から消す</a></li><li class="l3"><a href="#s13">3つの組み合わせも試したと思い込む</a></li><li class="l2"><a href="#s14">3つ以上に広げる（k-way）</a></li><li class="l3"><a href="#s15">後から行を消すと、何を失うか</a></li><li class="l2"><a href="#s16">練習</a></li><li class="l2"><a href="#s17">もう1問</a></li><li class="l2"><a href="#s18">よくある質問</a></li><li class="l3"><a href="#s19">出来上がった表は、いつも同じになりますか</a></li><li class="l3"><a href="#s20">件数は、どのくらいになりますか</a></li><li class="l3"><a href="#s21">どんな因子に使うと、効果がありますか</a></li><li class="l2"><a href="#s22">次に学ぶこと</a></li><li class="l2"><a href="#s23">社外の参考資料</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">用語</a></li><li class="l2"><a href="#s4">例題：予約画面の動作環境</a></li><li class="l3"><a href="#s5">本当に全部のペアが入っているかを数える</a></li><li class="l3"><a href="#s6">手で作ってみる</a></li><li class="l2"><a href="#s7">手順</a></li><li class="l3"><a href="#s8">ツール（PICT）に渡す書き方</a></li><li class="l3"><a href="#s9">期待結果はツールが作ってくれない</a></li><li class="l2"><a href="#s10">操作して試す</a></li><li class="l2"><a href="#s11">間違えやすい点</a></li><li class="l3"><a href="#s12">結果が組み合わせで決まる条件に使う</a></li><li class="l3"><a href="#s13">禁則を後から消す</a></li><li class="l3"><a href="#s14">3つの組み合わせも試したと思い込む</a></li><li class="l2"><a href="#s15">3つ以上に広げる（k-way）</a></li><li class="l3"><a href="#s16">後から行を消すと、何を失うか</a></li><li class="l2"><a href="#s17">練習</a></li><li class="l2"><a href="#s18">もう1問</a></li><li class="l2"><a href="#s19">よくある質問</a></li><li class="l3"><a href="#s20">出来上がった表は、いつも同じになりますか</a></li><li class="l3"><a href="#s21">件数は、どのくらいになりますか</a></li><li class="l3"><a href="#s22">どんな因子に使うと、効果がありますか</a></li><li class="l2"><a href="#s23">次に学ぶこと</a></li><li class="l2"><a href="#s24">社外の参考資料</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

@@ -69,32 +69,35 @@ print(&quot;よいテスト:&quot;, &quot;見つけた&quot; if not better_test(
 <p>フォールト挿入は、道具がなくても始められます。</p>
 <ul><li><strong>自動テストを確かめる</strong>：合格しているテストの期待結果を、わざと間違えた値に変えて動かす。失敗すれば、そのテストは値を見ている。合格したままなら、何も確かめていない。</li><li><strong>監視を確かめる</strong>：検証環境で、止まったら知らせるはずの仕組みを、許可を得て止める。決めた時間のうちに、決めた人へ知らせが届くかを見る。</li><li><strong>手順を確かめる</strong>：手引きの1行を隠して、ほかの人に作業してもらう。どこで困るかが分かる。</li></ul>
 <p>どれも、終わったら元に戻し、戻したことを確かめます。</p>
-<h2 id="s8">間違えやすい点</h2>
-<h3 id="s9">入れた誤りを戻し忘れる</h3>
+<h2 id="s8">操作して試す</h2>
+<section class="try" data-trial="experience-attacks" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s9">間違えやすい点</h2>
+<h3 id="s10">入れた誤りを戻し忘れる</h3>
 <p>作業用の写しで行い、終わったら元の版と違いがないことを確かめます。</p>
-<h2 id="s10">練習</h2>
+<h2 id="s11">練習</h2>
 <p>「荷物の追跡」のツアーで、予約の時間を1時間から2時間に変えた1件を追います。見る場所を3つ挙げてください。</p>
 <details><summary>答えを見る</summary><p>例：予約の一覧の時間、空き検索（次の1時間も埋まっているか）、利用料（3,000円か）、確認メールの時間、月の集計。</p></details>
-<h2 id="s11">もう1問</h2>
+<h2 id="s12">もう1問</h2>
 <p>「欲張り」のツアー（最大の量を入れる）で、予約の画面を歩きます。試すことを3つ挙げ、それぞれ何を見るかを書いてください。</p>
 <details><summary>答えの例を見る</summary><div class="table"><table><thead><tr><th scope="col">試すこと</th><th scope="col">見ること</th></tr></thead><tbody><tr><td>会議名を最大の文字数で入れる</td><td>一覧、メール、印刷で、文字が切れたり重なったりしないか</td></tr><tr><td>参加者を選べるだけ選ぶ</td><td>保存にかかる時間。全員にメールが届くか</td></tr><tr><td>予約できるいちばん先の日を選ぶ</td><td>選べる範囲が仕様どおりか。その年の祝日が正しいか</td></tr></tbody></table></div>
 <p>入力した画面だけでなく、<strong>その値がこの後に出てくる場所</strong>まで見るのがこつです。</p></details>
-<h2 id="s12">よくある質問</h2>
-<h3 id="s13">探索的テストやエラー推測と、何が違いますか</h3>
+<h2 id="s13">よくある質問</h2>
+<h3 id="s14">探索的テストやエラー推測と、何が違いますか</h3>
 <p>別のものではなく、助けになる道具です。<a href="exploratory-testing.html">探索的テスト</a>で行き先に迷ったらツアーのテーマを借り、<a href="error-guessing.html">エラー推測</a>で何を狙うか迷ったら、フォールト攻撃の一覧を借ります。</p>
-<h3 id="s14">ツアーは、自分で作ってもよいですか</h3>
+<h3 id="s15">ツアーは、自分で作ってもよいですか</h3>
 <p>ぜひ作ってください。例えば「月末の経理の人」「初めて使う新入社員」「引き継ぎを受けた日」など、自分の製品の利用者を思い浮かべた名前にすると、チームでも使われます。</p>
-<h3 id="s15">わざと壊すのが怖いのですが</h3>
+<h3 id="s16">わざと壊すのが怖いのですが</h3>
 <p>その感覚は正しいものです。必ず、壊してよい環境で、許可を得て、戻し方を決めてから行います。最初は、期待結果を書き換えるだけの、危険のない方法から始めてください。</p>
-<h2 id="s16">次に学ぶこと</h2>
+<h2 id="s17">次に学ぶこと</h2>
 <ul><li>探索の基本：<a href="exploratory-testing.html">探索的テスト</a></li><li>記録と時間を管理する：<a href="session-based-testing.html">セッションベースドテストマネジメント（SBTM）</a></li><li>止めて確かめる：<a href="reliability-testing.html">信頼性と回復のテスト</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="fl-4-4.html">FL 4.4 経験ベースのテスト技法</a></li><li><a href="ta-3-4-1.html">TA 3.4.1 テストチャーター</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="checklist.html"><span>前へ</span>チェックリストを使ったテストとレビュー</a><a class="next" href="defect-hypothesis.html"><span>次へ</span>欠陥仮説法とピンポイントテスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">テストツアー</a></li><li class="l3"><a href="#s3">考え方を順に見る：「雨の日」のツアー30分</a></li><li class="l2"><a href="#s4">フォールト攻撃</a></li><li class="l3"><a href="#s5">「攻撃」の1件を、最後まで書く</a></li><li class="l2"><a href="#s6">フォールト挿入</a></li><li class="l3"><a href="#s7">プログラムを書かずに試す</a></li><li class="l2"><a href="#s8">間違えやすい点</a></li><li class="l3"><a href="#s9">入れた誤りを戻し忘れる</a></li><li class="l2"><a href="#s10">練習</a></li><li class="l2"><a href="#s11">もう1問</a></li><li class="l2"><a href="#s12">よくある質問</a></li><li class="l3"><a href="#s13">探索的テストやエラー推測と、何が違いますか</a></li><li class="l3"><a href="#s14">ツアーは、自分で作ってもよいですか</a></li><li class="l3"><a href="#s15">わざと壊すのが怖いのですが</a></li><li class="l2"><a href="#s16">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">テストツアー</a></li><li class="l3"><a href="#s3">考え方を順に見る：「雨の日」のツアー30分</a></li><li class="l2"><a href="#s4">フォールト攻撃</a></li><li class="l3"><a href="#s5">「攻撃」の1件を、最後まで書く</a></li><li class="l2"><a href="#s6">フォールト挿入</a></li><li class="l3"><a href="#s7">プログラムを書かずに試す</a></li><li class="l2"><a href="#s8">操作して試す</a></li><li class="l2"><a href="#s9">間違えやすい点</a></li><li class="l3"><a href="#s10">入れた誤りを戻し忘れる</a></li><li class="l2"><a href="#s11">練習</a></li><li class="l2"><a href="#s12">もう1問</a></li><li class="l2"><a href="#s13">よくある質問</a></li><li class="l3"><a href="#s14">探索的テストやエラー推測と、何が違いますか</a></li><li class="l3"><a href="#s15">ツアーは、自分で作ってもよいですか</a></li><li class="l3"><a href="#s16">わざと壊すのが怖いのですが</a></li><li class="l2"><a href="#s17">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

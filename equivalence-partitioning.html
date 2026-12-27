@@ -59,43 +59,46 @@
 <h2 id="s8">手順</h2>
 <ol><li>仕様から、入力や条件を1つ選ぶ。</li><li>同じ結果になる値をまとめて、グループに分ける。</li><li>抜けと重なりがないか確かめる。どの値も必ず1つのグループだけに入るようにする。</li><li>各グループから代表の値を選び、期待結果を書く。</li></ol>
 <p>入力値だけでなく、出力、時刻、件数、設定なども同じように分けられます。</p>
-<h2 id="s9">間違えやすい点</h2>
-<h3 id="s10">数字以外の入力を忘れる</h3>
+<h2 id="s9">操作して試す</h2>
+<section class="try" data-trial="equivalence-partitioning" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s10">間違えやすい点</h2>
+<h3 id="s11">数字以外の入力を忘れる</h3>
 <p>空欄、文字、小数なども無効のグループです。例題の仕様には「整数」としか書かれていないので、空欄のときの動きは仕様の担当者に確認します。</p>
-<h3 id="s11">無効な値を1つのテストにまとめる</h3>
+<h3 id="s12">無効な値を1つのテストにまとめる</h3>
 <p>利用人数と利用日の両方を無効にすると、片方のエラーだけで処理が止まり、もう片方の確認が動かないことがあります。無効な値は、<strong>1つのテストに1つだけ</strong>入れるのが基本です。</p>
-<h3 id="s12">境目の誤りを見逃す</h3>
+<h3 id="s13">境目の誤りを見逃す</h3>
 <p>代表の値に6を選んでも、「12人以下」を「12人未満」と作り間違えた不具合は見つかりません。範囲があるときは、<a href="boundary-value-analysis.html">境界値分析</a>を組み合わせます。</p>
-<h2 id="s13">練習</h2>
+<h2 id="s14">練習</h2>
 <p>次の仕様を、グループに分けてください。</p>
 <blockquote><p>経費申請の金額は整数で入力する。1円以上50,000円以下は課長が承認する。50,001円以上は部長が承認する。0円以下はエラーを表示する。</p></blockquote>
 <details><summary>答えを見る</summary><div class="table"><table><thead><tr><th scope="col">グループ</th><th scope="col">種類</th><th scope="col">代表の値の例</th><th scope="col">期待結果</th></tr></thead><tbody><tr><td>0円以下</td><td>無効</td><td>-100</td><td>エラーを表示する</td></tr><tr><td>1〜50,000円</td><td>有効</td><td>20,000</td><td>課長の承認に回る</td></tr><tr><td>50,001円以上</td><td>有効</td><td>80,000</td><td>部長の承認に回る</td></tr></tbody></table></div>
 <p>有効のグループが2つある点が要点です。承認する人が違うので、1つにまとめてはいけません。空欄や文字の入力も、仕様を確認したうえで加えます。</p></details>
-<h2 id="s14">もう1問</h2>
+<h2 id="s15">もう1問</h2>
 <p>次の仕様をグループに分け、代表の値と期待結果を書いてください。</p>
 <blockquote><p>送料は、購入金額で決まる。3,000円未満は500円、3,000円以上10,000円未満は300円、10,000円以上は無料。購入金額は1円以上の整数。</p></blockquote>
 <details><summary>答えを見る</summary><div class="table"><table><thead><tr><th scope="col">グループ</th><th scope="col">種類</th><th scope="col">代表の値の例</th><th scope="col">期待結果</th></tr></thead><tbody><tr><td>0円以下</td><td>無効</td><td>0</td><td>購入できない（動きは仕様の担当者に確認する）</td></tr><tr><td>1〜2,999円</td><td>有効</td><td>1,500</td><td>送料500円</td></tr><tr><td>3,000〜9,999円</td><td>有効</td><td>6,000</td><td>送料300円</td></tr><tr><td>10,000円以上</td><td>有効</td><td>15,000</td><td>送料無料</td></tr></tbody></table></div>
 <p>結果が変わる場所は、1円、3,000円、10,000円の3か所です。3か所で区切るので、グループは4つになります。</p></details>
-<h2 id="s15">よくある質問</h2>
-<h3 id="s16">代表の値は、どれを選んでもよいですか</h3>
+<h2 id="s16">よくある質問</h2>
+<h3 id="s17">代表の値は、どれを選んでもよいですか</h3>
 <p>グループの考え方が正しければ、どれでも同じ結果になります。ただし、グループの真ん中あたりの、実際によく使われる値を選ぶと、仕様の読み間違いに気づきやすくなります。端の値は、<a href="boundary-value-analysis.html">境界値分析</a>で別に試します。</p>
-<h3 id="s17">どこまで細かく分ければよいですか</h3>
+<h3 id="s18">どこまで細かく分ければよいですか</h3>
 <p>「扱いが変わると考える理由があるか」で決めます。理由を言えないなら、分けません。迷ったら、開発担当に「この2つは同じ処理ですか」と聞くのが確実です。</p>
-<h3 id="s18">代表の値で合格なら、グループの全部が正しいのですか</h3>
+<h3 id="s19">代表の値で合格なら、グループの全部が正しいのですか</h3>
 <p>そうとは言い切れません。「同じ扱いのはず」は<strong>予想</strong>です。例えば、6人は正しくても、開発中の誤りで7人だけ失敗する、ということも起こりえます。すべては試せないので、起きにくいと考えて割り切ります。大事な所では、代表の値を増やします。</p>
-<h3 id="s19">どれだけ試したかを、数字で言えますか</h3>
+<h3 id="s20">どれだけ試したかを、数字で言えますか</h3>
 <p>「試したグループの数÷全部のグループの数」で表せます。例題1では3つのうち3つを試したので100%です。無効のグループを忘れて「6」だけを試したなら、3つのうち1つで約33%です。</p>
-<h2 id="s20">次に学ぶこと</h2>
+<h2 id="s21">次に学ぶこと</h2>
 <ul><li>範囲の境目を確かめる：<a href="boundary-value-analysis.html">境界値分析</a></li><li>複数の条件の組み合わせを確かめる：<a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li>選んだ値をテストケースにする：<a href="test-case.html">テストケースの作成</a></li></ul>
-<h2 id="s21">社外の参考資料</h2>
+<h2 id="s22">社外の参考資料</h2>
 <ul><li><a class="external" href="https://www.guru99.com/ja/equivalence-partitioning-boundary-value-analysis.html" target="_blank" rel="noopener noreferrer">Guru99 日本語版：境界値分析と同値分割</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="career.html">テスト技術者の仕事と資格</a></li><li><a href="learning-paths.html">役割別の学習順</a></li><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="quiz-basics.html">理解度チェック：テストの基礎と技法</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="v-model.html">V字モデルとテストレベル</a></li><li><a href="test-process.html">テストプロセス</a></li><li><a href="software-testing.html">ソフトウェアテストとは</a></li><li><a href="technique-map.html">テスト技法の地図</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="decision-table-testing.html">デシジョンテーブルテスト</a></li><li><a href="cause-effect-graph.html">原因結果グラフとCFD法</a></li><li><a href="function-list-testing.html">機能一覧にもとづく単機能の確認</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="error-guessing.html">エラー推測</a></li><li><a href="test-case.html">テストケースの作成</a></li><li><a href="traceability-matrix.html">トレーサビリティマトリクス</a></li><li><a href="ai-prompting.html">生成AIへの指示の書き方</a></li><li><a href="manual-capstone.html">手動テストの総合演習</a></li><li><a href="data-keyword-driven.html">データ駆動テストとキーワード駆動テスト</a></li><li><a href="practice-app.html">練習用サイトで不具合を探す</a></li><li><a href="fl-4-2-1.html">FL 4.2.1 同値分割法</a></li><li><a href="ta-3-1-1.html">TA 3.1.1 ドメインテスト</a></li><li><a href="au-2-2-5.html">AuT 2.2.5 手法テーブルを読む</a></li><li><a href="au-4-2-4.html">AuT 4.2.4 要件ベースドテスト</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="technique-map.html"><span>前へ</span>テスト技法の地図</a><a class="next" href="boundary-value-analysis.html"><span>次へ</span>境界値分析</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">このページで使う言葉</a></li><li class="l2"><a href="#s3">どんなときに使うか</a></li><li class="l2"><a href="#s4">例題：会議室の利用人数</a></li><li class="l2"><a href="#s5">考え方を順に見る</a></li><li class="l3"><a href="#s6">テストケースにする</a></li><li class="l2"><a href="#s7">例題2：数字ではないものを分ける</a></li><li class="l2"><a href="#s8">手順</a></li><li class="l2"><a href="#s9">間違えやすい点</a></li><li class="l3"><a href="#s10">数字以外の入力を忘れる</a></li><li class="l3"><a href="#s11">無効な値を1つのテストにまとめる</a></li><li class="l3"><a href="#s12">境目の誤りを見逃す</a></li><li class="l2"><a href="#s13">練習</a></li><li class="l2"><a href="#s14">もう1問</a></li><li class="l2"><a href="#s15">よくある質問</a></li><li class="l3"><a href="#s16">代表の値は、どれを選んでもよいですか</a></li><li class="l3"><a href="#s17">どこまで細かく分ければよいですか</a></li><li class="l3"><a href="#s18">代表の値で合格なら、グループの全部が正しいのですか</a></li><li class="l3"><a href="#s19">どれだけ試したかを、数字で言えますか</a></li><li class="l2"><a href="#s20">次に学ぶこと</a></li><li class="l2"><a href="#s21">社外の参考資料</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">このページで使う言葉</a></li><li class="l2"><a href="#s3">どんなときに使うか</a></li><li class="l2"><a href="#s4">例題：会議室の利用人数</a></li><li class="l2"><a href="#s5">考え方を順に見る</a></li><li class="l3"><a href="#s6">テストケースにする</a></li><li class="l2"><a href="#s7">例題2：数字ではないものを分ける</a></li><li class="l2"><a href="#s8">手順</a></li><li class="l2"><a href="#s9">操作して試す</a></li><li class="l2"><a href="#s10">間違えやすい点</a></li><li class="l3"><a href="#s11">数字以外の入力を忘れる</a></li><li class="l3"><a href="#s12">無効な値を1つのテストにまとめる</a></li><li class="l3"><a href="#s13">境目の誤りを見逃す</a></li><li class="l2"><a href="#s14">練習</a></li><li class="l2"><a href="#s15">もう1問</a></li><li class="l2"><a href="#s16">よくある質問</a></li><li class="l3"><a href="#s17">代表の値は、どれを選んでもよいですか</a></li><li class="l3"><a href="#s18">どこまで細かく分ければよいですか</a></li><li class="l3"><a href="#s19">代表の値で合格なら、グループの全部が正しいのですか</a></li><li class="l3"><a href="#s20">どれだけ試したかを、数字で言えますか</a></li><li class="l2"><a href="#s21">次に学ぶこと</a></li><li class="l2"><a href="#s22">社外の参考資料</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

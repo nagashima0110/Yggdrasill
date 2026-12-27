@@ -83,28 +83,31 @@ print(check((0, 0))[1])                 # [(0, 0), (1, 0), (1, 1)]</code></pre>
 <h2 id="s7">進め方</h2>
 <ol><li>調べたい心配事を1つに絞る（止まらないか、二重にならないか）。</li><li>関係するものだけで、小さな図を描く。</li><li>「なってはいけないこと」を、式や言葉ではっきり書く。</li><li>道具で全部をたどる。</li><li>反例が出たら、本当に起こるかを設計の担当者と確かめる。モデルの描き間違いのこともある。</li></ol>
 <p>よく知られた道具に、SPIN、TLA+、UPPAAL があります。どれも専用の書き方を学ぶ必要があります。</p>
-<h2 id="s8">間違えやすい点</h2>
-<h3 id="s9">何でも図に入れる</h3>
+<h2 id="s8">操作して試す</h2>
+<section class="try" data-trial="model-checking" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s9">間違えやすい点</h2>
+<h3 id="s10">何でも図に入れる</h3>
 <p>状態の数は、掛け算で増えます。10個の処理に5つずつ状態があると、約980万通りです。これを<strong>状態爆発</strong>といいます。心配事に関係のない部分は、思い切って省きます。</p>
-<h3 id="s10">モデルが正しければ、本物も正しいと考える</h3>
+<h3 id="s11">モデルが正しければ、本物も正しいと考える</h3>
 <p>設計が正しくても、プログラムを書き間違えることはあります。本物のテストも必ず行います。</p>
-<h2 id="s11">練習</h2>
+<h2 id="s12">練習</h2>
 <p>例題で、Bさんも会議室を先に押さえることにしました。行き止まりがない理由を、言葉で説明してください。</p>
 <details><summary>答えを見る</summary><p>行き止まりになるのは、2人が1つずつ持って、相手の物を待つときです。2人とも会議室を先に押さえるなら、会議室を持てるのは1人だけです。会議室を持っていない人は、投影機も持っていません。だから、会議室を持った人は必ず投影機も押さえられ、使い終えて返せます。</p></details>
-<h2 id="s12">よくある質問</h2>
-<h3 id="s13">テスト担当者が、使えるようになる必要がありますか</h3>
+<h2 id="s13">よくある質問</h2>
+<h3 id="s14">テスト担当者が、使えるようになる必要がありますか</h3>
 <p>道具を使いこなす必要は、多くの仕事ではありません。けれども、<strong>状態の組を表に書き、進めない所を探す</strong>ことは、紙でもできます。設計のレビューで役に立ちます。</p>
-<h3 id="s14">どんな分野で使われていますか</h3>
+<h3 id="s15">どんな分野で使われていますか</h3>
 <p>鉄道、自動車、通信の決まり、クラウドの基盤など、並んで動き、失敗の影響が大きい分野です。</p>
-<h2 id="s15">次に学ぶこと</h2>
+<h2 id="s16">次に学ぶこと</h2>
 <ul><li>やり取りの線をもとに、テストを作る：<a href="event-synchronization-graph.html">事象同期グラフ</a></li><li>モデルから、テストを作る：<a href="model-based-testing.html">モデルベースドテスト</a></li><li>本物で、取り合いを試す：<a href="concurrency-testing.html">同時実行のテスト</a></li><li>状態の図を描く：<a href="state-transition-testing.html">状態遷移テスト</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="technique-map.html">テスト技法の地図</a></li><li><a href="event-synchronization-graph.html">事象同期グラフ</a></li><li><a href="timing-testing.html">タイミングテストと割り込みテスト</a></li><li><a href="model-based-testing.html">モデルベースドテスト</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="test-architecture-methods.html"><span>前へ</span>テストの組み立て方（VSTeP、ゆもつよメソッド）</a><a class="next" href="test-case.html"><span>次へ</span>テストケースの作成</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">例題：会議室と投影機の取り合い</a></li><li class="l3"><a href="#s4">状態の組を、全部書く</a></li><li class="l3"><a href="#s5">道具にたどらせる</a></li><li class="l2"><a href="#s6">ペトリネット</a></li><li class="l2"><a href="#s7">進め方</a></li><li class="l2"><a href="#s8">間違えやすい点</a></li><li class="l3"><a href="#s9">何でも図に入れる</a></li><li class="l3"><a href="#s10">モデルが正しければ、本物も正しいと考える</a></li><li class="l2"><a href="#s11">練習</a></li><li class="l2"><a href="#s12">よくある質問</a></li><li class="l3"><a href="#s13">テスト担当者が、使えるようになる必要がありますか</a></li><li class="l3"><a href="#s14">どんな分野で使われていますか</a></li><li class="l2"><a href="#s15">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">例題：会議室と投影機の取り合い</a></li><li class="l3"><a href="#s4">状態の組を、全部書く</a></li><li class="l3"><a href="#s5">道具にたどらせる</a></li><li class="l2"><a href="#s6">ペトリネット</a></li><li class="l2"><a href="#s7">進め方</a></li><li class="l2"><a href="#s8">操作して試す</a></li><li class="l2"><a href="#s9">間違えやすい点</a></li><li class="l3"><a href="#s10">何でも図に入れる</a></li><li class="l3"><a href="#s11">モデルが正しければ、本物も正しいと考える</a></li><li class="l2"><a href="#s12">練習</a></li><li class="l2"><a href="#s13">よくある質問</a></li><li class="l3"><a href="#s14">テスト担当者が、使えるようになる必要がありますか</a></li><li class="l3"><a href="#s15">どんな分野で使われていますか</a></li><li class="l2"><a href="#s16">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

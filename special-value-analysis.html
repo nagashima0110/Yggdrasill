@@ -51,28 +51,31 @@ except OverflowError:
 <p>「1年延ばすと何日か」のように、仕様に答えがないものは、<strong>質問として出します</strong>。それも、この技法の成果です。</p>
 <h2 id="s6">手順</h2>
 <ol><li>項目を1つ選ぶ。</li><li>上の表の6つの見る所から、特別な値を書き出す。</li><li>それぞれに「なぜ特別か」を書く。書けないものは外す。</li><li>期待結果を決める。仕様になければ質問する。</li><li>見つけた値を、チームの一覧に足し、次の製品でも使う。</li></ol>
-<h2 id="s7">間違えやすい点</h2>
-<h3 id="s8">変わった値を、たくさん並べて終わる</h3>
+<h2 id="s7">操作して試す</h2>
+<section class="try" data-trial="special-value-analysis" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s8">間違えやすい点</h2>
+<h3 id="s9">変わった値を、たくさん並べて終わる</h3>
 <p>「なぜ特別か」がない値は、ただの思いつきです。理由があれば、結果を見て「ほかの特別な値も危ない」と広げられます。</p>
-<h3 id="s9">1つのテストに、特別な値をいくつも入れる</h3>
+<h3 id="s10">1つのテストに、特別な値をいくつも入れる</h3>
 <p>失敗したとき、どの値が原因か分かりません。まず1つずつ試します。</p>
-<h2 id="s10">練習</h2>
+<h2 id="s11">練習</h2>
 <p>「割り勘の計算（合計÷人数）」で、特別な値を4つ挙げ、理由を書いてください。</p>
 <details><summary>答えの例を見る</summary><div class="table"><table><thead><tr><th scope="col">値</th><th scope="col">理由</th></tr></thead><tbody><tr><td>人数0</td><td>0で割れない</td></tr><tr><td>人数1</td><td>割る必要がない。表示が変わるかもしれない</td></tr><tr><td>合計1,000円、3人</td><td>割り切れない。余りの1円を誰が払うか</td></tr><tr><td>合計0円</td><td>全額が割引のとき。支払いの画面を出すか</td></tr></tbody></table></div></details>
-<h2 id="s11">よくある質問</h2>
-<h3 id="s12">エラー推測とは、違うのですか</h3>
+<h2 id="s12">よくある質問</h2>
+<h3 id="s13">エラー推測とは、違うのですか</h3>
 <p>よく似ています。<a href="error-guessing.html">エラー推測</a>は「人がどう間違えるか」から考え、この技法は「値がどう特別に扱われるか」から考えます。エラー推測は操作や順番も対象にし、この技法は値だけを見ます。</p>
-<h3 id="s13">プログラムを読めないと、使えませんか</h3>
+<h3 id="s14">プログラムを読めないと、使えませんか</h3>
 <p>使えます。仕様書、データの説明、聞き取りで多くが見つかります。開発担当に「特別扱いの値の一覧」を見てもらうのが早道です。</p>
-<h2 id="s14">次に学ぶこと</h2>
+<h2 id="s15">次に学ぶこと</h2>
 <ul><li>範囲の端を狙う：<a href="boundary-value-analysis.html">境界値分析</a></li><li>仮説を立てて狙う：<a href="defect-hypothesis.html">欠陥仮説法とピンポイントテスト</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="technique-map.html">テスト技法の地図</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="cause-effect-graph.html"><span>前へ</span>原因結果グラフとCFD法</a><a class="next" href="functional-diagram.html"><span>次へ</span>機能図式</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">探し方</a></li><li class="l3"><a href="#s4">聞き取りで使う質問</a></li><li class="l2"><a href="#s5">例題：会員の有効期限</a></li><li class="l2"><a href="#s6">手順</a></li><li class="l2"><a href="#s7">間違えやすい点</a></li><li class="l3"><a href="#s8">変わった値を、たくさん並べて終わる</a></li><li class="l3"><a href="#s9">1つのテストに、特別な値をいくつも入れる</a></li><li class="l2"><a href="#s10">練習</a></li><li class="l2"><a href="#s11">よくある質問</a></li><li class="l3"><a href="#s12">エラー推測とは、違うのですか</a></li><li class="l3"><a href="#s13">プログラムを読めないと、使えませんか</a></li><li class="l2"><a href="#s14">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">探し方</a></li><li class="l3"><a href="#s4">聞き取りで使う質問</a></li><li class="l2"><a href="#s5">例題：会員の有効期限</a></li><li class="l2"><a href="#s6">手順</a></li><li class="l2"><a href="#s7">操作して試す</a></li><li class="l2"><a href="#s8">間違えやすい点</a></li><li class="l3"><a href="#s9">変わった値を、たくさん並べて終わる</a></li><li class="l3"><a href="#s10">1つのテストに、特別な値をいくつも入れる</a></li><li class="l2"><a href="#s11">練習</a></li><li class="l2"><a href="#s12">よくある質問</a></li><li class="l3"><a href="#s13">エラー推測とは、違うのですか</a></li><li class="l3"><a href="#s14">プログラムを読めないと、使えませんか</a></li><li class="l2"><a href="#s15">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

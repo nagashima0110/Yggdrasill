@@ -60,14 +60,16 @@
 <p>2段目の6件は、人数3×部屋2（または支払い2）の6通りが最低限必要になるためです。</p>
 <h3 id="s10">良い点</h3>
 <ul><li>図なので、抜けを他の人が見つけやすい</li><li>表の縦の列に印が1つもなければ、試していない値だと分かる</li><li>値を足すとき、枝を1つ増やせば済む</li></ul>
-<h2 id="s11">間違えやすい点</h2>
-<h3 id="s12">クラスが重なっている</h3>
+<h2 id="s11">操作して試す</h2>
+<section class="try" data-trial="classification-tree" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s12">間違えやすい点</h2>
+<h3 id="s13">クラスが重なっている</h3>
 <p>「10人以下」と「10人以上」のように分けると、10人がどちらにも入ります。1つの値は必ず1つのクラスに入るようにします。</p>
-<h2 id="s13">練習</h2>
+<h2 id="s14">練習</h2>
 <p>「予約を取り消す」について、ラルフチャートの状態変数とノイズを2つずつ挙げてください。</p>
 <details><summary>答えを見る</summary><p>状態変数の例：予約の状態（確定、取り消し済み）、開始までの残り時間。</p>
 <p>ノイズの例：取り消しと同時に他の人が変更する、通信が途中で切れる。</p></details>
-<h2 id="s14">もう1問</h2>
+<h2 id="s15">もう1問</h2>
 <p>次の仕様を木の形に分け、全部のクラスを1回は使う最も少ない件数と、全部の組み合わせの件数を答えてください。</p>
 <blockquote><p>予約の一覧を書き出す。形式はExcelかPDF。期間は、今週、今月、今年。並び順は、日付、部屋、予約した人、作成日のどれか。</p></blockquote>
 <details><summary>答えを見る</summary><blockquote><p>書き出し</p>
@@ -76,22 +78,23 @@
 <p>└ 並び順：日付 ／ 部屋 ／ 予約した人 ／ 作成日</p></blockquote>
 <ul><li>最も少ない件数：<strong>4件</strong>。クラスがいちばん多い並び順の4つに合わせる</li><li>全部の組み合わせ：2×3×4＝<strong>24件</strong></li></ul>
 <p>件数（0件、1件、たくさん）が仕様にないことにも気づけたら、さらに良い答えです。ラルフチャートで考えれば、「一覧にある予約」が状態変数として出てきます。</p></details>
-<h2 id="s15">よくある質問</h2>
-<h3 id="s16">FL表と、どちらを使えばよいですか</h3>
+<h2 id="s16">よくある質問</h2>
+<h3 id="s17">FL表と、どちらを使えばよいですか</h3>
 <p>どちらでも、できるテストは同じです。人と話しながら作るときや、分け方が何段にもなるときは木が見やすく、因子が多くて組み合わせのツールに渡すときは表が便利です。</p>
-<h3 id="s17">枝を、さらに分けてもよいですか</h3>
+<h3 id="s18">枝を、さらに分けてもよいですか</h3>
 <p>構いません。例えば「カード」の下を「国内のカード／海外のカード」に分けられます。ただし、結果が変わると考える理由がある所だけにします。</p>
-<h3 id="s18">難しい言葉が多くて、チームに説明できません</h3>
+<h3 id="s19">難しい言葉が多くて、チームに説明できません</h3>
 <p>名前を使わなくても構いません。「結果に影響するものを、4つの箱に分けて書いてみましょう」「選べるものを、枝に分けてみましょう」と言えば伝わります。</p>
-<h2 id="s19">次に学ぶこと</h2>
+<h2 id="s20">次に学ぶこと</h2>
 <ul><li>因子と値を表にする：<a href="factor-level-table.html">因子水準表（FL表）</a></li><li>件数を減らして組み合わせる：<a href="pairwise-testing.html">ペアワイズ法</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="orthogonal-domain.html">直交表とドメイン分析テスト</a></li><li><a href="fl-4-2-1.html">FL 4.2.1 同値分割法</a></li><li><a href="ta-3-1-2.html">TA 3.1.2 組み合わせテスト</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="orthogonal-domain.html"><span>前へ</span>直交表とドメイン分析テスト</a><a class="next" href="error-guessing.html"><span>次へ</span>エラー推測</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">使い分け</a></li><li class="l2"><a href="#s3">ラルフチャート</a></li><li class="l3"><a href="#s4">書き方の手順</a></li><li class="l3"><a href="#s5">入力と状態変数の見分け方</a></li><li class="l3"><a href="#s6">図から技法を選ぶ</a></li><li class="l2"><a href="#s7">クラシフィケーションツリー</a></li><li class="l3"><a href="#s8">作り方の手順</a></li><li class="l3"><a href="#s9">件数の決め方</a></li><li class="l3"><a href="#s10">良い点</a></li><li class="l2"><a href="#s11">間違えやすい点</a></li><li class="l3"><a href="#s12">クラスが重なっている</a></li><li class="l2"><a href="#s13">練習</a></li><li class="l2"><a href="#s14">もう1問</a></li><li class="l2"><a href="#s15">よくある質問</a></li><li class="l3"><a href="#s16">FL表と、どちらを使えばよいですか</a></li><li class="l3"><a href="#s17">枝を、さらに分けてもよいですか</a></li><li class="l3"><a href="#s18">難しい言葉が多くて、チームに説明できません</a></li><li class="l2"><a href="#s19">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">使い分け</a></li><li class="l2"><a href="#s3">ラルフチャート</a></li><li class="l3"><a href="#s4">書き方の手順</a></li><li class="l3"><a href="#s5">入力と状態変数の見分け方</a></li><li class="l3"><a href="#s6">図から技法を選ぶ</a></li><li class="l2"><a href="#s7">クラシフィケーションツリー</a></li><li class="l3"><a href="#s8">作り方の手順</a></li><li class="l3"><a href="#s9">件数の決め方</a></li><li class="l3"><a href="#s10">良い点</a></li><li class="l2"><a href="#s11">操作して試す</a></li><li class="l2"><a href="#s12">間違えやすい点</a></li><li class="l3"><a href="#s13">クラスが重なっている</a></li><li class="l2"><a href="#s14">練習</a></li><li class="l2"><a href="#s15">もう1問</a></li><li class="l2"><a href="#s16">よくある質問</a></li><li class="l3"><a href="#s17">FL表と、どちらを使えばよいですか</a></li><li class="l3"><a href="#s18">枝を、さらに分けてもよいですか</a></li><li class="l3"><a href="#s19">難しい言葉が多くて、チームに説明できません</a></li><li class="l2"><a href="#s20">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

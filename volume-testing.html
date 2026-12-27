@@ -87,39 +87,42 @@ for rows in (5_000, 50_000, 500_000):
 <h2 id="s11">データの作り方</h2>
 <ul><li>表のつながりを守る。存在しない利用者の予約を作らない</li><li>日付、部屋、文字の長さに、実際の偏りを入れる</li><li>画面から入れず、専用のプログラムで入れる。入れた後に、索引と統計の情報を更新する</li><li>実際のデータは、許可と、個人の情報を隠す処理なしに使わない（<a href="test-data.html">テストデータを作る</a>）</li></ul>
 <p>作るのに数時間かかることがあります。一度作ったら写しを取り、毎回そこから始めます。</p>
-<h2 id="s12">間違えやすい点</h2>
-<h3 id="s13">件数だけを増やす</h3>
+<h2 id="s12">操作して試す</h2>
+<section class="try" data-trial="volume-testing" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s13">間違えやすい点</h2>
+<h3 id="s14">件数だけを増やす</h3>
 <p>全員が同じ件数、同じ短い名前だと、索引の効き方も画面の崩れ方も、実際と変わってしまいます。</p>
-<h3 id="s14">1回目の時間だけで決める</h3>
+<h3 id="s15">1回目の時間だけで決める</h3>
 <p>2回目は、覚えていた結果を使って速くなることがあります。1回目と、繰り返した後の両方を記録します。</p>
-<h3 id="s15">古いデータを消す処理を忘れる</h3>
+<h3 id="s16">古いデータを消す処理を忘れる</h3>
 <p>「5年で消す」という仕様なら、消す処理も大量のデータで試します。1回で数十万件を消すと、その間、他の人が待たされることがあります。</p>
-<h2 id="s16">練習</h2>
+<h2 id="s17">練習</h2>
 <p>問い合わせの履歴を、月に1回、Excelのファイルで書き出しています。今は90万行で、毎月2万行ずつ増えます。いつ問題が起こりますか。何を確かめますか。</p>
 <details><summary>答えの例を見る</summary><p>上限は1,048,576行で、見出しに1行使うと、残りは 1,048,575−900,000＝148,575行。148,575÷20,000＝7.4なので、<strong>8か月後</strong>の書き出しで超えます。</p>
 <ul><li>超えたときに、エラーになるか、<strong>黙って途中で切れるか</strong></li><li>行数を、元のデータの件数と比べているか</li><li>分けて書き出す、期間を指定するなどの対策</li></ul>
 <p>黙って切れるのが最も危険です。誰も気づかないまま、集計が間違います。</p></details>
-<h2 id="s17">もう1問</h2>
+<h2 id="s18">もう1問</h2>
 <p>工場の機械が、1日に2,000件の記録を365日残します。3年分の件数を計算してください。1件が約2KBなら、必要な容量はどのくらいですか。</p>
 <details><summary>答えを見る</summary><p>件数：2,000×365×3＝<strong>2,190,000件</strong></p>
 <p>容量：2,190,000×2KB＝4,380,000KB で、約<strong>4.4GB</strong>です。</p>
 <p>実際には、索引やバックアップの分で数倍になります。容量のほかに、「3年を過ぎた記録を消す処理」があるか、消す処理が夜の間に終わるかも確かめます。</p></details>
-<h2 id="s18">よくある質問</h2>
-<h3 id="s19">本番と同じ性能の環境がありません</h3>
+<h2 id="s19">よくある質問</h2>
+<h3 id="s20">本番と同じ性能の環境がありません</h3>
 <p>時間の<strong>値</strong>は当てになりませんが、<strong>増え方</strong>は参考になります。「10倍にしたら10倍かかった」という関係は、機械の速さが違っても、だいたい同じです。環境の違いを書いたうえで報告します。</p>
-<h3 id="s20">本番のデータを写して使えば、早くありませんか</h3>
+<h3 id="s21">本番のデータを写して使えば、早くありませんか</h3>
 <p>個人の情報や取引の内容が入っているので、そのまま使ってはいけません。許可を得て、名前などを別の値に置き換えたものを使います。件数や偏りだけを調べて、同じ形のデータを作る方法もあります。</p>
-<h3 id="s21">どの画面から調べればよいですか</h3>
+<h3 id="s22">どの画面から調べればよいですか</h3>
 <p>一覧、検索、集計、書き出し、月末の処理です。どれも「たくさんのデータを1回で見る」ものです。1件だけを開く詳細の画面は、後回しで構いません。</p>
-<h2 id="s22">次に学ぶこと</h2>
+<h2 id="s23">次に学ぶこと</h2>
 <ul><li>人を増やして測る：<a href="load-testing.html">負荷テスト</a></li><li>索引の働き：<a href="db-procedures.html">ストアドプロシージャとインデックスのテスト</a></li><li>全体での位置付け：<a href="performance-types.html">性能テストの種類</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="performance-types.html">性能テストの種類</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="concurrency-testing.html"><span>前へ</span>同時実行のテスト</a><a class="next" href="random-testing.html"><span>次へ</span>ランダムテストとモンキーテスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">このページで使う言葉</a></li><li class="l2"><a href="#s3">負荷テストとの違い</a></li><li class="l2"><a href="#s4">量を決める</a></li><li class="l3"><a href="#s5">小さく始める</a></li><li class="l2"><a href="#s6">何を確かめるか</a></li><li class="l3"><a href="#s7">よくある上限</a></li><li class="l2"><a href="#s8">測ってみる</a></li><li class="l2"><a href="#s9">結果を読む</a></li><li class="l3"><a href="#s10">最後のページが遅い理由</a></li><li class="l2"><a href="#s11">データの作り方</a></li><li class="l2"><a href="#s12">間違えやすい点</a></li><li class="l3"><a href="#s13">件数だけを増やす</a></li><li class="l3"><a href="#s14">1回目の時間だけで決める</a></li><li class="l3"><a href="#s15">古いデータを消す処理を忘れる</a></li><li class="l2"><a href="#s16">練習</a></li><li class="l2"><a href="#s17">もう1問</a></li><li class="l2"><a href="#s18">よくある質問</a></li><li class="l3"><a href="#s19">本番と同じ性能の環境がありません</a></li><li class="l3"><a href="#s20">本番のデータを写して使えば、早くありませんか</a></li><li class="l3"><a href="#s21">どの画面から調べればよいですか</a></li><li class="l2"><a href="#s22">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">このページで使う言葉</a></li><li class="l2"><a href="#s3">負荷テストとの違い</a></li><li class="l2"><a href="#s4">量を決める</a></li><li class="l3"><a href="#s5">小さく始める</a></li><li class="l2"><a href="#s6">何を確かめるか</a></li><li class="l3"><a href="#s7">よくある上限</a></li><li class="l2"><a href="#s8">測ってみる</a></li><li class="l2"><a href="#s9">結果を読む</a></li><li class="l3"><a href="#s10">最後のページが遅い理由</a></li><li class="l2"><a href="#s11">データの作り方</a></li><li class="l2"><a href="#s12">操作して試す</a></li><li class="l2"><a href="#s13">間違えやすい点</a></li><li class="l3"><a href="#s14">件数だけを増やす</a></li><li class="l3"><a href="#s15">1回目の時間だけで決める</a></li><li class="l3"><a href="#s16">古いデータを消す処理を忘れる</a></li><li class="l2"><a href="#s17">練習</a></li><li class="l2"><a href="#s18">もう1問</a></li><li class="l2"><a href="#s19">よくある質問</a></li><li class="l3"><a href="#s20">本番と同じ性能の環境がありません</a></li><li class="l3"><a href="#s21">本番のデータを写して使えば、早くありませんか</a></li><li class="l3"><a href="#s22">どの画面から調べればよいですか</a></li><li class="l2"><a href="#s23">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

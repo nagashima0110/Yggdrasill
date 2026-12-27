@@ -95,30 +95,33 @@ print(smallest)   # 4</code></pre>
 <p>作りを少し知って、テストを選ぶ方法です。</p>
 <ul><li>「一覧は1,000件ずつ取り出す」と聞いた → 999、1,000、1,001件を試す</li><li>「結果を5分間使い回す」と聞いた → 変更の直後と、5分後を試す</li></ul>
 <p>仕様書にない境目が分かるので、開発担当に作りを聞く価値があります。</p>
-<h2 id="s13">練習</h2>
+<h2 id="s13">操作して試す</h2>
+<section class="try" data-trial="whitebox-coverage" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s14">練習</h2>
 <p><code>if a and b:</code> の MC/DC に必要な、最小のテストを挙げてください。</p>
 <details><summary>答えを見る</summary><p>（真,真）→真、（偽,真）→偽、（真,偽）→偽 の<strong>3件</strong>です。</p>
 <p>（偽,偽）は要りません。a と b のどちらを変えても、結果が変わらないためです。</p></details>
-<h2 id="s14">もう1問</h2>
+<h2 id="s15">もう1問</h2>
 <p><code>if a and (b or c):</code> の MC/DC を満たすテストを、4件で作ってください。</p>
 <details><summary>答えを見る</summary><div class="table"><table><thead><tr><th scope="col">番号</th><th scope="col">a</th><th scope="col">b</th><th scope="col">c</th><th scope="col">結果</th></tr></thead><tbody><tr><td>1</td><td>真</td><td>真</td><td>偽</td><td>真</td></tr><tr><td>2</td><td>偽</td><td>真</td><td>偽</td><td>偽</td></tr><tr><td>3</td><td>真</td><td>偽</td><td>偽</td><td>偽</td></tr><tr><td>4</td><td>真</td><td>偽</td><td>真</td><td>真</td></tr></tbody></table></div>
 <ul><li>a：1と2。<code>and</code> の相手（b or c）を真にする</li><li>b：1と3。a は真、<code>or</code> の相手の c は偽にする</li><li>c：4と3。a は真、<code>or</code> の相手の b は偽にする</li></ul></details>
-<h2 id="s15">よくある質問</h2>
-<h3 id="s16">C0、C1 とは何ですか</h3>
+<h2 id="s16">よくある質問</h2>
+<h3 id="s17">C0、C1 とは何ですか</h3>
 <p>命令網羅を C0、分岐網羅を C1 と呼ぶ習慣です。C2 もありますが、人や会社によって指すものが違います（条件網羅のことも、複合条件網羅のこともあります）。C2 と言われたら、必ず意味を確かめてください。</p>
-<h3 id="s17">後ろの条件が、実行されないことがあると聞きました</h3>
+<h3 id="s18">後ろの条件が、実行されないことがあると聞きました</h3>
 <p>多くの言語では、<code>A or B</code> で A が真なら、B を調べずに先へ進みます。結果が決まっているためです。この動きを短絡評価と呼びます。B の中で別の処理（件数を1つ増やす、など）をしていると、その処理も動きません。作りの誤りとして、よく見つかるものの1つです。</p>
-<h3 id="s18">どの基準も、テスト担当者が自分で計算するのですか</h3>
+<h3 id="s19">どの基準も、テスト担当者が自分で計算するのですか</h3>
 <p>普段はツールが測ります。担当者に必要なのは、「この数字は、何を確かめたことになるか」「何は確かめていないか」を説明できることです。</p>
-<h2 id="s19">次に学ぶこと</h2>
+<h2 id="s20">次に学ぶこと</h2>
 <ul><li>道筋で数える：<a href="basis-path-testing.html">基本パステスト</a></li><li>テストの力を測る：<a href="junit-tdd.html">テスト駆動開発とカバレッジ</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="career.html">テスト技術者の仕事と資格</a></li><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="quiz-basics.html">理解度チェック：テストの基礎と技法</a></li><li><a href="unit-testing.html">単体テストの考え方</a></li><li><a href="test-type-list.html">テストの種類の一覧</a></li><li><a href="cause-effect-graph.html">原因結果グラフとCFD法</a></li><li><a href="orthogonal-domain.html">直交表とドメイン分析テスト</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="advanced-coverage.html">高い網羅基準（MC/DC、Nスイッチ）</a></li><li><a href="event-synchronization-graph.html">事象同期グラフ</a></li><li><a href="data-flow-testing.html">データフローテスト</a></li><li><a href="fl-4-1.html">FL 4.1 テスト技法の概要</a></li><li><a href="fl-4-3.html">FL 4.3 ホワイトボックステスト技法</a></li><li><a href="au-2-1-2c.html">AuT 2.1.2.5 ソフトウェアユニットの検証手段を選ぶ</a></li><li><a href="au-4-2-1.html">AuT 4.2.1 MC/DCのテストを作る</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="basis-path-testing.html"><span>前へ</span>基本パステスト</a><a class="next" href="advanced-coverage.html"><span>次へ</span>高い網羅基準（MC/DC、Nスイッチ）</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">最初に、「判定」と「条件」を分ける</a></li><li class="l2"><a href="#s3">使うコード</a></li><li class="l2"><a href="#s4">基準を比べる</a></li><li class="l3"><a href="#s5">分岐網羅の2件が見逃すもの</a></li><li class="l3"><a href="#s6">条件網羅だけでは足りない</a></li><li class="l3"><a href="#s7">MC/DC</a></li><li class="l3"><a href="#s8">手で組を見つける手順</a></li><li class="l2"><a href="#s9">ループ</a></li><li class="l2"><a href="#s10">データの流れ</a></li><li class="l2"><a href="#s11">どの基準を選ぶか</a></li><li class="l2"><a href="#s12">グレーボックス</a></li><li class="l2"><a href="#s13">練習</a></li><li class="l2"><a href="#s14">もう1問</a></li><li class="l2"><a href="#s15">よくある質問</a></li><li class="l3"><a href="#s16">C0、C1 とは何ですか</a></li><li class="l3"><a href="#s17">後ろの条件が、実行されないことがあると聞きました</a></li><li class="l3"><a href="#s18">どの基準も、テスト担当者が自分で計算するのですか</a></li><li class="l2"><a href="#s19">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">最初に、「判定」と「条件」を分ける</a></li><li class="l2"><a href="#s3">使うコード</a></li><li class="l2"><a href="#s4">基準を比べる</a></li><li class="l3"><a href="#s5">分岐網羅の2件が見逃すもの</a></li><li class="l3"><a href="#s6">条件網羅だけでは足りない</a></li><li class="l3"><a href="#s7">MC/DC</a></li><li class="l3"><a href="#s8">手で組を見つける手順</a></li><li class="l2"><a href="#s9">ループ</a></li><li class="l2"><a href="#s10">データの流れ</a></li><li class="l2"><a href="#s11">どの基準を選ぶか</a></li><li class="l2"><a href="#s12">グレーボックス</a></li><li class="l2"><a href="#s13">操作して試す</a></li><li class="l2"><a href="#s14">練習</a></li><li class="l2"><a href="#s15">もう1問</a></li><li class="l2"><a href="#s16">よくある質問</a></li><li class="l3"><a href="#s17">C0、C1 とは何ですか</a></li><li class="l3"><a href="#s18">後ろの条件が、実行されないことがあると聞きました</a></li><li class="l3"><a href="#s19">どの基準も、テスト担当者が自分で計算するのですか</a></li><li class="l2"><a href="#s20">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

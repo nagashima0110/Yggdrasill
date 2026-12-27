@@ -67,36 +67,39 @@
 <p><strong>原因の見立て</strong>：70人のとき、データベースのCPUが97%でした。データベースが先に限界になっていると考えられます。</p>
 <p><strong>お願い</strong>：来年度の利用者は1.3倍の見込みと聞いています。50×1.3＝65人なので、対策の相談をさせてください。</p></blockquote>
 <p>「合格です」だけで終えると、70人で急に悪くなることが伝わりません。<strong>目標の少し先まで測る</strong>と、いつまで大丈夫かを答えられます。</p>
-<h2 id="s12">間違えやすい点</h2>
-<h3 id="s13">データが少ない環境で試す</h3>
+<h2 id="s12">操作して試す</h2>
+<section class="try" data-trial="load-testing" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s13">間違えやすい点</h2>
+<h3 id="s14">データが少ない環境で試す</h3>
 <p>予約が100件の環境では速くても、10万件では遅いことがあります。</p>
-<h3 id="s14">考える時間を入れない</h3>
+<h3 id="s15">考える時間を入れない</h3>
 <p>人は画面を読んでから次の操作をします。この時間を入れずに繰り返すと、実際より大きな負荷になります。</p>
-<h3 id="s15">負荷をかける側が限界になる</h3>
+<h3 id="s16">負荷をかける側が限界になる</h3>
 <p>負荷をかけるPCの性能が足りないと、システムが遅いように見えます。かける側の状態も記録します。</p>
-<h2 id="s16">練習</h2>
+<h2 id="s17">練習</h2>
 <p>1時間に1,200人が利用し、1人の利用時間は平均5分です。同時に使っている人数は、平均で何人ですか。</p>
 <details><summary>答えを見る</summary><p>1,200人×5分÷60分＝100人です。これは平均なので、混み方に波があれば、瞬間的にはもっと多くなります。余裕を見て量を決めます。</p></details>
-<h2 id="s17">もう1問</h2>
+<h2 id="s18">もう1問</h2>
 <p>混む時間帯は、1時間に600人が使います。1人の利用時間は平均8分、1人が平均2件を登録します。同時に使っている人数と、1分あたりの登録の件数を求めてください。</p>
 <details><summary>答えを見る</summary><ul><li>同時に使っている人数：600人×8分÷60分＝<strong>80人</strong></li><li>登録の件数：600人×2件＝1時間に1,200件。1,200÷60＝1分に<strong>20件</strong></li></ul>
 <p>ツールには「80人が、1分に合わせて20件を登録する速さ」で動くように設定します。80人が休みなく登録し続けると、何倍もの負荷になります。</p></details>
-<h2 id="s18">よくある質問</h2>
-<h3 id="s19">人を集めて、同時に操作してもらえばよいのでは</h3>
+<h2 id="s19">よくある質問</h2>
+<h3 id="s20">人を集めて、同時に操作してもらえばよいのでは</h3>
 <p>小さな確認なら役に立ちます。ただし、同じ条件でもう一度行うのが難しく、時間を正確に測れません。直した前と後を比べられないので、ツールを使います。</p>
-<h3 id="s20">自分のPCから試してもよいですか</h3>
+<h3 id="s21">自分のPCから試してもよいですか</h3>
 <p>許可を得ていない環境には、少しの量でも負荷をかけてはいけません。許可された環境でも、最初は1人分から始めます。多くの通信を急に送ると、攻撃と見分けがつかず、止められることもあります。</p>
-<h3 id="s21">いつ行うのがよいですか</h3>
+<h3 id="s22">いつ行うのがよいですか</h3>
 <p>機能がひととおり動いてからでないと測れませんが、公開の直前では直す時間がありません。大事な1つの機能だけでも、早い時期に少ない人数で測っておくと、作り直しを避けられます。</p>
-<h2 id="s22">次に学ぶこと</h2>
+<h2 id="s23">次に学ぶこと</h2>
 <ul><li>目標を受け入れ基準として決める：<a href="user-story.html">ユーザーストーリーと受け入れ基準</a></li><li>遅い原因を掘り下げる：<a href="root-cause-analysis.html">根本原因分析となぜなぜ分析</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="performance-types.html">性能テストの種類</a></li><li><a href="concurrency-testing.html">同時実行のテスト</a></li><li><a href="volume-testing.html">大量データのテスト</a></li><li><a href="statistical-testing.html">統計的テスト</a></li><li><a href="perf-planning.html">性能テストを計画する</a></li><li><a href="jmeter.html">JMeter</a></li><li><a href="loadrunner.html">LoadRunner</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="data-flow-testing.html"><span>前へ</span>データフローテスト</a><a class="next" href="performance-types.html"><span>次へ</span>性能テストの種類</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">このページで使う言葉</a></li><li class="l2"><a href="#s3">性能テストの種類</a></li><li class="l2"><a href="#s4">例題：会議室予約システム</a></li><li class="l3"><a href="#s5">1. 目標を決める</a></li><li class="l3"><a href="#s6">2. かける量を計算する</a></li><li class="l3"><a href="#s7">3. 結果を読む</a></li><li class="l3"><a href="#s8">90%の値の求め方</a></li><li class="l3"><a href="#s9">目標の数字は、どこから持ってくるか</a></li><li class="l2"><a href="#s10">手順</a></li><li class="l2"><a href="#s11">例題2：結果を報告する</a></li><li class="l2"><a href="#s12">間違えやすい点</a></li><li class="l3"><a href="#s13">データが少ない環境で試す</a></li><li class="l3"><a href="#s14">考える時間を入れない</a></li><li class="l3"><a href="#s15">負荷をかける側が限界になる</a></li><li class="l2"><a href="#s16">練習</a></li><li class="l2"><a href="#s17">もう1問</a></li><li class="l2"><a href="#s18">よくある質問</a></li><li class="l3"><a href="#s19">人を集めて、同時に操作してもらえばよいのでは</a></li><li class="l3"><a href="#s20">自分のPCから試してもよいですか</a></li><li class="l3"><a href="#s21">いつ行うのがよいですか</a></li><li class="l2"><a href="#s22">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">このページで使う言葉</a></li><li class="l2"><a href="#s3">性能テストの種類</a></li><li class="l2"><a href="#s4">例題：会議室予約システム</a></li><li class="l3"><a href="#s5">1. 目標を決める</a></li><li class="l3"><a href="#s6">2. かける量を計算する</a></li><li class="l3"><a href="#s7">3. 結果を読む</a></li><li class="l3"><a href="#s8">90%の値の求め方</a></li><li class="l3"><a href="#s9">目標の数字は、どこから持ってくるか</a></li><li class="l2"><a href="#s10">手順</a></li><li class="l2"><a href="#s11">例題2：結果を報告する</a></li><li class="l2"><a href="#s12">操作して試す</a></li><li class="l2"><a href="#s13">間違えやすい点</a></li><li class="l3"><a href="#s14">データが少ない環境で試す</a></li><li class="l3"><a href="#s15">考える時間を入れない</a></li><li class="l3"><a href="#s16">負荷をかける側が限界になる</a></li><li class="l2"><a href="#s17">練習</a></li><li class="l2"><a href="#s18">もう1問</a></li><li class="l2"><a href="#s19">よくある質問</a></li><li class="l3"><a href="#s20">人を集めて、同時に操作してもらえばよいのでは</a></li><li class="l3"><a href="#s21">自分のPCから試してもよいですか</a></li><li class="l3"><a href="#s22">いつ行うのがよいですか</a></li><li class="l2"><a href="#s23">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

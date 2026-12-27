@@ -57,35 +57,38 @@
 <h2 id="s10">よくある間違いの一覧</h2>
 <ul><li>0、1件、最後の1件、上限</li><li>月末、年度末、うるう日、日付の変わる時刻</li><li>空、空白だけ、とても長い文字</li><li>2回押す、戻る、2つのタブ</li><li>途中で権限が変わる、担当者がいなくなる</li><li>消したものを参照している</li><li>写して作った処理で、1か所だけ直し忘れている</li></ul>
 <p>見つけた不具合を、チームの一覧に1行ずつ足していくと、推測が個人の勘から、<strong>チームの資産</strong>に変わります。</p>
-<h2 id="s11">間違えやすい点</h2>
-<h3 id="s12">期待結果を決めずに試す</h3>
+<h2 id="s11">操作して試す</h2>
+<section class="try" data-trial="error-guessing" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s12">間違えやすい点</h2>
+<h3 id="s13">期待結果を決めずに試す</h3>
 <p>「二度押し」を試しても、正しい動きが分からなければ合否を決められません。この例では「予約は1件だけ登録される」と決めてから試します。</p>
-<h3 id="s13">許可のない環境で試す</h3>
+<h3 id="s14">許可のない環境で試す</h3>
 <p>特殊な文字や通信の切断は、他の利用者に影響することがあります。必ず、許可されたテスト環境で行います。</p>
-<h2 id="s14">練習</h2>
+<h2 id="s15">練習</h2>
 <p>「予約一覧をファイルに出力する」機能で、誤りが起きそうな箇所を3つ挙げてください。</p>
 <details><summary>答えの例を見る</summary><ul><li>予約が0件のときに出力する</li><li>会議名に、カンマや改行が入っている（列がずれないか）</li><li>件数がとても多いときに出力する（時間切れにならないか）</li><li>出力したファイルを表計算ソフトで開く（日本語が文字化けしないか）</li><li>他の人の、見えてはいけない予約が含まれていないか</li></ul></details>
-<h2 id="s15">もう1問</h2>
+<h2 id="s16">もう1問</h2>
 <p>次の過去の不具合をもとに、別の機能で起きそうな誤りを3つ予想してください。</p>
 <blockquote><p>会議室の一覧で、最後の1件を削除すると、画面がエラーになった。</p></blockquote>
 <details><summary>答えの例を見る</summary><p>「0件になったときを考えていなかった」ことが原因だと予想できます。</p>
 <ul><li>利用者や備品の一覧でも、最後の1件を消すとエラーになる</li><li>最初から0件のとき（新しい部署、初めて使う日）に、一覧を開くとエラーになる</li><li>検索した結果が0件のとき、書き出しや集計がエラーになる</li><li>2ページ目の最後の1件を消すと、何もない2ページ目が表示される</li></ul></details>
-<h2 id="s16">よくある質問</h2>
-<h3 id="s17">思いつきのテストと、何が違いますか</h3>
+<h2 id="s17">よくある質問</h2>
+<h3 id="s18">思いつきのテストと、何が違いますか</h3>
 <p>予想の<strong>理由</strong>と<strong>期待結果</strong>を先に書く点が違います。書いておけば、当たらなかった予想も記録に残り、次の案件で「この製品では、ここは強い」と判断できます。</p>
-<h3 id="s18">どのくらいの時間を使えばよいですか</h3>
+<h3 id="s19">どのくらいの時間を使えばよいですか</h3>
 <p>ほかの技法で作ったテストが終わってから、残りの時間の一部を使うのが普通です。初めての製品なら、テストを作る前に30分だけ過去の不具合を読むのも効果があります。</p>
-<h3 id="s19">予想がひとつも当たりませんでした。無駄でしたか</h3>
+<h3 id="s20">予想がひとつも当たりませんでした。無駄でしたか</h3>
 <p>無駄ではありません。「狙って試したが問題はなかった」と言えるのは、品質を伝える大切な情報です。</p>
-<h2 id="s20">次に学ぶこと</h2>
+<h2 id="s21">次に学ぶこと</h2>
 <ul><li>試しながら次のテストを考える：<a href="exploratory-testing.html">探索的テスト</a></li><li>見つけた現象を報告する：<a href="defect-report.html">不具合報告</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="security-testing.html">セキュリティテストの基本</a></li><li><a href="technique-map.html">テスト技法の地図</a></li><li><a href="negative-testing.html">異常系のテスト</a></li><li><a href="special-value-analysis.html">異常値・特異値分析</a></li><li><a href="exploratory-testing.html">探索的テスト</a></li><li><a href="checklist.html">チェックリストを使ったテストとレビュー</a></li><li><a href="experience-attacks.html">テストツアーとフォールト攻撃</a></li><li><a href="defect-hypothesis.html">欠陥仮説法とピンポイントテスト</a></li><li><a href="rpa.html">RPA</a></li><li><a href="fl-4-1.html">FL 4.1 テスト技法の概要</a></li><li><a href="fl-4-4.html">FL 4.4 経験ベースのテスト技法</a></li><li><a href="ta-3-4-2.html">TA 3.4.2 チェックリストを作る</a></li><li><a href="au-4-2-4.html">AuT 4.2.4 要件ベースドテスト</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="classification-tree.html"><span>前へ</span>クラシフィケーションツリーとラルフチャート</a><a class="next" href="exploratory-testing.html"><span>次へ</span>探索的テスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">予想の手がかり</a></li><li class="l2"><a href="#s4">よくある狙いどころ</a></li><li class="l3"><a href="#s5">狙いどころを、テストの形にする</a></li><li class="l2"><a href="#s6">手順</a></li><li class="l2"><a href="#s7">考え方を順に見る：1つの不具合から広げる</a></li><li class="l3"><a href="#s8">順番を付ける</a></li><li class="l2"><a href="#s9">推測の材料を集める</a></li><li class="l2"><a href="#s10">よくある間違いの一覧</a></li><li class="l2"><a href="#s11">間違えやすい点</a></li><li class="l3"><a href="#s12">期待結果を決めずに試す</a></li><li class="l3"><a href="#s13">許可のない環境で試す</a></li><li class="l2"><a href="#s14">練習</a></li><li class="l2"><a href="#s15">もう1問</a></li><li class="l2"><a href="#s16">よくある質問</a></li><li class="l3"><a href="#s17">思いつきのテストと、何が違いますか</a></li><li class="l3"><a href="#s18">どのくらいの時間を使えばよいですか</a></li><li class="l3"><a href="#s19">予想がひとつも当たりませんでした。無駄でしたか</a></li><li class="l2"><a href="#s20">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">どんなときに使うか</a></li><li class="l2"><a href="#s3">予想の手がかり</a></li><li class="l2"><a href="#s4">よくある狙いどころ</a></li><li class="l3"><a href="#s5">狙いどころを、テストの形にする</a></li><li class="l2"><a href="#s6">手順</a></li><li class="l2"><a href="#s7">考え方を順に見る：1つの不具合から広げる</a></li><li class="l3"><a href="#s8">順番を付ける</a></li><li class="l2"><a href="#s9">推測の材料を集める</a></li><li class="l2"><a href="#s10">よくある間違いの一覧</a></li><li class="l2"><a href="#s11">操作して試す</a></li><li class="l2"><a href="#s12">間違えやすい点</a></li><li class="l3"><a href="#s13">期待結果を決めずに試す</a></li><li class="l3"><a href="#s14">許可のない環境で試す</a></li><li class="l2"><a href="#s15">練習</a></li><li class="l2"><a href="#s16">もう1問</a></li><li class="l2"><a href="#s17">よくある質問</a></li><li class="l3"><a href="#s18">思いつきのテストと、何が違いますか</a></li><li class="l3"><a href="#s19">どのくらいの時間を使えばよいですか</a></li><li class="l3"><a href="#s20">予想がひとつも当たりませんでした。無駄でしたか</a></li><li class="l2"><a href="#s21">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

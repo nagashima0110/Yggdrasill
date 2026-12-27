@@ -84,32 +84,35 @@ print(len(table), &quot;件&quot;)   # 8 件</code></pre>
 <p>線の両端の近くで試すと、式の間違い（足し算にしている、など）に気づけます。10＋4、5＋8 は40に届かないので、足し算と間違えていれば結果が変わります。</p>
 <h2 id="s11">使い分け</h2>
 <div class="table"><table><thead><tr><th scope="col">状況</th><th scope="col">技法</th></tr></thead><tbody><tr><td>1つの値の境目</td><td><a href="boundary-value-analysis.html">境界値分析</a></td></tr><tr><td>条件が「かつ」「または」でつながる</td><td>ドメイン分析、<a href="decision-table-testing.html">デシジョンテーブルテスト</a></td></tr><tr><td>関係のない設定が多い</td><td>直交表、ペアワイズ法</td></tr></tbody></table></div>
-<h2 id="s12">練習</h2>
+<h2 id="s12">操作して試す</h2>
+<section class="try" data-trial="orthogonal-domain" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s13">練習</h2>
 <p>「年齢が20歳以上60歳未満、かつ、勤続1年以上」の、ドメイン分析テストを作ってください。</p>
 <details><summary>答えの例を見る</summary><div class="table"><table><thead><tr><th scope="col">年齢</th><th scope="col">勤続</th><th scope="col">目的</th><th scope="col">期待</th></tr></thead><tbody><tr><td>20（on）</td><td>5</td><td>下限</td><td>対象</td></tr><tr><td>19（off）</td><td>5</td><td>下限</td><td>対象外</td></tr><tr><td>60（on）</td><td>5</td><td>上限</td><td>対象外</td></tr><tr><td>59（off）</td><td>5</td><td>上限</td><td>対象</td></tr><tr><td>40</td><td>1（on）</td><td>勤続</td><td>対象</td></tr><tr><td>40</td><td>0（off）</td><td>勤続</td><td>対象外</td></tr></tbody></table></div>
 <p>「60歳未満」の境目の値は60なので、60が on で、対象外になります。19歳で勤続5年は、現実にはほとんどありません。勤続2年など、範囲の中（in）で、ありえる値に変えます。</p></details>
-<h2 id="s13">もう1問</h2>
+<h2 id="s14">もう1問</h2>
 <p>次の条件で、on と off の値を書き、4件のテストを作ってください。</p>
 <blockquote><p>乗れる条件：身長が140cm以上、かつ、体重が100kg以下。どちらも整数で入れる。</p></blockquote>
 <details><summary>答えを見る</summary><p>身長の on は140、off は139。体重の on は100、off は101です。in は身長160、体重60とします。</p>
 <div class="table"><table><thead><tr><th scope="col">番号</th><th scope="col">身長</th><th scope="col">体重</th><th scope="col">目的</th><th scope="col">期待</th></tr></thead><tbody><tr><td>1</td><td>140（on）</td><td>60（in）</td><td>身長</td><td>乗れる</td></tr><tr><td>2</td><td>139（off）</td><td>60（in）</td><td>身長</td><td>乗れない</td></tr><tr><td>3</td><td>160（in）</td><td>100（on）</td><td>体重</td><td>乗れる</td></tr><tr><td>4</td><td>160（in）</td><td>101（off）</td><td>体重</td><td>乗れない</td></tr></tbody></table></div>
 <p>「以下」の off は、大きいほうの隣です。「off はいつも1つ小さい値」と覚えると、ここで間違えます。</p></details>
-<h2 id="s14">よくある質問</h2>
-<h3 id="s15">直交表とペアワイズ法の、どちらを先に覚えればよいですか</h3>
+<h2 id="s15">よくある質問</h2>
+<h3 id="s16">直交表とペアワイズ法の、どちらを先に覚えればよいですか</h3>
 <p><a href="pairwise-testing.html">ペアワイズ法</a>です。無料のツールがあり、値の数がばらばらでも、禁則があっても使えます。直交表は、社内の決まりで求められたときや、3つの条件の組み合わせも偏りなく入れたいときに使います。</p>
-<h3 id="s16">on は「結果が真になる値」と覚えてよいですか</h3>
+<h3 id="s17">on は「結果が真になる値」と覚えてよいですか</h3>
 <p>違います。<strong>境目に書かれている値そのもの</strong>が on です。「60歳未満」の on は60で、結果は偽になります。「以上」「以下」なら on は真、「より大きい」「未満」なら on は偽、と分けて考えます。</p>
-<h3 id="s17">境界値分析だけでは、だめですか</h3>
+<h3 id="s18">境界値分析だけでは、だめですか</h3>
 <p>条件が1つなら<a href="boundary-value-analysis.html">境界値分析</a>で足ります。条件がつながるときは、「もう片方をどの値にするか」を決めないと、間違いが隠れます。ドメイン分析は、その決め方を教えてくれる技法です。</p>
-<h2 id="s18">次に学ぶこと</h2>
+<h2 id="s19">次に学ぶこと</h2>
 <ul><li>因子を洗い出す：<a href="factor-level-table.html">因子水準表（FL表）</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="technique-map.html">テスト技法の地図</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="classification-tree.html">クラシフィケーションツリーとラルフチャート</a></li><li><a href="fl-4-2-2.html">FL 4.2.2 境界値分析</a></li><li><a href="ta-3-1-1.html">TA 3.1.1 ドメインテスト</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="pairwise-testing.html"><span>前へ</span>ペアワイズ法</a><a class="next" href="classification-tree.html"><span>次へ</span>クラシフィケーションツリーとラルフチャート</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">直交表</a></li><li class="l3"><a href="#s3">「同じ回数ずつ」を確かめる</a></li><li class="l3"><a href="#s4">使い方</a></li><li class="l3"><a href="#s5">因子が表より少ないとき、値が2つでないとき</a></li><li class="l3"><a href="#s6">ペアワイズ法との違い</a></li><li class="l3"><a href="#s7">HAYST法</a></li><li class="l2"><a href="#s8">ドメイン分析テスト</a></li><li class="l3"><a href="#s9">なぜ、もう片方を「in」にするのか</a></li><li class="l3"><a href="#s10">斜めの境目</a></li><li class="l2"><a href="#s11">使い分け</a></li><li class="l2"><a href="#s12">練習</a></li><li class="l2"><a href="#s13">もう1問</a></li><li class="l2"><a href="#s14">よくある質問</a></li><li class="l3"><a href="#s15">直交表とペアワイズ法の、どちらを先に覚えればよいですか</a></li><li class="l3"><a href="#s16">on は「結果が真になる値」と覚えてよいですか</a></li><li class="l3"><a href="#s17">境界値分析だけでは、だめですか</a></li><li class="l2"><a href="#s18">次に学ぶこと</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l2"><a href="#s2">直交表</a></li><li class="l3"><a href="#s3">「同じ回数ずつ」を確かめる</a></li><li class="l3"><a href="#s4">使い方</a></li><li class="l3"><a href="#s5">因子が表より少ないとき、値が2つでないとき</a></li><li class="l3"><a href="#s6">ペアワイズ法との違い</a></li><li class="l3"><a href="#s7">HAYST法</a></li><li class="l2"><a href="#s8">ドメイン分析テスト</a></li><li class="l3"><a href="#s9">なぜ、もう片方を「in」にするのか</a></li><li class="l3"><a href="#s10">斜めの境目</a></li><li class="l2"><a href="#s11">使い分け</a></li><li class="l2"><a href="#s12">操作して試す</a></li><li class="l2"><a href="#s13">練習</a></li><li class="l2"><a href="#s14">もう1問</a></li><li class="l2"><a href="#s15">よくある質問</a></li><li class="l3"><a href="#s16">直交表とペアワイズ法の、どちらを先に覚えればよいですか</a></li><li class="l3"><a href="#s17">on は「結果が真になる値」と覚えてよいですか</a></li><li class="l3"><a href="#s18">境界値分析だけでは、だめですか</a></li><li class="l2"><a href="#s19">次に学ぶこと</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>

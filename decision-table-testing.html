@@ -68,42 +68,45 @@
 <p>境目の4,999円と5,000円は、<a href="boundary-value-analysis.html">境界値分析</a>で足します。</p>
 <h2 id="s11">手順</h2>
 <ol><li>仕様から、結果を左右する条件を書き出す。</li><li>起こりうる結果を書き出す。</li><li>条件のすべての組み合わせを並べ、結果を埋める。</li><li>結果を決められない組み合わせは、仕様の担当者に確認する。</li><li>起こりえない組み合わせを除き、関係しない条件をまとめる。</li><li>ルールごとにテストケースを作る。</li></ol>
-<h2 id="s12">間違えやすい点</h2>
-<h3 id="s13">判定の順番を確かめない</h3>
+<h2 id="s12">操作して試す</h2>
+<section class="try" data-trial="decision-table-testing" aria-label="操作して試す"><p>体験を読み込めませんでした。ページを再読み込みしてください。</p></section>
+<h2 id="s13">間違えやすい点</h2>
+<h3 id="s14">判定の順番を確かめない</h3>
 <p>例題の4は、権限もなく、空いてもいません。どちらのメッセージを出すかは、判定の順番で決まります。仕様に順番が書かれていなければ確認します。</p>
-<h3 id="s14">条件を増やしすぎる</h3>
+<h3 id="s15">条件を増やしすぎる</h3>
 <p>「はい」「いいえ」の条件が10個あると、組み合わせは1,024通りになります。互いに関係しない条件は、表を分けます。</p>
-<h3 id="s15">値の範囲を条件にそのまま並べる</h3>
+<h3 id="s16">値の範囲を条件にそのまま並べる</h3>
 <p>利用人数のような数値は、先に<a href="equivalence-partitioning.html">同値分割</a>でグループに分け、「範囲内か」という条件にします。境目の値は<a href="boundary-value-analysis.html">境界値分析</a>で別に確かめます。</p>
-<h2 id="s16">練習</h2>
+<h2 id="s17">練習</h2>
 <p>次の仕様をデシジョンテーブルにし、まとめられるルールをまとめてください。</p>
 <blockquote><p>経費申請は、領収書があれば受け付ける。領収書がなくても、理由書があれば受け付ける。どちらもなければ差し戻す。</p></blockquote>
 <details><summary>答えを見る</summary><div class="table"><table><thead><tr><th scope="col">番号</th><th scope="col">領収書があるか</th><th scope="col">理由書があるか</th><th scope="col">結果</th></tr></thead><tbody><tr><td>1</td><td>はい</td><td>はい</td><td>受け付ける</td></tr><tr><td>2</td><td>はい</td><td>いいえ</td><td>受け付ける</td></tr><tr><td>3</td><td>いいえ</td><td>はい</td><td>受け付ける</td></tr><tr><td>4</td><td>いいえ</td><td>いいえ</td><td>差し戻す</td></tr></tbody></table></div>
 <p>1と2は、理由書の有無に関係しないのでまとめられます。まとめた後のルールは3つです。</p></details>
-<h2 id="s17">もう1問</h2>
+<h2 id="s18">もう1問</h2>
 <p>次の仕様を表にし、まとめられるルールをまとめてください。</p>
 <blockquote><p>ログインの画面。アカウントがロックされていれば「ロックされています」と表示する。ロックされていなくて、IDとパスワードの両方が正しければログインできる。どちらかが違えば「IDまたはパスワードが違います」と表示する。</p></blockquote>
 <details><summary>答えを見る</summary><div class="table"><table><thead><tr><th scope="col">番号</th><th scope="col">ロック中か</th><th scope="col">IDは正しいか</th><th scope="col">パスワードは正しいか</th><th scope="col">結果</th></tr></thead><tbody><tr><td>A</td><td>はい</td><td>－</td><td>－</td><td>「ロックされています」</td></tr><tr><td>B</td><td>いいえ</td><td>はい</td><td>はい</td><td>ログインできる</td></tr><tr><td>C</td><td>いいえ</td><td>はい</td><td>いいえ</td><td>「IDまたはパスワードが違います」</td></tr><tr><td>D</td><td>いいえ</td><td>いいえ</td><td>－</td><td>「IDまたはパスワードが違います」</td></tr></tbody></table></div>
 <p>検算：4＋1＋1＋2＝8通りで、2×2×2と一致します。</p>
 <p>IDが違うときに「ロック中」はあるのか、という疑問が出たら、とても良い気づきです。存在しないIDにはロックもないので、起こりえない組み合わせかを確認します。</p></details>
-<h2 id="s18">よくある質問</h2>
-<h3 id="s19">条件が「はい」「いいえ」の2つに分かれないときは</h3>
+<h2 id="s19">よくある質問</h2>
+<h3 id="s20">条件が「はい」「いいえ」の2つに分かれないときは</h3>
 <p>「会員の種類：一般、銀、金」のように、3つ以上でも構いません。その場合、組み合わせの数は 3×2×2＝12通りのように、値の数を掛けて求めます。</p>
-<h3 id="s20">表が大きくなりすぎたら</h3>
+<h3 id="s21">表が大きくなりすぎたら</h3>
 <p>まず、本当に互いに関係する条件だけかを見直します。「ブラウザの種類」のように料金に関係しないはずのものは、表から出して<a href="pairwise-testing.html">ペアワイズ法</a>で扱います。それでも大きければ、「権限の判定」と「料金の計算」のように、表を2つに分けます。</p>
-<h3 id="s21">全部のルールをテストするのですか</h3>
+<h3 id="s22">全部のルールをテストするのですか</h3>
 <p>基本は、1つのルールにつき1件以上です。「試したルールの数÷全部のルールの数」が、どれだけ試したかの目安になります。</p>
-<h2 id="s22">次に学ぶこと</h2>
+<h2 id="s23">次に学ぶこと</h2>
 <ul><li>操作の順番で結果が変わるとき：<a href="state-transition-testing.html">状態遷移テスト</a></li><li>ルールをテストケースにする：<a href="test-case.html">テストケースの作成</a></li></ul>
-<h2 id="s23">社外の参考資料</h2>
+<h2 id="s24">社外の参考資料</h2>
 <ul><li><a class="external" href="https://www.guru99.com/ja/decision-table-testing.html" target="_blank" rel="noopener noreferrer">Guru99 日本語版：デシジョンテーブルテスト</a></li></ul>
 </article>
 <section class="backlinks"><h2>このページにリンクしているページ</h2><ul><li><a href="learning-paths.html">役割別の学習順</a></li><li><a href="find-by-need.html">知りたいことから探す</a></li><li><a href="quiz-basics.html">理解度チェック：テストの基礎と技法</a></li><li><a href="technique-index.html">技法の名前から探す</a></li><li><a href="etl-testing.html">ETLテスト</a></li><li><a href="security-testing.html">セキュリティテストの基本</a></li><li><a href="technique-map.html">テスト技法の地図</a></li><li><a href="equivalence-partitioning.html">同値分割</a></li><li><a href="boundary-value-analysis.html">境界値分析</a></li><li><a href="state-transition-testing.html">状態遷移テスト</a></li><li><a href="cause-effect-graph.html">原因結果グラフとCFD法</a></li><li><a href="functional-diagram.html">機能図式</a></li><li><a href="factor-level-table.html">因子水準表（FL表）</a></li><li><a href="pairwise-testing.html">ペアワイズ法</a></li><li><a href="orthogonal-domain.html">直交表とドメイン分析テスト</a></li><li><a href="defect-hypothesis.html">欠陥仮説法とピンポイントテスト</a></li><li><a href="branch-coverage.html">ブランチカバレッジ</a></li><li><a href="basis-path-testing.html">基本パステスト</a></li><li><a href="risk-quantitative.html">リスクを数字で調べる</a></li><li><a href="practice-app.html">練習用サイトで不具合を探す</a></li><li><a href="biz-pos.html">小売とPOSレジのテスト</a></li><li><a href="fl-4-2-3.html">FL 4.2.3 デシジョンテーブルテスト</a></li><li><a href="ta-3-3-1.html">TA 3.3.1 デシジョンテーブルテスト</a></li><li><a href="ta-5-2-1.html">TA 5.2.1 モデルで仕様の欠陥を見つける</a></li></ul></section>
 <nav class="step" aria-label="前後のページ"><a class="prev" href="boundary-value-analysis.html"><span>前へ</span>境界値分析</a><a class="next" href="state-transition-testing.html"><span>次へ</span>状態遷移テスト</a></nav>
-<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-26</dd></div></dl></footer></main>
-<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">このページで使う言葉</a></li><li class="l2"><a href="#s3">どんなときに使うか</a></li><li class="l2"><a href="#s4">例題：会議室の予約の判定</a></li><li class="l3"><a href="#s5">8通りを抜けなく並べるコツ</a></li><li class="l3"><a href="#s6">結果の欄を埋めるときの考え方</a></li><li class="l2"><a href="#s7">結果に関係しない条件をまとめる</a></li><li class="l3"><a href="#s8">まとめた後の検算</a></li><li class="l3"><a href="#s9">教科書でよく見る形</a></li><li class="l2"><a href="#s10">例題2：金額が決まる仕様</a></li><li class="l2"><a href="#s11">手順</a></li><li class="l2"><a href="#s12">間違えやすい点</a></li><li class="l3"><a href="#s13">判定の順番を確かめない</a></li><li class="l3"><a href="#s14">条件を増やしすぎる</a></li><li class="l3"><a href="#s15">値の範囲を条件にそのまま並べる</a></li><li class="l2"><a href="#s16">練習</a></li><li class="l2"><a href="#s17">もう1問</a></li><li class="l2"><a href="#s18">よくある質問</a></li><li class="l3"><a href="#s19">条件が「はい」「いいえ」の2つに分かれないときは</a></li><li class="l3"><a href="#s20">表が大きくなりすぎたら</a></li><li class="l3"><a href="#s21">全部のルールをテストするのですか</a></li><li class="l2"><a href="#s22">次に学ぶこと</a></li><li class="l2"><a href="#s23">社外の参考資料</a></li></ul></nav>
+<footer class="meta"><dl><div><dt>更新日</dt><dd>2026-12-27</dd></div></dl></footer></main>
+<nav class="toc" aria-label="このページの目次"><h2>このページの目次</h2><ul><li class="l2"><a href="#s1">ひとことで言うと</a></li><li class="l3"><a href="#s2">このページで使う言葉</a></li><li class="l2"><a href="#s3">どんなときに使うか</a></li><li class="l2"><a href="#s4">例題：会議室の予約の判定</a></li><li class="l3"><a href="#s5">8通りを抜けなく並べるコツ</a></li><li class="l3"><a href="#s6">結果の欄を埋めるときの考え方</a></li><li class="l2"><a href="#s7">結果に関係しない条件をまとめる</a></li><li class="l3"><a href="#s8">まとめた後の検算</a></li><li class="l3"><a href="#s9">教科書でよく見る形</a></li><li class="l2"><a href="#s10">例題2：金額が決まる仕様</a></li><li class="l2"><a href="#s11">手順</a></li><li class="l2"><a href="#s12">操作して試す</a></li><li class="l2"><a href="#s13">間違えやすい点</a></li><li class="l3"><a href="#s14">判定の順番を確かめない</a></li><li class="l3"><a href="#s15">条件を増やしすぎる</a></li><li class="l3"><a href="#s16">値の範囲を条件にそのまま並べる</a></li><li class="l2"><a href="#s17">練習</a></li><li class="l2"><a href="#s18">もう1問</a></li><li class="l2"><a href="#s19">よくある質問</a></li><li class="l3"><a href="#s20">条件が「はい」「いいえ」の2つに分かれないときは</a></li><li class="l3"><a href="#s21">表が大きくなりすぎたら</a></li><li class="l3"><a href="#s22">全部のルールをテストするのですか</a></li><li class="l2"><a href="#s23">次に学ぶこと</a></li><li class="l2"><a href="#s24">社外の参考資料</a></li></ul></nav>
 </div>
 <script src="assets/search-index.js"></script>
 <script src="assets/site.js"></script>
+<script src="assets/trials.js"></script>
 </body>
 </html>
