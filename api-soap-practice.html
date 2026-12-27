@@ -119,7 +119,7 @@ def test_soap_fault(api):
     assert &quot;2〜12&quot; in fault.findtext(&quot;faultstring&quot;)</code></pre>
 <p><code>api</code> は、<a href="api-python.html">Python でAPIテストを自動化する</a>の準備です。XMLを文字のつなぎ合わせで作らず、部品を使うと、<code>&amp;</code> や <code>&lt;</code> を含む値も正しく送れます。</p>
 <h2 id="s10">SOAPで特に確かめること</h2>
-<ul><li>[ ] 名前空間が違うリクエストは、Fault になる</li><li>[ ] 必須の項目がないとき、Fault になる</li><li>[ ] 値に <code>&amp;</code>、<code>&lt;</code>、日本語、旧字体が入っても壊れない</li><li>[ ] 日付と時刻に、時差の印（<code>+09:00</code>）が付くかどうかが決まっている</li><li>[ ] 空の項目 <code>&lt;note/&gt;</code>、項目がない、<code>xsi:nil=&quot;true&quot;</code> の3つの扱いが決まっている</li><li>[ ] 古い WSDL を使う相手が、変更の後も使える</li><li>[ ] 大きなデータや、多くの明細でも時間内に返る</li></ul>
+<ul><li class="check">名前空間が違うリクエストは、Fault になる</li><li class="check">必須の項目がないとき、Fault になる</li><li class="check">値に <code>&amp;</code>、<code>&lt;</code>、日本語、旧字体が入っても壊れない</li><li class="check">日付と時刻に、時差の印（<code>+09:00</code>）が付くかどうかが決まっている</li><li class="check">空の項目 <code>&lt;note/&gt;</code>、項目がない、<code>xsi:nil=&quot;true&quot;</code> の3つの扱いが決まっている</li><li class="check">古い WSDL を使う相手が、変更の後も使える</li><li class="check">大きなデータや、多くの明細でも時間内に返る</li></ul>
 <p>金融や行政との連携では、電子署名や暗号化（WS-Security）を使うことがあります。証明書の期限が切れたときの動きも、忘れずに確かめます。</p>
 <h2 id="s11">間違えやすい点</h2>
 <h3 id="s12">500だから障害だと報告する</h3>

@@ -66,7 +66,7 @@ CASES = [(people, expected) for people, expected in rows if people is not None]<
 <div class="table"><table><thead><tr><th scope="col">注意</th><th scope="col">理由</th></tr></thead><tbody><tr><td>数が文字になっている</td><td><code>&quot;13&quot;</code> と <code>13</code> は違う</td></tr><tr><td>日付が数になる</td><td>表の書式による</td></tr><tr><td>式の結果がない</td><td>一度も Excel で保存していないと、値が空になる</td></tr><tr><td>変更の差が見えない</td><td>版の管理では、CSV のほうがレビューしやすい</td></tr></tbody></table></div>
 <p>業務の人が編集するなら Excel、技術者だけなら CSV かコードの中の表が向いています。</p>
 <h2 id="s11">共通に必要な部分</h2>
-<ul><li>[ ] 環境の設定（アドレス、利用者）を、コードから分ける</li><li>[ ] 起動と終了、データの準備と片付け</li><li>[ ] 失敗したときの画像、記録</li><li>[ ] 結果の報告</li><li>[ ] 選んで動かすためのタグ（スモーク、回帰）</li><li>[ ] 名前、フォルダの決まりと、書き方の見本</li></ul>
+<ul><li class="check">環境の設定（アドレス、利用者）を、コードから分ける</li><li class="check">起動と終了、データの準備と片付け</li><li class="check">失敗したときの画像、記録</li><li class="check">結果の報告</li><li class="check">選んで動かすためのタグ（スモーク、回帰）</li><li class="check">名前、フォルダの決まりと、書き方の見本</li></ul>
 <h2 id="s12">育てる順番</h2>
 <ol><li>大切な流れを5本、普通に書く。</li><li><strong>同じ処理が3回出てきたら</strong>、共通にする。</li><li>毎日動かし、失敗を直す。</li><li>新しい人に1本書いてもらい、つまずいた所を直す。</li><li>値が増えたら、表に分ける。</li></ol>
 <p>最初から大きな仕組みを3か月かけて作ると、テストが1本もないまま、想像と現実がずれます。</p>

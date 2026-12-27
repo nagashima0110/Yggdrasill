@@ -33,6 +33,7 @@ h1 { margin:.1rem 0 .75rem; font-size:1.9rem; line-height:1.4; }
 article h2 { margin:2.75rem 0 .75rem; padding-bottom:.3rem; border-bottom:1px solid var(--line); font-size:1.4rem; line-height:1.5; }
 article h3 { margin:2rem 0 .5rem; font-size:1.12rem; }
 li { margin:.2rem 0; }
+li.check { position:relative; list-style:none; } li.check::before { content:""; position:absolute; left:-1.45rem; top:.42em; width:.95rem; height:.95rem; box-sizing:border-box; border:1.5px solid var(--sub); border-radius:2px; }
 .table { overflow-x:auto; margin:1.25rem 0; } table { border-collapse:collapse; width:100%; font-size:.93rem; line-height:1.65; }
 th, td { padding:.5rem .75rem; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; min-width:5rem; } th { background:var(--panel); }
 code { font-family:Consolas,"BIZ UDGothic",monospace; font-size:.93em; background:var(--panel); padding:.1em .35em; border-radius:3px; }

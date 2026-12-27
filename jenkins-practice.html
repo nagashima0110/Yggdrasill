@@ -79,7 +79,7 @@
 <div class="table"><table><thead><tr><th scope="col">表示</th><th scope="col">意味</th></tr></thead><tbody><tr><td>成功</td><td>すべての段階が終わり、失敗なし</td></tr><tr><td>不安定（UNSTABLE）</td><td>動いたが、テストの失敗があると記録された</td></tr><tr><td>失敗（FAILURE）</td><td>コマンドがエラーで終わった</td></tr></tbody></table></div>
 <p>pytest は、テストが1件でも失敗するとエラーで終わるため、上の例では「失敗」になります。成功で終わっているのに<strong>動いたテストが0件</strong>、ということもあります。件数の増減も見ます。</p>
 <h2 id="s7">運用の決まり</h2>
-<ul><li>[ ] 朝9時に、担当者が結果を見る。失敗は、不具合、環境、テストの問題に分ける</li><li>[ ] 秘密の値を、画面の記録に出さない</li><li>[ ] 古い実行を消す決まり。画像ですぐにいっぱいになる</li><li>[ ] 本体とプラグインを、毎月更新する。先に検証用で試す</li><li>[ ] 設定のバックアップと、戻す練習</li><li>[ ] 誰がジョブを変えられるか</li></ul>
+<ul><li class="check">朝9時に、担当者が結果を見る。失敗は、不具合、環境、テストの問題に分ける</li><li class="check">秘密の値を、画面の記録に出さない</li><li class="check">古い実行を消す決まり。画像ですぐにいっぱいになる</li><li class="check">本体とプラグインを、毎月更新する。先に検証用で試す</li><li class="check">設定のバックアップと、戻す練習</li><li class="check">誰がジョブを変えられるか</li></ul>
 <h2 id="s8">よくある問題</h2>
 <div class="table"><table><thead><tr><th scope="col">起きること</th><th scope="col">見る場所</th></tr></thead><tbody><tr><td>手では動くが、Jenkins では画面が出ない</td><td>サービスとして動いていて、画面を持たない。ヘッドレスにする</td></tr><tr><td>前の実行のファイルが残る</td><td>作業場所を、始めに片付ける</td></tr><tr><td>コマンドが見つからない</td><td>実行する利用者が違い、設定（PATH）が違う</td></tr><tr><td>日本語が化ける</td><td>文字の種類の設定</td></tr></tbody></table></div>
 <h2 id="s9">間違えやすい点</h2>

@@ -30,7 +30,7 @@
 <h3 id="s2">このページで使う言葉</h3>
 <div class="table"><table><thead><tr><th scope="col">言葉</th><th scope="col">意味</th><th scope="col">検査では</th></tr></thead><tbody><tr><td>準備運転</td><td>本番の前に、軽く動かしておくこと。集計しない</td><td>準備運動</td></tr><tr><td>監視</td><td>サーバーのCPUやメモリを記録すること</td><td>心拍の記録</td></tr><tr><td>JTL</td><td>1件ごとの結果を書いたファイル</td><td>検査の記録用紙</td></tr><tr><td>APDEX</td><td>利用者の満足の度合いを、0〜1で表した値</td><td>総合の判定</td></tr><tr><td>デプロイ</td><td>新しい版を、動く状態にすること</td><td>－</td></tr></tbody></table></div>
 <h2 id="s3">測定の前の点検</h2>
-<ul><li>[ ] 許可、日時、連絡先、止め方を、関係者に知らせた</li><li>[ ] 接続先が、検証環境になっている（<strong>本番ではない</strong>）</li><li>[ ] 外部のサービスへのリクエストが残っていない</li><li>[ ] 調べるためのリスナーを無効にした</li><li>[ ] 1人で動かし、すべて成功した</li><li>[ ] データを最初の状態に戻した</li><li>[ ] サーバーの監視を始めた</li><li>[ ] かける側のPCで、他の重い処理が動いていない</li></ul>
+<ul><li class="check">許可、日時、連絡先、止め方を、関係者に知らせた</li><li class="check">接続先が、検証環境になっている（<strong>本番ではない</strong>）</li><li class="check">外部のサービスへのリクエストが残っていない</li><li class="check">調べるためのリスナーを無効にした</li><li class="check">1人で動かし、すべて成功した</li><li class="check">データを最初の状態に戻した</li><li class="check">サーバーの監視を始めた</li><li class="check">かける側のPCで、他の重い処理が動いていない</li></ul>
 <h2 id="s4">段階的に増やす</h2>
 <p>いきなり目標の人数にせず、段階ごとに保ちます。</p>
 <div class="table"><table><thead><tr><th scope="col">段階</th><th scope="col">人数</th><th scope="col">保つ時間</th><th scope="col">見ること</th></tr></thead><tbody><tr><td>準備運転</td><td>10</td><td>3分</td><td>集計から除く。キャッシュや接続の準備</td></tr><tr><td>1</td><td>25</td><td>10分</td><td>基準の値</td></tr><tr><td>2</td><td>50</td><td>10分</td><td>処理量が2倍になったか</td></tr><tr><td>3</td><td>75（目標）</td><td>30分</td><td>目標を満たすか</td></tr><tr><td>4</td><td>110</td><td>10分</td><td>余裕がどれだけあるか</td></tr></tbody></table></div>

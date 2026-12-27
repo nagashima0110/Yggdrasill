@@ -79,7 +79,7 @@ JOIN dim_dept d2 ON d2.dept_code = d1.dept_code;</code></pre>
 <h2 id="s11">操作して確かめる</h2>
 <div class="table"><table><thead><tr><th scope="col">操作</th><th scope="col">意味</th><th scope="col">確かめること</th></tr></thead><tbody><tr><td>ドリルダウン</td><td>年 → 月 → 日</td><td>下の合計が、上と同じ</td></tr><tr><td>ロールアップ</td><td>部署 → 本部</td><td>どこにも属さない部署</td></tr><tr><td>スライス</td><td>1月だけに絞る</td><td>他の切り口の数字も変わる</td></tr><tr><td>ダイス</td><td>1月、かつ営業だけ</td><td>条件の「かつ」「または」</td></tr><tr><td>ピボット</td><td>行と列を入れ替える</td><td>合計が変わらない</td></tr></tbody></table></div>
 <h2 id="s12">ダッシュボードの確認</h2>
-<ul><li>[ ] 同じ名前の数字が別の画面と一致する。違うなら定義が書いてある</li><li>[ ] 「いつの時点の数字か」が表示されている</li><li>[ ] 夜の処理が失敗した朝、<strong>古い数字だと分かる</strong></li><li>[ ] 0件、空の期間で、0と「なし」を区別している</li><li>[ ] 縦の目盛りが差を大げさに見せていない</li><li>[ ] 部署の人が、他の部署の明細を見られない。書き出しも同じ</li><li>[ ] 絞り込みを、次に開いたときも覚えているなら、その表示がある</li></ul>
+<ul><li class="check">同じ名前の数字が別の画面と一致する。違うなら定義が書いてある</li><li class="check">「いつの時点の数字か」が表示されている</li><li class="check">夜の処理が失敗した朝、<strong>古い数字だと分かる</strong></li><li class="check">0件、空の期間で、0と「なし」を区別している</li><li class="check">縦の目盛りが差を大げさに見せていない</li><li class="check">部署の人が、他の部署の明細を見られない。書き出しも同じ</li><li class="check">絞り込みを、次に開いたときも覚えているなら、その表示がある</li></ul>
 <p>計算の確認は画面の数字を信じず、元のデータから自分のSQLで出した値と比べます。</p>
 <h2 id="s13">データマイニングや予測を使うとき</h2>
 <p>過去のデータから傾向や予測を出す機能は、正解が1つに決まりません。<a href="ai-system-testing.html">AIを使ったシステムのテスト</a>の方法を使います。</p>

@@ -37,7 +37,7 @@
 <div class="table"><table><thead><tr><th scope="col">項目</th><th scope="col">本番</th><th scope="col">検証</th><th scope="col">見つけられないもの</th></tr></thead><tbody><tr><td>サーバー</td><td>4台</td><td>1台</td><td>台をまたぐログインの問題</td></tr><tr><td>データ</td><td>200万件</td><td>1万件</td><td>遅い検索</td></tr><tr><td>メール</td><td>本物</td><td>偽物</td><td>迷惑メールに入る</td></tr><tr><td>時刻</td><td>自動で合う</td><td>手で変える</td><td>－</td></tr><tr><td>通信</td><td>暗号化あり</td><td>なし</td><td>証明書の期限</td></tr></tbody></table></div>
 <p>この表は計画書に付け、公開の前に、別の方法（ステージング、公開の直後の確認）で補います。</p>
 <h2 id="s5">始める前の確認</h2>
-<ul><li>[ ] 版が予定のものと一致する</li><li>[ ] 主な流れが1回通る</li><li>[ ] 設定（宛先、上限）が検証用になっている</li><li>[ ] つながる相手が動いている</li><li>[ ] 日付、時差、言語</li><li>[ ] データが決まった状態</li><li>[ ] 空き容量、証明書の期限</li></ul>
+<ul><li class="check">版が予定のものと一致する</li><li class="check">主な流れが1回通る</li><li class="check">設定（宛先、上限）が検証用になっている</li><li class="check">つながる相手が動いている</li><li class="check">日付、時差、言語</li><li class="check">データが決まった状態</li><li class="check">空き容量、証明書の期限</li></ul>
 <p>自動にして、毎朝動かします。</p>
 <pre><code>def check_environment(actual: dict, expected: dict) -&gt; list[str]:
     problems = []

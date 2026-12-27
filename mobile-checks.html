@@ -56,7 +56,7 @@
 <div class="table"><table><thead><tr><th scope="col">場面</th><th scope="col">期待する動き</th></tr></thead><tbody><tr><td>初めて使うときに許可する</td><td>使える</td></tr><tr><td>許可しない</td><td>理由と、代わりの方法を示す。落ちない</td></tr><tr><td>2回断った後</td><td>OSの確認が出なくなることがある。設定の画面へ案内する</td></tr><tr><td>「今回だけ」許可</td><td>次に使うとき、もう一度聞かれる</td></tr><tr><td><strong>使っている途中で、設定から取り消す</strong></td><td>落ちない</td></tr><tr><td>必要のない権限を求めていない</td><td>仕様と比べる</td></tr></tbody></table></div>
 <p>通知は Android 13 以上と iOS で、許可が必要です。許可されていない人に、大切な知らせがどう届くかも確かめます。</p>
 <h2 id="s9">4. 画面</h2>
-<ul><li>[ ] 縦と横。回しても、入力と位置が残る（横に対応しないなら、回らない）</li><li>[ ] 文字の大きさを最大にしても、ボタンが隠れない、切れない</li><li>[ ] 暗い配色で、文字が読める</li><li>[ ] カメラの切り欠き、丸い角に、文字がかからない</li><li>[ ] キーボードを出したとき、入力欄と「次へ」が見える</li><li>[ ] 入力に合ったキーボードが出る（人数なら数字）</li><li>[ ] 片手で押せる大きさ。目安は Android で48dp、iOS で44pt 四方</li><li>[ ] 戻る操作（Android の戻る、iOS の左端からのなぞり）が自然に動く</li></ul>
+<ul><li class="check">縦と横。回しても、入力と位置が残る（横に対応しないなら、回らない）</li><li class="check">文字の大きさを最大にしても、ボタンが隠れない、切れない</li><li class="check">暗い配色で、文字が読める</li><li class="check">カメラの切り欠き、丸い角に、文字がかからない</li><li class="check">キーボードを出したとき、入力欄と「次へ」が見える</li><li class="check">入力に合ったキーボードが出る（人数なら数字）</li><li class="check">片手で押せる大きさ。目安は Android で48dp、iOS で44pt 四方</li><li class="check">戻る操作（Android の戻る、iOS の左端からのなぞり）が自然に動く</li></ul>
 <h2 id="s10">5. 入れる、更新する、消す</h2>
 <div class="table"><table><thead><tr><th scope="col">操作</th><th scope="col">確かめること</th></tr></thead><tbody><tr><td>初めて入れる</td><td>起動、最初の説明、権限</td></tr><tr><td><strong>前の版から更新する</strong></td><td>ログイン、設定、保存したデータが残る</td></tr><tr><td>2つ前の版から更新する</td><td>データの形の変換が、続けて行われる</td></tr><tr><td>使っている途中で更新</td><td>壊れない</td></tr><tr><td>消して、入れ直す</td><td>前のデータが残っていないか、仕様どおりか</td></tr><tr><td>古い版のまま使う</td><td>サーバーが新しくなっても動く。または更新を促す</td></tr></tbody></table></div>
 <p>更新のテストは忘れられがちですが、<strong>既存の利用者全員に影響します</strong>。いつも「消して入れ直す」だけで試していると、見つかりません。</p>
@@ -65,7 +65,7 @@
 <div class="table"><table><thead><tr><th scope="col">項目</th><th scope="col">見方の例</th></tr></thead><tbody><tr><td>電池</td><td>同じ操作を30分続け、減り方を前の版と比べる</td></tr><tr><td>通信量</td><td>OSの設定画面で、アプリごとの量を見る</td></tr><tr><td>容量</td><td>100回使った後に、増え続けていないか</td></tr><tr><td>起動の速さ</td><td>完全に止めてから起動し、操作できるまで。5回の中央値</td></tr><tr><td>熱</td><td>手で持って、熱くなりすぎない</td></tr></tbody></table></div>
 <p>絶対の値は端末で変わるので、<strong>同じ端末で、前の版と比べる</strong>のが確実です。</p>
 <h2 id="s12">7. 安全</h2>
-<ul><li>[ ] アプリの切り替えの一覧に、個人の情報が見えたままにならない</li><li>[ ] パスワードや番号が、記録（ログ）に出ていない</li><li>[ ] 端末をなくしたとき、他の端末からログアウトできる</li><li>[ ] 通知の内容がロック中の画面に出すぎない</li></ul>
+<ul><li class="check">アプリの切り替えの一覧に、個人の情報が見えたままにならない</li><li class="check">パスワードや番号が、記録（ログ）に出ていない</li><li class="check">端末をなくしたとき、他の端末からログアウトできる</li><li class="check">通知の内容がロック中の画面に出すぎない</li></ul>
 <h2 id="s13">例題：不具合報告に書くこと</h2>
 <blockquote><p><strong>題名</strong>：予約の送信の直後に通信が切れると、失敗と表示されるが、予約ができている</p>
 <p><strong>環境</strong>：アプリ1.4.0（ビルド212）、機種A、Android 14、Wi-Fi</p>

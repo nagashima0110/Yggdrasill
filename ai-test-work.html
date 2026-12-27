@@ -47,7 +47,7 @@
 <h2 id="s7">3. 自動テストの下書き</h2>
 <p>渡すもの：仕様、値と期待結果の表（<a href="test-process.html">テストプロセス</a>の詳細設計）、既存のテストの見本、守る決まり。</p>
 <p>受け取った後に見る点：</p>
-<ul><li>[ ] 期待結果が、仕様ではなく<strong>今のコードの動き</strong>から作られていないか</li><li>[ ] 確かめる行があるか。あっても、必ず成功する形ではないか</li><li>[ ] コードをわざと壊すと、失敗するか</li><li>[ ] 存在しない関数、部品を使っていないか</li><li>[ ] 固定の待ち時間、失敗を無視する処理がないか</li></ul>
+<ul><li class="check">期待結果が、仕様ではなく<strong>今のコードの動き</strong>から作られていないか</li><li class="check">確かめる行があるか。あっても、必ず成功する形ではないか</li><li class="check">コードをわざと壊すと、失敗するか</li><li class="check">存在しない関数、部品を使っていないか</li><li class="check">固定の待ち時間、失敗を無視する処理がないか</li></ul>
 <pre><code>def fee(people: int, hours: int) -&gt; int:
     return 1500 * hours
 

@@ -51,7 +51,7 @@ INSERT INTO booking (people, code) VALUES (2, &#x27;X4&#x27;);
 DELETE FROM rooms WHERE id = &#x27;A&#x27;;</code></pre>
 <div class="table"><table><thead><tr><th scope="col">行</th><th scope="col">結果</th><th scope="col">働いた制約</th></tr></thead><tbody><tr><td>1</td><td>入る</td><td>－</td></tr><tr><td>2</td><td>エラー</td><td>外部キー（会議室Zはない）</td></tr><tr><td>3</td><td>エラー</td><td>CHECK（人数）</td></tr><tr><td>4</td><td>エラー</td><td>CHECK（状態）</td></tr><tr><td>5</td><td>エラー</td><td>UNIQUE（番号の重なり）</td></tr><tr><td>6</td><td>エラー</td><td>NOT NULL</td></tr><tr><td>7</td><td>エラー</td><td>外部キー（使われている会議室は消せない）</td></tr></tbody></table></div>
 <h3 id="s4">制約のテストの観点</h3>
-<ul><li>[ ] 仕様の決まりが、制約、またはプログラムのどちらで守られているかが分かる</li><li>[ ] 破ったとき、利用者に分かる言葉が出る。データベースのエラーがそのまま見えない</li><li>[ ] <code>UNIQUE</code> の列に、NULL を複数入れられるか（多くの製品で入る。SQL Server は1つだけ）</li><li>[ ] 親を消したとき、子がどうなるか。一緒に消える（CASCADE）、消せない、空になる</li><li>[ ] 文字の長さの上限ちょうどと、1文字超え。<strong>黙って切られないか</strong></li></ul>
+<ul><li class="check">仕様の決まりが、制約、またはプログラムのどちらで守られているかが分かる</li><li class="check">破ったとき、利用者に分かる言葉が出る。データベースのエラーがそのまま見えない</li><li class="check"><code>UNIQUE</code> の列に、NULL を複数入れられるか（多くの製品で入る。SQL Server は1つだけ）</li><li class="check">親を消したとき、子がどうなるか。一緒に消える（CASCADE）、消せない、空になる</li><li class="check">文字の長さの上限ちょうどと、1文字超え。<strong>黙って切られないか</strong></li></ul>
 <p>一緒に消える設定は特に注意します。社員を1人消したら、過去の予約と請求の記録がすべて消えた、という事故につながります。</p>
 <h2 id="s5">トランザクション：全部か、何もなしか</h2>
 <blockquote><p>予約を変更する ＝ 古い予約を取り消す ＋ 新しい予約を入れる</p></blockquote>

@@ -34,7 +34,7 @@
 <div class="table"><table><thead><tr><th scope="col">製品</th><th scope="col">特徴</th><th scope="col">テストの面で見る点</th></tr></thead><tbody><tr><td>Power Automate</td><td>Microsoft の製品とつなぎやすい。PCの操作用とクラウド用がある</td><td>個人が作ったものが、管理されずに増えやすい</td></tr><tr><td>UiPath</td><td>部品が多く、管理とテストの機能もそろう</td><td>テスト用の種類のプロジェクトを使えるか</td></tr><tr><td>Blue Prism</td><td>画面の操作（オブジェクト）と、業務の流れ（プロセス）を分ける</td><td>操作の部品を、単独で試せる</td></tr><tr><td>Automation Anywhere</td><td>Web を中心に、作成と管理を行う</td><td>権限と、実行の記録</td></tr></tbody></table></div>
 <p>どれを使っても、試す内容は同じです。<strong>例外、二重の処理、止まった後の再開、権限、記録</strong>（<a href="rpa-testing.html">RPAのロボットをテストする</a>）。</p>
 <h3 id="s4">作りを見るときの共通の観点</h3>
-<ul><li>[ ] 業務の流れと、画面の操作が分かれている</li><li>[ ] 1件ごとの状態が残る（未処理、完了、業務の例外、システムの例外）</li><li>[ ] 秘密の値は専用の保管場所</li><li>[ ] 環境ごとの設定が外にある</li><li>[ ] 座標や画像に頼る部分が、一覧になっている</li></ul>
+<ul><li class="check">業務の流れと、画面の操作が分かれている</li><li class="check">1件ごとの状態が残る（未処理、完了、業務の例外、システムの例外）</li><li class="check">秘密の値は専用の保管場所</li><li class="check">環境ごとの設定が外にある</li><li class="check">座標や画像に頼る部分が、一覧になっている</li></ul>
 <h3 id="s5">仕事の列（キュー）</h3>
 <p>100件を2台のロボットで分けるとき、列から1件ずつ取り出します。試すことは次です。</p>
 <ul><li>同じ1件を、2台が取らないか</li><li>途中で止まった1件が、列に戻るか、放置されるか</li><li>失敗したものを何回やり直すか。<strong>送金のようなものを、やり直してよいか</strong></li></ul>
