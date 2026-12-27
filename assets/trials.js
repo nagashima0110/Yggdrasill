@@ -859,6 +859,42 @@
       const goals = t.goals("確かめた心配ごと", W.map((w) => w[0]), "4つとも、ふつうの負荷テストだけでは見つかりません。心配ごとから種類を選ぶと、必要なものだけを行えます。");
     },
 
+    "property-based-testing": (t) => {
+      const A = (x, n) => { const b = Math.floor(x / n); return [b + (x - b * n)].concat(Array(n - 1).fill(b)); };
+      const B = (x, n) => Array(n).fill(Math.round(x / n));
+      const C = (x, n) => { const b = Math.floor(x / n), r = x - b * n; return Array.from({ length: n }, (_, i) => b + (i < r ? 1 : 0)); };
+      const PROG = { "プログラムA": A, "プログラムB": B, "プログラムC": C };
+      const PROP = {
+        "合計が、元の料金と同じ": (x, n, f) => f(x, n).reduce((p, q) => p + q, 0) === x,
+        "多い人と少ない人の差は、1円まで": (x, n, f) => { const v = f(x, n); return Math.max(...v) - Math.min(...v) <= 1; }
+      };
+      const name = Object.keys(PROP), clean = new Set(), yenList = (v) => v.map((a) => a.toLocaleString("ja-JP")).join("、") + "円";
+      t.p("料金を参加者で割り勘にします。端数は、先頭の人から1円ずつ多く払う決まりです。3つのプログラムのうち、2つに誤りがあります。性質を選ぶと、機械が1,000組の料金と人数を作り、破れる組を探します。");
+      t.form([["p", "試すプログラム", Object.keys(PROG)], ["q", "確かめる性質", name]], "1,000組で試す", ({ p, q }) => {
+        const f = PROG[p], ok = (x, n) => PROP[q](x, n, f);
+        let hit = null;
+        for (let i = 0; i < 1000 && !hit; i++) {
+          const x = Math.floor(Math.random() * 100001), n = 1 + Math.floor(Math.random() * 12);
+          if (!ok(x, n)) hit = [x, n];
+        }
+        if (!hit) {
+          clean.add(p + q);
+          log([p, q, "なし", "－"]);
+          t.say("1,000組とも、性質が成り立ちました", p === "プログラムC" ? "もう1つの性質も確かめてください。" : "まだ正しいとは言えません。もう1つの性質でも試してみましょう。", "ok");
+          if (name.every((k) => clean.has("プログラムC" + k))) goals.hit(2);
+          return;
+        }
+        let small = null;
+        for (let sum = 1; !small; sum++) for (let n = 1; n <= Math.min(sum, 12) && !small; n++) if (!ok(sum - n, n)) small = [sum - n, n];
+        log([p, q, hit[0].toLocaleString("ja-JP") + "円を" + hit[1] + "人", small[0] + "円を" + small[1] + "人 → " + yenList(f(...small))], [2, 3]);
+        t.say("性質が破れる組を見つけました", "そのままでは理由が分かりにくいので、小さくしました。" + small[0] + "円を" + small[1] + "人で分けると、" + yenList(f(...small)) + "。" + (p === "プログラムA" ? "端数を、先頭の1人が全部払っています。" : "1人分を四捨五入しているので、合計が合いません。"), "bug");
+        goals.hit(p === "プログラムA" ? 0 : 1);
+      });
+      t.say("プログラムと性質を選んで、試してください");
+      const goals = t.goals("すること", ["プログラムAの誤りを見つける", "プログラムBの誤りを見つける", "プログラムCを、2つの性質で確かめる"], "Aは合計だけ、Bは差だけを確かめても見つかりません。性質は、1つでは足りないことがあります。");
+      const log = t.log(["プログラム", "性質", "見つかった組", "小さくした組"]);
+    },
+
     "random-testing": (t) => {
       const fee = (m) => { const b = Math.floor(m / 15) * 250; return m >= 300 ? Math.floor(b * 9 / 10) : b; }, seen = {};
       const rng = (s) => () => { s = (s + 0x6D2B79F5) | 0; let x = Math.imul(s ^ (s >>> 15), 1 | s); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
